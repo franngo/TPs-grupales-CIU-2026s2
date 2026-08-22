@@ -18,7 +18,7 @@ import { categoriesRouter } from "./routers/categories-router.js";
 
 
 const app = express();
-const port = process.env.PORT || 3000;
+const port = process.env.PORT;
 const mercadolibreService = initSystem();
 
 const userController = new UserController(mercadolibreService);
