@@ -14,8 +14,7 @@ app.get("/users/:id", (req, res) => {
 
     const user = mercadolibreService.getUser(req.params.id)
     const respuesta = userToDto(user)
-     // const jsonGenerico = {"prueba":"prueba"}
-    // verificar no devolver datos sensibles
+
      res.json(respuesta);
 });
 
