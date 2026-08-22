@@ -1,24 +1,27 @@
-const categoryToDto = (category) => {
+export const categoryToDto = (category) => {
     return {
         id: category.id,
         name: category.name
     };
 };
 
-const characteristicToDto = (characteristic) => {
+
+export const characteristicToDto = (characteristic) => {
     return {
         name: characteristic.name,
         value: characteristic.value
     };
 };
 
-const shippingToDto = (shipping) => {
+
+export const shippingToDto = (shipping) => {
     return {
         price: shipping.price
     };
 };
 
-const productToDto = (product) => {
+
+export const productToDto = (product) => {
     return {
         id: product.id,
         title: product.title,
@@ -33,7 +36,8 @@ const productToDto = (product) => {
     };
 };
 
-const saleHistoryToDto = (saleHistory) => {
+
+export const saleHistoryToDto = (saleHistory) => {
     return {
         amount: saleHistory.amount,
         payment: paymentToDto(saleHistory.payment),
@@ -41,7 +45,8 @@ const saleHistoryToDto = (saleHistory) => {
     };
 };
 
-const purchaseHistoryToDto = (purchaseHistory) => {
+
+export const purchaseHistoryToDto = (purchaseHistory) => {
     return {
         items: purchaseHistory.items.map(itemToDto),
         payment: paymentToDto(purchaseHistory.payment),
@@ -49,7 +54,8 @@ const purchaseHistoryToDto = (purchaseHistory) => {
     };
 };
 
-const questionToDto = (question) => {
+
+export const questionToDto = (question) => {
     return {
         id: question.id,
         text: question.text,
@@ -57,7 +63,8 @@ const questionToDto = (question) => {
     };
 };
 
-const userToDto = (user) => {
+
+export const userToDto = (user) => {
     return {
         id: user.id,
         name: user.name,
@@ -70,20 +77,23 @@ const userToDto = (user) => {
     };
 };
 
-const itemToDto = (item) => {
+
+export const itemToDto = (item) => {
     return {
         amount: item.amount,
         product: productToDto(item.product)
     };
 };
 
-const cartToDto = (cart) => {
+
+export const cartToDto = (cart) => {
     return {
         items: cart.items.map(itemToDto)
     };
 };
 
-const paymentToDto = (payment) => {
+
+export const paymentToDto = (payment) => {
     return {
         cardNumber: payment.cardNumber,
         expirationDate: payment.expirationDate,
@@ -92,6 +102,7 @@ const paymentToDto = (payment) => {
     };
 };
 
-const productosUsuario = (productos) => {
+
+export const productosUsuario = (productos) => {
     return productos.map((producto) => productToDto(producto));
 };
