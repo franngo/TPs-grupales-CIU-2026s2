@@ -41,11 +41,13 @@ const productToDto = (product) => {
         description: product.description,
         images: product.images,
         stock: product.stock,
-        price: product.price,
+        price: product.price
+        /*
         shipping: product.shipping,
         characteristics: product.characteristics,
         category: product.category,
         questions: product.questions
+        */
     };
 };
 
