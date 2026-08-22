@@ -1,5 +1,6 @@
 import initSystem from '@unq-ui/mercadolibre-model-js/dist/InitSystem.js';
 import express from "express";
+import 'dotenv/config'
 import UserController from "./controllers/user-controller.js";
 import AuthController from "./controllers/auth-controller.js";
 import ProductsController from "./controllers/products-controller.js";
@@ -17,7 +18,7 @@ import { categoriesRouter } from "./routers/categories-router.js";
 
 
 const app = express();
-const port = 3000;
+const port = process.env.PORT;
 const mercadolibreService = initSystem();
 
 const userController = new UserController(mercadolibreService);
