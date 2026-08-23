@@ -1,6 +1,6 @@
 // import { constante_a_importar } from "../dtos/dtos.js"
 
-class CategoriesController {
+export class CategoriesController {
 	constructor(mercadoLibreService) {
 		this.mercadoLibreService = mercadoLibreService;
 	}
@@ -9,5 +9,3 @@ class CategoriesController {
 		console.log("Funciona el Categories Controller.");
 	}
 }
-
-export default CategoriesController;
