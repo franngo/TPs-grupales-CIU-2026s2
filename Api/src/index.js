@@ -9,7 +9,7 @@ import {
 	PurchaseController,
 	SearchController,
 	UserController,
-} from "./controllers";
+} from "./controllers/index.js";
 import {
 	authRouter,
 	cartRouter,
@@ -18,7 +18,7 @@ import {
 	purchaseRouter,
 	searchRouter,
 	userRouter,
-} from "./routers";
+} from "./routers/index.js";
 
 const app = express();
 const port = process.env.PORT;

@@ -1,6 +1,6 @@
 // import { constante_a_importar } from "../dtos/dtos.js"
 
-class SearchController {
+export class SearchController {
 	constructor(mercadoLibreService) {
 		this.mercadoLibreService = mercadoLibreService;
 	}
@@ -9,5 +9,3 @@ class SearchController {
 		console.log("Funciona el Search Controller.");
 	}
 }
-
-export default SearchController;
