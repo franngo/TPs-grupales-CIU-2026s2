@@ -1,21 +1,25 @@
 {
-  "name": "api",
-  "version": "1.0.0",
-  "description": "",
-  "license": "ISC",
-  "author": "",
-  "type": "module",
-  "main": "src/index.js",
-  "scripts": {
-    "start": "node src/index.js",
-    "dev": "nodemon src/index.js"
-  },
-  "dependencies": {
-    "@unq-ui/mercadolibre-model-js": "^1.0.3",
-    "dotenv": "^17.4.2",
-    "express": "^5.2.1"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.14"
-  }
+	"name": "api",
+	"version": "1.0.0",
+	"description": "",
+	"license": "ISC",
+	"author": "",
+	"type": "module",
+	"main": "src/index.js",
+	"scripts": {
+		"start": "node src/index.js",
+		"dev": "nodemon src/index.js",
+		"biome:check": "biome check .",
+		"biome:lint": "biome lint .",
+		"biome:format": "biome format ."
+	},
+	"dependencies": {
+		"@unq-ui/mercadolibre-model-js": "^1.0.3",
+		"dotenv": "17.4.2",
+		"express": "5.2.1"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.5.10",
+		"nodemon": "3.1.14"
+	}
 }
