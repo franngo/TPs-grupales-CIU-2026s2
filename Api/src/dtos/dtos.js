@@ -1,9 +1,11 @@
 export const cartToDto = (cart) => {
 	return {
+		user: cart.userToSimpleDto(cart.user),
 		items: cart.items.map(itemToDto),
 	};
 };
 
+//se devuelve igual que como está el objeto pasado, ¿no? ¿Entonces no es medio inútil?
 export const categoryToDto = (category) => {
 	return {
 		id: category.id,
@@ -11,8 +13,7 @@ export const categoryToDto = (category) => {
 	};
 };
 
-//En el producto pasado por la request para crear un producto nuevo, se pasa una lista de características,
-//pero en ninguno de los DTOs para las responses se devuelven características, ¿así que supongo que esto no se usa?
+//se devuelve igual que como está el objeto pasado, ¿no? ¿Entonces no es medio inútil?
 export const characteristicToDto = (characteristic) => {
 	return {
 		name: characteristic.name,
@@ -22,8 +23,8 @@ export const characteristicToDto = (characteristic) => {
 
 export const itemToDto = (item) => {
 	return {
+		product: productToSimpleDto(item.product),
 		amount: item.amount,
-		product: productToDto(item.product),
 	};
 };
 
@@ -53,6 +54,11 @@ export const productToDto = (product) => {
 		characteristics: product.characteristics.map(characteristicToDto),
 		category: categoryToDto(product.category),
 		questions: product.questions.map(questionToDto),
+	};
+};
+
+export const productToSimpleDto = (product) => {
+	return {
 	};
 };
 
