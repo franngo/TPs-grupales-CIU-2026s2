@@ -31,34 +31,43 @@ export const itemToDto = (item) => {
 export const paymentToDto = (payment) => {
 	return {
 		cardNumber: payment.cardNumber,
-		expirationDate: payment.expirationDate,
-		cvv: payment.cvv,
 		name: payment.name,
 	};
 };
 
-//mmm...
+//mmm... ¿Usamos o no usamos estas subtareas?
 export const productosUsuario = (productos) => {
 	return productos.map((producto) => productToDto(producto));
 };
 
+//Usamos para la funcionalidad de devolver un cierto producto
 export const productToDto = (product) => {
 	return {
 		id: product.id,
+		owner: userToSimpleDto(product.user),
 		title: product.title,
 		description: product.description,
 		images: product.images,
-		stock: product.stock,
+		category: categoryToDto(product.category),
 		price: product.price,
 		shipping: shippingToDto(product.shipping),
-		characteristics: product.characteristics.map(characteristicToDto),
-		category: categoryToDto(product.category),
 		questions: product.questions.map(questionToDto),
+		//stock: product.stock,
+		//characteristics: product.characteristics.map(characteristicToDto),
 	};
 };
 
+//Usamos este cuando tenemos que devolver otra cosa que dentro tiene productos. Los mapeamos todos con este.
 export const productToSimpleDto = (product) => {
 	return {
+		id: product.id,
+		owner: userToSimpleDto(product.user),
+		title: product.title,
+		description: product.description,
+		images: product.images,
+		category: categoryToDto(product.category),
+		price: product.price,
+		shipping: shippingToDto(product.shipping),
 	};
 };
 
@@ -102,6 +111,11 @@ export const userToDto = (user) => {
 		products: user.products.map(productToDto),
 		likedProducts: user.likedProducts.map(productToDto),
 		salesHistory: user.salesHistory.map(saleHistoryToDto),
+	};
+};
+
+export const userToSimpleDto = (user) => {
+	return {
 	};
 };
 
