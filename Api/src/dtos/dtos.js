@@ -1,3 +1,9 @@
+export const cartToDto = (cart) => {
+	return {
+		items: cart.items.map(itemToDto),
+	};
+};
+
 export const categoryToDto = (category) => {
 	return {
 		id: category.id,
@@ -5,6 +11,8 @@ export const categoryToDto = (category) => {
 	};
 };
 
+//En el producto pasado por la request para crear un producto nuevo, se pasa una lista de características,
+//pero en ninguno de los DTOs para las responses se devuelven características, ¿así que supongo que esto no se usa?
 export const characteristicToDto = (characteristic) => {
 	return {
 		name: characteristic.name,
@@ -12,10 +20,25 @@ export const characteristicToDto = (characteristic) => {
 	};
 };
 
-export const shippingToDto = (shipping) => {
+export const itemToDto = (item) => {
 	return {
-		price: shipping.price,
+		amount: item.amount,
+		product: productToDto(item.product),
 	};
+};
+
+export const paymentToDto = (payment) => {
+	return {
+		cardNumber: payment.cardNumber,
+		expirationDate: payment.expirationDate,
+		cvv: payment.cvv,
+		name: payment.name,
+	};
+};
+
+//mmm...
+export const productosUsuario = (productos) => {
+	return productos.map((producto) => productToDto(producto));
 };
 
 export const productToDto = (product) => {
@@ -30,14 +53,6 @@ export const productToDto = (product) => {
 		characteristics: product.characteristics.map(characteristicToDto),
 		category: categoryToDto(product.category),
 		questions: product.questions.map(questionToDto),
-	};
-};
-
-export const saleHistoryToDto = (saleHistory) => {
-	return {
-		amount: saleHistory.amount,
-		payment: paymentToDto(saleHistory.payment),
-		date: saleHistory.date,
 	};
 };
 
@@ -57,6 +72,20 @@ export const questionToDto = (question) => {
 	};
 };
 
+export const shippingToDto = (shipping) => {
+	return {
+		price: shipping.price,
+	};
+};
+
+export const saleHistoryToDto = (saleHistory) => {
+	return {
+		amount: saleHistory.amount,
+		payment: paymentToDto(saleHistory.payment),
+		date: saleHistory.date,
+	};
+};
+
 export const userToDto = (user) => {
 	return {
 		id: user.id,
@@ -70,28 +99,3 @@ export const userToDto = (user) => {
 	};
 };
 
-export const itemToDto = (item) => {
-	return {
-		amount: item.amount,
-		product: productToDto(item.product),
-	};
-};
-
-export const cartToDto = (cart) => {
-	return {
-		items: cart.items.map(itemToDto),
-	};
-};
-
-export const paymentToDto = (payment) => {
-	return {
-		cardNumber: payment.cardNumber,
-		expirationDate: payment.expirationDate,
-		cvv: payment.cvv,
-		name: payment.name,
-	};
-};
-
-export const productosUsuario = (productos) => {
-	return productos.map((producto) => productToDto(producto));
-};
