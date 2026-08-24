@@ -79,11 +79,14 @@ export const purchaseHistoryToDto = (purchaseHistory) => {
 	};
 };
 
+//OJO: ¡El campo "response" de las Questions es opcional! Hay que atajarse
 export const questionToDto = (question) => {
 	return {
 		id: question.id,
+		product: productToSimpleDto(question.product),
+		user: userToSimpleDto(question.user),
 		text: question.text,
-		response: question.response,
+		response: question.response ?? null,
 	};
 };
 
@@ -101,6 +104,7 @@ export const saleHistoryToDto = (saleHistory) => {
 	};
 };
 
+//Usamos para la funcionalidad de devolver un cierto usuario
 export const userToDto = (user) => {
 	return {
 		id: user.id,
@@ -114,6 +118,7 @@ export const userToDto = (user) => {
 	};
 };
 
+//Usamos este cuando tenemos que devolver otra cosa que dentro tiene un usuario. Lo mapeamos con este.
 export const userToSimpleDto = (user) => {
 	return {
 	};
