@@ -90,6 +90,7 @@ export const questionToDto = (question) => {
 	};
 };
 
+//se devuelve igual que como está el objeto pasado, ¿no? ¿Entonces no es medio inútil?
 export const shippingToDto = (shipping) => {
 	return {
 		price: shipping.price,
@@ -98,9 +99,11 @@ export const shippingToDto = (shipping) => {
 
 export const saleHistoryToDto = (saleHistory) => {
 	return {
+		product: productToSimpleDto(saleHistory.product),
 		amount: saleHistory.amount,
 		payment: paymentToDto(saleHistory.payment),
 		date: saleHistory.date,
+		user: userToSimpleDto(saleHistory.user),
 	};
 };
 
@@ -112,8 +115,8 @@ export const userToDto = (user) => {
 		email: user.email,
 		image: user.image,
 		purchaseHistory: user.purchaseHistory.map(purchaseHistoryToDto),
-		products: user.products.map(productToDto),
-		likedProducts: user.likedProducts.map(productToDto),
+		products: user.products.map(productToSimpleDto),
+		likedProducts: user.likedProducts.map(productToSimpleDto),
 		salesHistory: user.salesHistory.map(saleHistoryToDto),
 	};
 };
@@ -121,6 +124,10 @@ export const userToDto = (user) => {
 //Usamos este cuando tenemos que devolver otra cosa que dentro tiene un usuario. Lo mapeamos con este.
 export const userToSimpleDto = (user) => {
 	return {
+		id: user.id,
+		name: user.name,
+		email: user.email,
+		image: user.image,
 	};
 };
 
