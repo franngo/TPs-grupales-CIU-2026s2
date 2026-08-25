@@ -1,6 +1,6 @@
 // import { constante_a_importar } from "../dtos/dtos.js"
 
-class CartController {
+export class CartController {
 	constructor(mercadoLibreService) {
 		this.mercadoLibreService = mercadoLibreService;
 	}
