@@ -6,17 +6,15 @@ export class UserController {
 	constructor(mercadoLibreService) {
 		this.mercadoLibreService = mercadoLibreService;
 	}
-
+    /*
+	//IMPLEMENTAR!!!!
 	getUsers(req, res) {
-		/*
+		
 		  Sin el tokenService no avanzo
-		*/ 
+		
 	}
-    
-	/*
+
 	
-	  Obtiene el usuario actualmente logueado
-	*/
 	getUser(req, res) {
 		
         const userId = req.params.userId;
@@ -26,13 +24,14 @@ export class UserController {
 
         res.json(user);
     }
-    /*
+    
 	  Devuelve los productos del usuario
-	*/ 
+	
 	getUserProducts(req,res){
 		const userId = req.params.userId;
 		  this.mercadoLibreService.getProductsByUser(userId)
 	}
+	*/
 }
 
 export default UserController;

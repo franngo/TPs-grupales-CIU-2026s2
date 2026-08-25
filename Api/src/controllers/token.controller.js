@@ -3,8 +3,8 @@ import jwt from 'jsonwebtoken';
 import { JWT_SECRET } from '../constants.js';
 
 class TokenController {
-  constructor(service) {
-    this.service = service;
+  constructor(mercadoLibreService) {
+    this.mercadoLibreService = mercadoLibreService;
   }
   
   generateToken = (userId) => jwt.sign({ userId }, JWT_SECRET, { expiresIn: '24h' });
@@ -25,7 +25,7 @@ class TokenController {
         }
         try {
           const decoded = this.validateToken(authHeader);
-          const user = this.service.getUser(decoded.userId);
+          const user = this.mercadoLibreService.getUser(decoded.userId);
           req.user = user;
           next();
         } catch (error) {

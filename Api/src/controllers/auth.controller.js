@@ -21,24 +21,29 @@ class AuthController {
             const token = this.tokenController.generateToken(user.id);
 
             const responseData = userToDto(user);
-
+            
+			/**
+			 * Segun fuentes esto ya devuelve 200
+			 */
             res.header(HEADER, token).json(responseData);
 
         } catch (error) {
             if (error.name === "ValidationError") {
                 return res.status(400).json({
-                    message: error.errors
+                    message: "Invalid credentials"
                 });
             }
 
             if (error.name === "UserException") {
                 return res.status(400).json({
-                    message: error.message
+                    message: "Excepcion Usuario"
                 });
             }
         }
     }
-
+	    
 }
+
+
 
 export default AuthController;

@@ -9,6 +9,7 @@ import {
 	PurchaseController,
 	SearchController,
 	UserController,
+	TokenController
 } from "./controllers/index.js";
 import {
 	authRouter,
