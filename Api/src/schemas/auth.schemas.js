@@ -1,6 +1,6 @@
 import { object , string } from 'yup';
 
-export const logingBodySchema = object({
+export const validarSchemaLogin = object({
     email: string().email('Debe ser un email valido').required('El email es obligatorio'),
     password: string().required('La constraseña es obligatoria')
 }).noUnknown(true).strict();
