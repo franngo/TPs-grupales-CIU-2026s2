@@ -24,6 +24,8 @@ const app = express();
 const port = process.env.PORT;
 const mercadolibreService = initSystem();
 
+
+const tokenController = new TokenController(mercadolibreService);
 const userController = new UserController(mercadolibreService);
 const authController = new AuthController(mercadolibreService);
 const productsController = new ProductsController(mercadolibreService);
