@@ -1,20 +1,53 @@
-export const categoryToDto = (category) => {
+export const categoryDTO = (category) => {
 	return {
 		id: category.id,
-		name: category.name,
+		name: category.name
 	};
 };
+
+export const productPageDTO = (productPage) => {
+	return {
+		amountOfPages: productPage.amountOfPages,
+		currentPage: productPage.currentPage,
+		items: productPage.items.map(simpleProductDTO),
+		amountOfElements: productPage.amountOfElements
+	};
+};
+
+export const simpleProductDTO = (product) => {
+	return {
+		id: product.id,
+		owner: simpleUserDTO(product.owner),
+		title: product.title,
+		description: product.description,
+		images: product.images,
+		category: categoryDTO(product.category),
+		price: product.price,
+		shipping: shippingDTO(product.shipping)
+	};
+};
+
+export const simpleUserDTO = (user) => {
+	return {
+		id: user.id,
+		name: user.name,
+		email: user.email,
+		image: user.image
+	};
+};
+
+export const shippingDTO = (shipping) => {
+	return {
+		price: shipping.price
+	};
+};
+
+// ########################################################################################################### //
 
 export const characteristicToDto = (characteristic) => {
 	return {
 		name: characteristic.name,
 		value: characteristic.value,
-	};
-};
-
-export const shippingToDto = (shipping) => {
-	return {
-		price: shipping.price,
 	};
 };
 
