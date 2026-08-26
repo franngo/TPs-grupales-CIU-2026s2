@@ -10,13 +10,11 @@ export class ProductsController {
 		const prodId = req.params.productId;
 		try {
 			const relProds = this.mercadoLibreService.getRelatedProducts(prodId);
-			//const simpleProds = relProds.map(productToSimpleDto);
+			//const simpleProds = relProds.map(productToSimpleDto); 
 			//cambiarlo por que devuelva simpleProds
-			res.status(200).json( { 
-				"relatedProducts" : relProds,
-			});
+			res.status(200).json(relProds); //debe devolver lista de SimpleProductDTO
 		} catch(error) {
-			res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto ${prodId}` });
+			res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto con id ${prodId}` });
 		}
 	}
 
@@ -31,15 +29,17 @@ export class ProductsController {
 
 		try {
 			//VERIFICACIÓN DE LOGIN (se obtiene el usuario en base al token de la petición)
-			const user = this.mercadoLibreService.getUser("u_1") //hardcodeado por ahora. Remplazar
+			//¿obtendría su id o el usuario?
+			//const user = this.mercadoLibreService.getUser("u_1")
+			const userId = "u_1";
 
 			try {
 				//ahora sí, la operación en sí
-
+				const user = this.mercadoLibreService.toggleLike(userId, prodId);
+				res.status(200).json(user); //convertir a UserDTO
 			} catch(error) {
-				res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto ${prodId}` });
+				res.status(404).json({ error: `No existe el producto de id ${prodId}` });
 			}
-
 		} catch(error) {
 			//error por no estar loggeado
 			res.status(401).json({ error: `No se puede realizar esta acción sin estar loggeado. Por favor, realice el login primero.` });
