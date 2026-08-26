@@ -38,7 +38,7 @@ app.use(express.json());
 app.use("/", userRouter(userController));
 app.use("/", authRouter(authController));
 app.use("/", productsRouter(productsController));
-app.use("/", cartRouter(cartController));
+app.use("/cart/", cartRouter(cartController));
 app.use("/", purchaseRouter(purchaseController));
 app.use("/", searchRouter(searchController));
 app.use("/categories/", categoriesRouter(categoriesController));

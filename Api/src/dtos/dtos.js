@@ -42,6 +42,20 @@ export const shippingDTO = (shipping) => {
 	};
 };
 
+export const cartDTO = (cart) => {
+	return {
+		user: simpleUserDTO(cart.user),
+		items: cart.items.map(itemDTO)
+	};
+};
+
+export const itemDTO = (item) => {
+	return {
+		product: simpleProductDTO(item.product),
+		amount: item.amount
+	};
+};
+
 // ########################################################################################################### //
 
 export const characteristicToDto = (characteristic) => {
@@ -100,19 +114,6 @@ export const userToDto = (user) => {
 		products: user.products.map(productToDto),
 		likedProducts: user.likedProducts.map(productToDto),
 		salesHistory: user.salesHistory.map(saleHistoryToDto),
-	};
-};
-
-export const itemToDto = (item) => {
-	return {
-		amount: item.amount,
-		product: productToDto(item.product),
-	};
-};
-
-export const cartToDto = (cart) => {
-	return {
-		items: cart.items.map(itemToDto),
 	};
 };
 
