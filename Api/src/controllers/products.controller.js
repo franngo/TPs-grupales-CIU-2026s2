@@ -18,9 +18,6 @@ export class ProductsController {
 		}
 	}
 
-	//const prod = this.mercadoLibreService.getProduct(id);
-	//questionId
-
 	//Conmuta el estado de "like" de un usuario respecto de un producto (lo saca o lo mete de su lista de likedProducts)
 	updateLike(req, res) {
 		//Al no tener tipos, no puedo mapear distintos tipos de error a distintos responses de error.
@@ -46,7 +43,11 @@ export class ProductsController {
 		}
 	}
 
-	getTest3(req, res) {
+	//const prod = this.mercadoLibreService.getProduct(id);
+	//prodId
+
+	//Pendiente
+	addQuestion(req, res) {
 		const prodId = req.params.productId;
 
 		try {
@@ -66,7 +67,12 @@ export class ProductsController {
 		}
 	}
 
-	getTest4(req, res) {
+	//const prod = this.mercadoLibreService.getProduct(id);
+	//prodId
+	//questionId
+
+	//Pendiente
+	answerQuestion(req, res) {
 		const prodId = req.params.productId;
 		const questionId = req.params.questionId;
 

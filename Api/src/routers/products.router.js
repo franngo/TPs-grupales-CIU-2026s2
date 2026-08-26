@@ -13,11 +13,11 @@ export const productsRouter = (productController) => {
 	);
 	productsRouter.get(
 		"/products/:productId/question",
-		productController.getTest3.bind(productController),
+		productController.addQuestion.bind(productController),
 	);
 	productsRouter.get(
 		"/products/:productId/question/:questionId",
-		productController.getTest4.bind(productController),
+		productController.answerQuestion.bind(productController),
 	);
 
 	return productsRouter;
