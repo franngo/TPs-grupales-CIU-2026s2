@@ -5,18 +5,18 @@ export const productsRouter = (productController) => {
 
 	productsRouter.get(
 		"/products/:productId/related",
-		productController.getTest.bind(productController),
+		productController.getRelatedProducts.bind(productController),
 	);
 	productsRouter.get(
-		"/products/{productId}/like",
+		"/products/:productId/like",
 		productController.getTest2.bind(productController),
 	);
 	productsRouter.get(
-		"/products/{productId}/question",
+		"/products/:productId/question",
 		productController.getTest3.bind(productController),
 	);
 	productsRouter.get(
-		"/products/{productId}/question/{questionId}",
+		"/products/:productId/question/:questionId",
 		productController.getTest4.bind(productController),
 	);
 
