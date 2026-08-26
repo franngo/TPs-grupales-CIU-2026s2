@@ -27,7 +27,7 @@ export class CartController {
 			const { productId, amount } = req.body;
 			const updatedUserCart = this.mercadoLibreService.updateItemCart(userID, productId, amount);
 
-		} catch (UserException) {
+		} catch {
 			return res.status(404).json({ error: 'Unauthorized.' });
 		}
 	}
