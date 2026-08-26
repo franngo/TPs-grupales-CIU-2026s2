@@ -21,7 +21,7 @@ export class CartController {
 	}
 
 	updateUserCart(req, res) {
-		const userID = req.body.user.id;
+		const userID = req.headers['user-id'];
 
 		try {
 			const { productId, amount } = req.body;
@@ -33,6 +33,7 @@ export class CartController {
 	}
 
 	deleteProductUserCart(req, res) {
+		const userID = req.headers['user-id'];
 
 	}
 }
