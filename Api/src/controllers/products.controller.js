@@ -24,18 +24,17 @@ export class ProductsController {
 	//questionId
 
 	//Conmuta el estado de "like" de un usuario respecto de un producto (lo saca o lo mete de su lista de likedProducts)
-	getTest2(req, res) {
-		//VERIFICACIÓN DE LOGIN (se obtiene el usuario en base al token de la petición)
-		const user = {} //remplazar
-		
+	updateLike(req, res) {
 		//Al no tener tipos, no puedo mapear distintos tipos de error a distintos responses de error.
 		//Solución por ahora: try-catch anidado. Fijarse si hay algo mejor.
+		const prodId = req.params.productId;
 
 		try {
 			//VERIFICACIÓN DE LOGIN (se obtiene el usuario en base al token de la petición)
-			const user = {} //remplazar
+			const user = this.mercadoLibreService.getUser("u_1") //hardcodeado por ahora. Remplazar
 
 			try {
+				//ahora sí, la operación en sí
 
 			} catch(error) {
 				res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto ${prodId}` });
@@ -43,50 +42,48 @@ export class ProductsController {
 
 		} catch(error) {
 			//error por no estar loggeado
-			res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto ${prodId}` });
-		}
-
-		const prodId = req.params.productId;
-
-		try {
-			console.log("Funciona el Products Controller.");
-			let a = this.mercadoLibreService.getProduct("p_1");
-			res.json( { 
-				"id" : a.id,
-				"nombre" : a.title,
-			});
-		} catch(error) {
-			res.status(404).json({ error: "Salió mal" });
+			res.status(401).json({ error: `No se puede realizar esta acción sin estar loggeado. Por favor, realice el login primero.` });
 		}
 	}
 
 	getTest3(req, res) {
-		//VERIFICACIÓN DE LOGIN (se obtiene el usuario en base al token de la petición)
+		const prodId = req.params.productId;
 
 		try {
-			console.log("Funciona el Products Controller.");
-			let a = this.mercadoLibreService.getProduct("p_1");
-			res.json( { 
-				"id" : a.id,
-				"nombre" : a.title,
-			});
+			//VERIFICACIÓN DE LOGIN (se obtiene el usuario en base al token de la petición)
+			const user = this.mercadoLibreService.getUser("u_1") //hardcodeado por ahora. Remplazar
+
+			try {
+				//ahora sí, la operación en sí
+
+			} catch(error) {
+				res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto ${prodId}` });
+			}
+
 		} catch(error) {
-			res.status(404).json({ error: "Salió mal" });
+			//error por no estar loggeado
+			res.status(401).json({ error: `No se puede realizar esta acción sin estar loggeado. Por favor, realice el login primero.` });
 		}
 	}
 
 	getTest4(req, res) {
-		//VERIFICACIÓN DE LOGIN (se obtiene el usuario en base al token de la petición)
+		const prodId = req.params.productId;
+		const questionId = req.params.questionId;
 
 		try {
-			console.log("Funciona el Products Controller.");
-			let a = this.mercadoLibreService.getProduct("p_1");
-			res.json( { 
-				"id" : a.id,
-				"nombre" : a.title,
-			});
+			//VERIFICACIÓN DE LOGIN (se obtiene el usuario en base al token de la petición)
+			const user = this.mercadoLibreService.getUser("u_1") //hardcodeado por ahora. Remplazar
+
+			try {
+				//ahora sí, la operación en sí
+
+			} catch(error) {
+				res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto ${prodId}` });
+			}
+
 		} catch(error) {
-			res.status(404).json({ error: "Salió mal" });
+			//error por no estar loggeado
+			res.status(401).json({ error: `No se puede realizar esta acción sin estar loggeado. Por favor, realice el login primero.` });
 		}
 	}
 

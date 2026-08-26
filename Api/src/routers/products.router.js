@@ -9,7 +9,7 @@ export const productsRouter = (productController) => {
 	);
 	productsRouter.get(
 		"/products/:productId/like",
-		productController.getTest2.bind(productController),
+		productController.updateLike.bind(productController),
 	);
 	productsRouter.get(
 		"/products/:productId/question",
