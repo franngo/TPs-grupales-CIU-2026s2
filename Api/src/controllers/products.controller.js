@@ -5,14 +5,14 @@ export class ProductsController {
 		this.mercadoLibreService = mercadoLibreService;
 	}
 
-	//Devuelve una lista de SimpleProductDTO
+	//Devuelve una lista de SimpleProductDTO (porque está declarado así en el Swagger)
 	getRelatedProducts(req, res) {
 		const id = req.params.productId;
 		try {
 			const relProds = this.mercadoLibreService.getRelatedProducts(id);
 			//const simpleProds = relProds.map(productToSimpleDto);
 			//cambiarlo por que devuelva simpleProds
-			res.json( { 
+			res.status(200).json( { 
 				"relatedProducts" : relProds,
 			});
 		} catch(error) {
