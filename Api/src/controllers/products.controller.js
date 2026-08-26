@@ -47,6 +47,7 @@ export class ProductsController {
 	//prodId
 
 	//Pendiente
+	//Devuelve un ProductDTO
 	addQuestion(req, res) {
 		const prodId = req.params.productId;
 
@@ -72,6 +73,7 @@ export class ProductsController {
 	//questionId
 
 	//Pendiente
+	//Devuelve un ProductDTO
 	answerQuestion(req, res) {
 		const prodId = req.params.productId;
 		const questionId = req.params.questionId;
