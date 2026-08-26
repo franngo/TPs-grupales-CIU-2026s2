@@ -4,8 +4,20 @@ export const productsRouter = (productController) => {
 	const productsRouter = express.Router();
 
 	productsRouter.get(
-		"/users/",
+		"/products/:productId/related",
 		productController.getTest.bind(productController),
+	);
+	productsRouter.get(
+		"/products/{productId}/like",
+		productController.getTest2.bind(productController),
+	);
+	productsRouter.get(
+		"/products/{productId}/question",
+		productController.getTest3.bind(productController),
+	);
+	productsRouter.get(
+		"/products/{productId}/question/{questionId}",
+		productController.getTest4.bind(productController),
 	);
 
 	return productsRouter;
