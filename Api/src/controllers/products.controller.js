@@ -7,23 +7,46 @@ export class ProductsController {
 
 	//Devuelve una lista de SimpleProductDTO (porque está declarado así en el Swagger)
 	getRelatedProducts(req, res) {
-		const id = req.params.productId;
+		const prodId = req.params.productId;
 		try {
-			const relProds = this.mercadoLibreService.getRelatedProducts(id);
+			const relProds = this.mercadoLibreService.getRelatedProducts(prodId);
 			//const simpleProds = relProds.map(productToSimpleDto);
 			//cambiarlo por que devuelva simpleProds
 			res.status(200).json( { 
 				"relatedProducts" : relProds,
 			});
 		} catch(error) {
-			res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto ${id}` });
+			res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto ${prodId}` });
 		}
 	}
 
 	//const prod = this.mercadoLibreService.getProduct(id);
+	//questionId
 
+	//Conmuta el estado de "like" de un usuario respecto de un producto (lo saca o lo mete de su lista de likedProducts)
 	getTest2(req, res) {
-		//LOGIN
+		//VERIFICACIÓN DE LOGIN (se obtiene el usuario en base al token de la petición)
+		const user = {} //remplazar
+		
+		//Al no tener tipos, no puedo mapear distintos tipos de error a distintos responses de error.
+		//Solución por ahora: try-catch anidado. Fijarse si hay algo mejor.
+
+		try {
+			//VERIFICACIÓN DE LOGIN (se obtiene el usuario en base al token de la petición)
+			const user = {} //remplazar
+
+			try {
+
+			} catch(error) {
+				res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto ${prodId}` });
+			}
+
+		} catch(error) {
+			//error por no estar loggeado
+			res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto ${prodId}` });
+		}
+
+		const prodId = req.params.productId;
 
 		try {
 			console.log("Funciona el Products Controller.");
@@ -38,7 +61,7 @@ export class ProductsController {
 	}
 
 	getTest3(req, res) {
-		//LOGIN
+		//VERIFICACIÓN DE LOGIN (se obtiene el usuario en base al token de la petición)
 
 		try {
 			console.log("Funciona el Products Controller.");
@@ -53,7 +76,7 @@ export class ProductsController {
 	}
 
 	getTest4(req, res) {
-		//LOGIN
+		//VERIFICACIÓN DE LOGIN (se obtiene el usuario en base al token de la petición)
 
 		try {
 			console.log("Funciona el Products Controller.");
