@@ -1,8 +1,19 @@
 // import { constante_a_importar } from "../dtos/dtos.js"
 
 import { 
+	cartToDto,
+	categoryToDto,
+	characteristicToDto,
+	itemToDto,
+	paymentToDto,
+	productToDto,
 	productToSimpleDto,
+	purchaseHistoryToDto,
+	questionToDto,
+	shippingToDto,
+	saleHistoryToDto,
 	userToDto,
+	userToSimpleDto,
 } from "../dtos/dtos.js";
 
 export class ProductsController {
@@ -13,6 +24,7 @@ export class ProductsController {
 	//Devuelve una lista de SimpleProductDTO (porque está declarado así en el Swagger)
 	getRelatedProducts(req, res) {
 		const prodId = req.params.productId;
+
 		try {
 			const relProds = this.mercadoLibreService.getRelatedProducts(prodId);
 			const simpleProds = relProds.map(productToSimpleDto); 
