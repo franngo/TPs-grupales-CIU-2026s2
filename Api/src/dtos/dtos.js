@@ -44,7 +44,7 @@ export const productosUsuario = (productos) => {
 export const productToDto = (product) => {
 	return {
 		id: product.id,
-		owner: userToSimpleDto(product.user),
+		owner: userToSimpleDto(product.owner),
 		title: product.title,
 		description: product.description,
 		images: product.images,
@@ -61,7 +61,7 @@ export const productToDto = (product) => {
 export const productToSimpleDto = (product) => {
 	return {
 		id: product.id,
-		owner: userToSimpleDto(product.user),
+		owner: userToSimpleDto(product.owner),
 		title: product.title,
 		description: product.description,
 		images: product.images,
