@@ -21,7 +21,8 @@ export class ProductsController {
 		this.mercadoLibreService = mercadoLibreService;
 	}
 
-	//Devuelve una lista de SimpleProductDTO (porque está declarado así en el Swagger)
+	//Devuelve la lista de productos relacionados al producto dado.
+	//Devuelve una lista de SimpleProductDTO
 	getRelatedProducts(req, res) {
 		const prodId = req.params.productId;
 
@@ -34,7 +35,8 @@ export class ProductsController {
 		}
 	}
 
-	//Conmuta el estado de "like" de un usuario respecto de un producto (lo saca o lo mete de su lista de likedProducts)
+	//Conmuta el estado de "like" del usuario loggeado respecto de un producto dado (lo saca o lo mete de su lista de likedProducts).
+	//Devuelve un UserDTO (que es el del usuario loggeado).
 	updateLike(req, res) {
 		//Al no tener tipos, no puedo mapear distintos tipos de error a distintos responses de error.
 		//Solución por ahora: try-catch anidado. Fijarse si hay algo mejor.
@@ -47,7 +49,6 @@ export class ProductsController {
 			const userId = "u_1";
 
 			try {
-				//ahora sí, la operación en sí
 				const user = this.mercadoLibreService.toggleLike(userId, prodId);
 				res.status(200).json(userToDto(user));
 			} catch(error) {
@@ -60,10 +61,15 @@ export class ProductsController {
 	}
 
 	//const prod = this.mercadoLibreService.getProduct(id);
-	//prodId
-
 	//Pendiente
-	//Devuelve un ProductDTO
+	//recibimos prodId
+	/*
+	Recibimos un body así:
+	{
+  		"text": "texto con la pregunta"
+	}
+	*/
+	//Devuelve un ProductDTO (que es el del producto sobre el cual se agregó una pregunta).
 	addQuestion(req, res) {
 		const prodId = req.params.productId;
 
@@ -71,11 +77,14 @@ export class ProductsController {
 			//VERIFICACIÓN DE LOGIN (se obtiene el usuario en base al token de la petición)
 			const user = this.mercadoLibreService.getUser("u_1") //hardcodeado por ahora. Remplazar
 
+			//falta verificación de los datos recibidos. Se hace con yup o zod. En caso de error, debemos tirar un 400.
+
 			try {
 				//ahora sí, la operación en sí
-
+				
+				res.status(201).json("Pregunta creada exitosamente");
 			} catch(error) {
-				res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto ${prodId}` });
+				res.status(404).json({ error: `No existe el producto de id ${prodId}` });
 			}
 
 		} catch(error) {
@@ -85,10 +94,8 @@ export class ProductsController {
 	}
 
 	//const prod = this.mercadoLibreService.getProduct(id);
-	//prodId
-	//questionId
-
 	//Pendiente
+	//recibimos prodId y questionId
 	//Devuelve un ProductDTO
 	answerQuestion(req, res) {
 		const prodId = req.params.productId;
