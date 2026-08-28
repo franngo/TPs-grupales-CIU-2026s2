@@ -137,8 +137,6 @@ export class ProductsController {
 		const text = req.body.text;
 
 		try {
-			//TAMBIÉN ACÁ HAY QUE VERIFICAR QUE EL USER SÍ ES OWNER DEL PRODUCT. SI NO SE DA ESE CASO (QuestionException), HABRÍA QUE TIRAR 403.
-
 			const prod = this.mercadoLibreService.addAnswer(userId, prodId, questionId, text);
 			res.status(200).json(toProductDTO(prod));	
 		} catch(error) {
