@@ -1,19 +1,19 @@
 // import { constante_a_importar } from "../dtos/dtos.js"
 
 import { 
-	cartToDto,
-	categoryToDto,
-	characteristicToDto,
-	itemToDto,
-	paymentToDto,
-	productToDto,
-	productToSimpleDto,
-	purchaseHistoryToDto,
-	questionToDto,
-	shippingToDto,
-	saleHistoryToDto,
-	userToDto,
-	userToSimpleDto,
+	toCartDTO,
+	toCategoryDTO,
+	toCharacteristicDTO,
+	toItemDTO,
+	toPaymentDTO,
+	toProductDTO,
+	toSimpleProductDTO,
+	toPurchaseHistoryDTO,
+	toQuestionDTO,
+	toShippingDTO,
+	toSaleHistoryDTO,
+	toUserDTO,
+	toSimpleUserDTO,
 } from "../dtos/dtos.js";
 
 export class ProductsController {
@@ -28,7 +28,7 @@ export class ProductsController {
 
 		try {
 			const relProds = this.mercadoLibreService.getRelatedProducts(prodId);
-			const simpleProds = relProds.map(productToSimpleDto); 
+			const simpleProds = relProds.map(toSimpleProductDTO); 
 			res.status(200).json(simpleProds); 
 		} catch(error) {
 			res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto con id ${prodId}` });
@@ -50,7 +50,7 @@ export class ProductsController {
 
 			try {
 				const user = this.mercadoLibreService.toggleLike(userId, prodId);
-				res.status(200).json(userToDto(user));
+				res.status(200).json(toUserDTO(user));
 			} catch(error) {
 				res.status(404).json({ error: `No existe el producto de id ${prodId}` });
 			}
