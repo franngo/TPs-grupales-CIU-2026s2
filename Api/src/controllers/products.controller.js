@@ -32,6 +32,7 @@ export class ProductsController {
 			res.status(200).json(simpleProds); 
 		} catch(error) {
 			const errorName = error.name;
+
 			// Error de producto no encontrado
 			if (errorName === "ProductException") {
 				res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto con id ${prodId} porque este no existe.` });
@@ -42,25 +43,30 @@ export class ProductsController {
 	//Conmuta el estado de "like" del usuario loggeado respecto de un producto dado (lo saca o lo mete de su lista de likedProducts).
 	//Devuelve un UserDTO (que es el del usuario loggeado).
 	updateLike(req, res) {
-		//Al no tener tipos, no puedo mapear distintos tipos de error a distintos responses de error.
-		//Solución por ahora: try-catch anidado. Fijarse si hay algo mejor.
+		//VERIFICACIÓN DE LOGIN (se obtiene el id del usuario en base al token de la petición)
+		//Si falla, lanzaríamos un 401.
+		//Se realiza la verificación de login en tokenController.checkRole("user");
+
+		const userId = "u_1"; //hardcodeado por ahora. Remplazar por el id del usuario del token ya validado.
+
 		const prodId = req.params.productId;
 
 		try {
-			//VERIFICACIÓN DE LOGIN (se obtiene el usuario en base al token de la petición)
-			//¿obtendría su id o el usuario?
-			//const user = this.mercadoLibreService.getUser("u_1")
-			const userId = "u_1"; //hardcodeado por ahora. Remplazar
+			const user = this.mercadoLibreService.toggleLike(userId, prodId);
+			res.status(200).json(toUserDTO(user));
+		} catch(error) {
+			const errorName = error.name;
 
-			try {
-				const user = this.mercadoLibreService.toggleLike(userId, prodId);
-				res.status(200).json(toUserDTO(user));
-			} catch(error) {
+			// Error de usuario no encontrado
+			if (errorName === "UserException") {
+				res.status(404).json({ error: `No existe el usuario de id ${userId}` });
+			}
+
+			// Error de producto no encontrado
+			if (errorName === "ProductException") {
+				const prodId = req.params.productId;
 				res.status(404).json({ error: `No existe el producto de id ${prodId}` });
 			}
-		} catch(error) {
-			//error por no estar loggeado
-			res.status(401).json({ error: `No se puede realizar esta acción sin estar loggeado. Por favor, realice el login primero.` });
 		}
 	}
 
