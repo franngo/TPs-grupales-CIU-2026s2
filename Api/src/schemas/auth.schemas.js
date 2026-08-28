@@ -11,3 +11,5 @@ export const registerBodySchema = object({
     password: string().required(),
     image: string().url().required()
 }).noUnknown(true).strict();
+
+
