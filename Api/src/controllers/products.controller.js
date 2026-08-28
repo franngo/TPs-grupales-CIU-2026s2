@@ -83,6 +83,8 @@ export class ProductsController {
 
 			const text = req.body.text;
 
+			//TAMBIÉN ACÁ HAY QUE VERIFICAR QUE EL USER NO ES OWNER DEL PRODUCT. SI ES ASÍ, HABRÍA QUE TIRAR 403.
+
 			try {
 				const prod = this.mercadoLibreService.addQuestion(userId, prodId, text);
 				res.status(201).json(toProductDTO(prod));
