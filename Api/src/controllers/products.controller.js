@@ -65,7 +65,6 @@ export class ProductsController {
 
 			// Error de producto no encontrado
 			if (errorName === "ProductException") {
-				const prodId = req.params.productId;
 				res.status(404).json({ error: `No existe el producto de id ${prodId}` });
 			}
 		}
@@ -88,22 +87,30 @@ export class ProductsController {
 
 		const prodId = req.params.productId;
 
+		//falta verificación de los datos recibidos. Se hace con yup o zod. En caso de error, debemos tirar un 400.
+
+		const text = req.body.text;
+
 		try {
-			//falta verificación de los datos recibidos. Se hace con yup o zod. En caso de error, debemos tirar un 400.
+			const prod = this.mercadoLibreService.addQuestion(userId, prodId, text);
+			res.status(201).json(toProductDTO(prod));
+		} catch(error) {
+			const errorName = error.name;
 
-			const text = req.body.text;
+			// Error de usuario no encontrado
+			if (errorName === "UserException") {
+				res.status(404).json({ error: `No existe el usuario de id ${userId}` });
+			}
 
-			//TAMBIÉN ACÁ HAY QUE VERIFICAR QUE EL USER NO ES OWNER DEL PRODUCT. SI SE DA ESE CASO (QuestionException), HABRÍA QUE TIRAR 403.
-
-			try {
-				const prod = this.mercadoLibreService.addQuestion(userId, prodId, text);
-				res.status(201).json(toProductDTO(prod));
-			} catch(error) {
+			// Error de producto no encontrado
+			if (errorName === "ProductException") {
 				res.status(404).json({ error: `No existe el producto de id ${prodId}` });
 			}
-		} catch(error) {
-			//error por no estar loggeado
-			res.status(401).json({ error: `No se puede realizar esta acción sin estar loggeado. Por favor, realice el login primero.` });
+
+			// Error derivado de que el usuario que realiza la pregunta es el dueño del producto (se pregunta a sí mismo)
+			if (errorName === "QuestionException") {
+				res.status(403).json({ error: `El usuario de id ${userId} es dueño del producto de id ${prodId}, por lo que no puede realizar preguntas sobre este.` });
+			}
 		}
 	}
 
