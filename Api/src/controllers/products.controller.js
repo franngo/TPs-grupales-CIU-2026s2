@@ -83,7 +83,7 @@ export class ProductsController {
 
 			const text = req.body.text;
 
-			//TAMBIÉN ACÁ HAY QUE VERIFICAR QUE EL USER NO ES OWNER DEL PRODUCT. SI ES ASÍ, HABRÍA QUE TIRAR 403.
+			//TAMBIÉN ACÁ HAY QUE VERIFICAR QUE EL USER NO ES OWNER DEL PRODUCT. SI SE DA ESE CASO (QuestionException), HABRÍA QUE TIRAR 403.
 
 			try {
 				const prod = this.mercadoLibreService.addQuestion(userId, prodId, text);
@@ -91,7 +91,6 @@ export class ProductsController {
 			} catch(error) {
 				res.status(404).json({ error: `No existe el producto de id ${prodId}` });
 			}
-
 		} catch(error) {
 			//error por no estar loggeado
 			res.status(401).json({ error: `No se puede realizar esta acción sin estar loggeado. Por favor, realice el login primero.` });
@@ -110,17 +109,20 @@ export class ProductsController {
 			//VERIFICACIÓN DE LOGIN (se obtiene el usuario en base al token de la petición)
 			//¿obtendría su id o el usuario?
 			//const user = this.mercadoLibreService.getUser("u_1")
-			const userId = "u_1"; //hardcodeado por ahora. Remplazar
+			const userId = "u_2"; //hardcodeado por ahora. Remplazar
 
 			//falta verificación de los datos recibidos. Se hace con yup o zod. En caso de error, debemos tirar un 400.
 
+			const text = req.body.text;
+
+			//TAMBIÉN ACÁ HAY QUE VERIFICAR QUE EL USER SÍ ES OWNER DEL PRODUCT. SI NO SE DA ESE CASO (QuestionException), HABRÍA QUE TIRAR 403.
+
 			try {
-				//ahora sí, la operación en sí
-
+				const prod = this.mercadoLibreService.addAnswer(userId, prodId, questionId, text);
+				res.status(200).json(toProductDTO(prod));	
 			} catch(error) {
-				res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto ${prodId}` });
+				res.status(404).json({ error: `No existe el producto de id ${prodId}` });
 			}
-
 		} catch(error) {
 			//error por no estar loggeado
 			res.status(401).json({ error: `No se puede realizar esta acción sin estar loggeado. Por favor, realice el login primero.` });
