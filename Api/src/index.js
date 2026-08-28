@@ -28,7 +28,7 @@ const mercadolibreService = initSystem();
 
 const tokenController = new TokenController(mercadolibreService);
 const userController = new UserController(mercadolibreService);
-const authController = new AuthController(mercadolibreService);
+const authController = new AuthController(mercadolibreService,tokenController);
 const productsController = new ProductsController(mercadolibreService);
 const cartController = new CartController(mercadolibreService);
 const purchaseController = new PurchaseController(mercadolibreService);

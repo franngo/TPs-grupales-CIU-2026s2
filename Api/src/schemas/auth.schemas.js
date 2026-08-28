@@ -5,11 +5,11 @@ export const validarSchemaLogin = object({
     password: string().required('La constraseña es obligatoria')
 }).noUnknown(true).strict();
 
-export const registerBodySchema = object({
-    name: string().required(),
-    email: string().email().required(),
-    password: string().required(),
-    image: string().url().required()
+export const validarSchemaRegister = object({
+    name: string().required("debe ser un nombre valido"),
+    email: string().email().required('Debe ser un email valido'),
+    password: string().required('Debe ser una contraseña valida'),
+    image: string().url().required('Debe ser un email valido')
 }).noUnknown(true).strict();
 
 

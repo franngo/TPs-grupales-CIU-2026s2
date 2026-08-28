@@ -13,7 +13,7 @@ export class AuthController {
     const { email, password } = req.body;
 
     try {
-        console.log("1 - antes del login");
+        
 
         const user = this.mercadoLibreService.login(email, password);
    
@@ -35,48 +35,37 @@ export class AuthController {
     }
 }
 
-	// async register(req, res) {
-    //     const { name, email, password, image } = req.body;
+	async register(req, res) {
+        const { name, email, password, image } = req.body;
 
-    //     const draftUser = {
-    //         name,
-    //         email,
-    //         password,
-    //         image
-    //     };
+        const draftNewUser = {
+            name,
+            email,
+            password,
+            image
+        };
 
-    //     try {
-    //         const validatedData = await registerBodySchema.validate(
-    //             req.body,
-    //             { abortEarly: false }
-    //         );
+        try {
+           
+            const user = this.mercadoLibreService.registerNewUser(draftNewUser);
 
-    //         const user = this.mercadoLibreService.register(
-    //             draftUser,
-    //             validatedData
-    //         );
+            const token = this.tokenController.generateToken(user.id);
 
-    //         const token = this.tokenController.generateToken(user.id);
-
-    //         const responseData = toUserDTO(user)
+            const responseData = toUserDTO(user)
                 
+            res.header(HEADER, token).json(responseData);
 
-    //         res.header(HEADER, token).json(responseData);
+        } catch (error) {
+              console.error("ERROR EN REGISTER:", error);
 
-    //     } catch (error) {
-    //         if (error.name === "ValidationError") {
-    //             return res.status(400).json({
-    //                 message: error.errors
-    //             });
-    //         }
-
-    //         if (error.name === "UserException") {
-    //             return res.status(400).json({
-    //                 message: error.message
-    //             });
-    //         }
-    //     }
-    // }
+                return res.status(400).json({
+                    message: error.message
+                });
+        //   return res.status(400).json({
+        //      message: "Invalid data"
+        // });
+        }
+    }
 	    
 }
 
