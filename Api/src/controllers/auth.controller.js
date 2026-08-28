@@ -1,6 +1,6 @@
 // import { constante_a_importar } from "../dtos/dtos.js"
 import { HEADER } from '../constants.js'
-import { userToDto } from '../dtos/dtos.js';
+import { toUserDTO, userToDto } from '../dtos/dtos.js';
 
 class AuthController {
     
@@ -37,6 +37,49 @@ class AuthController {
             if (error.name === "UserException") {
                 return res.status(400).json({
                     message: "Excepcion Usuario"
+                });
+            }
+        }
+    }
+
+	async register(req, res) {
+        const { name, email, password, image } = req.body;
+
+        const draftUser = {
+            name,
+            email,
+            password,
+            image
+        };
+
+        try {
+            const validatedData = await registerBodySchema.validate(
+                req.body,
+                { abortEarly: false }
+            );
+
+            const user = this.mercadoLibreService.register(
+                draftUser,
+                validatedData
+            );
+
+            const token = this.tokenController.generateToken(user.id);
+
+            const responseData = toUserDTO(user)
+                
+
+            res.header(HEADER, token).json(responseData);
+
+        } catch (error) {
+            if (error.name === "ValidationError") {
+                return res.status(400).json({
+                    message: error.errors
+                });
+            }
+
+            if (error.name === "UserException") {
+                return res.status(400).json({
+                    message: error.message
                 });
             }
         }
