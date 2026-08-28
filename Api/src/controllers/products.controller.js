@@ -152,7 +152,7 @@ export class ProductsController {
 				res.status(404).json({ error: `No existe el producto de id ${prodId}` });
 			}
 
-			// Error derivado de que el usuario que añade la respuesta NO es el dueño del producto (responde una pregunta que no le corresponde)
+			// Error derivado de que, o bien la pregunta no existe, o bien el usuario que añade la respuesta NO es el dueño del producto (responde una pregunta que no le corresponde).
 			if (errorName === "QuestionException") {
 				res.status(403).json({ error: `O bien la pregunta de id ${questionId} no existe, o bien el usuario de id ${userId} no es dueño del producto de id ${prodId}, por lo que no puede responder la pregunta de id ${questionId}` });
 			}
