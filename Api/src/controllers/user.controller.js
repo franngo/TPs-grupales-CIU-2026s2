@@ -1,19 +1,19 @@
-// import { constante_a_importar } from "../dtos/dtos.js"
-
-import { userToDto } from "../dtos/dtos";
+import { toUserDTO } from "../dtos/dtos.js";
 
 export class UserController {
 	constructor(mercadoLibreService) {
 		this.mercadoLibreService = mercadoLibreService;
 	}
-    /*
+    
 	//IMPLEMENTAR!!!!
 	getUsers(req, res) {
 		
-		  Sin el tokenService no avanzo
+		 
 		
 	}
-
+	getUser(req,res){}
+	getUserProducts(req,res){}
+    /*
 	
 	getUser(req, res) {
 		

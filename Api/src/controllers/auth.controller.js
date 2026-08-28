@@ -1,8 +1,7 @@
-// import { constante_a_importar } from "../dtos/dtos.js"
 import { HEADER } from '../utils/constants.js'
-import { toUserDTO, userToDto } from '../dtos/dtos.js';
+import { toUserDTO, } from '../dtos/dtos.js';
 
-class AuthController {
+export class AuthController {
     
 	constructor(mercadoLibreService,tokenController) {
 		this.mercadoLibreService = mercadoLibreService;
@@ -20,7 +19,7 @@ class AuthController {
 
             const token = this.tokenController.generateToken(user.id);
 
-            const responseData = userToDto(user);
+            const responseData = toUserDTO(user);
             
 			/**
 			 * Segun fuentes esto ya devuelve 200
@@ -86,7 +85,5 @@ class AuthController {
     }
 	    
 }
-
-
 
 export default AuthController;

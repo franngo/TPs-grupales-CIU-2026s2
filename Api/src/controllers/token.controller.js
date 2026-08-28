@@ -1,8 +1,8 @@
 import jwt from 'jsonwebtoken';
 
-import { JWT_SECRET } from '../constants.js';
+import { JWT_SECRET } from '../utils/constants.js';
 
-class TokenController {
+export class TokenController {
   constructor(mercadoLibreService) {
     this.mercadoLibreService = mercadoLibreService;
   }
