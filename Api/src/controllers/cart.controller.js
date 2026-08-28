@@ -1,6 +1,4 @@
-// import { constante_a_importar } from "../dtos/dtos.js"
-
-import {cartDTO} from "../dtos/dtos.js";
+import { cartDTO } from "../dtos/dtos.js";
 
 export class CartController {
 	constructor(mercadoLibreService) {
@@ -8,32 +6,49 @@ export class CartController {
 	}
 
 	getUserCart(req, res) {
-		const userID = req.headers['user-id'];
-		let userCartDTO;
+		const userID = req.get('user-id');
 
 		try {
 			const userCart = this.mercadoLibreService.getCart(userID);
-			userCartDTO = cartDTO(userCart);
-			return res.status(200).json(userCartDTO);
+			return res.status(200).json(cartDTO(userCart));
 		} catch {
 			return res.status(401).json({ error: 'Unauthorized.' });
 		}
 	}
 
 	updateUserCart(req, res) {
-		const userID = req.headers['user-id'];
+		const userID = req.get('user-id');
+		const { productId, amount } = req.body;
+
+		if (!userID) {
+			return res.status(401).json({ error: 'Unauthorized.' });
+		}
+
+		if (!productId || amount === undefined) {
+			return res.status(400).json({ error: 'Invalid data.' });
+		}
 
 		try {
-			const { productId, amount } = req.body;
-			const updatedUserCart = this.mercadoLibreService.updateItemCart(userID, productId, amount);
-
+			this.mercadoLibreService.getUser(userID);
 		} catch {
-			return res.status(404).json({ error: 'Unauthorized.' });
+			return res.status(401).json({ error: 'Unauthorized.' });
+		}
+
+		try {
+			const updatedUserCart = this.mercadoLibreService.updateItemCart(userID, productId, amount);
+			return res.status(200).json(cartDTO(updatedUserCart));
+		} catch {
+			return res.status(404).json({ error: 'Product not found.' });
 		}
 	}
 
 	deleteProductUserCart(req, res) {
 		const userID = req.headers['user-id'];
 
+		try {
+
+		} catch {
+			return res.status(401).json({ error: 'Unauthorized.' });
+		}
 	}
 }
