@@ -31,7 +31,11 @@ export class ProductsController {
 			const simpleProds = relProds.map(toSimpleProductDTO); 
 			res.status(200).json(simpleProds); 
 		} catch(error) {
-			res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto con id ${prodId}` });
+			const errorName = error.name;
+			// Error de producto no encontrado
+			if (errorName === "ProductException") {
+				res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto con id ${prodId} porque este no existe.` });
+			}
 		}
 	}
 
