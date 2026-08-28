@@ -7,15 +7,15 @@ export const productsRouter = (productController) => {
 		"/products/:productId/related",
 		productController.getRelatedProducts.bind(productController),
 	);
-	productsRouter.get(
+	productsRouter.put(
 		"/products/:productId/like",
 		productController.updateLike.bind(productController),
 	);
-	productsRouter.get(
+	productsRouter.post(
 		"/products/:productId/question",
 		productController.addQuestion.bind(productController),
 	);
-	productsRouter.get(
+	productsRouter.put(
 		"/products/:productId/question/:questionId",
 		productController.answerQuestion.bind(productController),
 	);

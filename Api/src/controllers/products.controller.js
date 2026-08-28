@@ -46,7 +46,7 @@ export class ProductsController {
 			//VERIFICACIÓN DE LOGIN (se obtiene el usuario en base al token de la petición)
 			//¿obtendría su id o el usuario?
 			//const user = this.mercadoLibreService.getUser("u_1")
-			const userId = "u_1";
+			const userId = "u_1"; //hardcodeado por ahora. Remplazar
 
 			try {
 				const user = this.mercadoLibreService.toggleLike(userId, prodId);
@@ -75,14 +75,17 @@ export class ProductsController {
 
 		try {
 			//VERIFICACIÓN DE LOGIN (se obtiene el usuario en base al token de la petición)
-			const user = this.mercadoLibreService.getUser("u_1") //hardcodeado por ahora. Remplazar
+			//¿obtendría su id o el usuario?
+			//const user = this.mercadoLibreService.getUser("u_1")
+			const userId = "u_1"; //hardcodeado por ahora. Remplazar
 
 			//falta verificación de los datos recibidos. Se hace con yup o zod. En caso de error, debemos tirar un 400.
 
+			const text = req.body.text;
+
 			try {
-				//ahora sí, la operación en sí
-				
-				res.status(201).json("Pregunta creada exitosamente");
+				const prod = this.mercadoLibreService.addQuestion(userId, prodId, text);
+				res.status(201).json(toProductDTO(prod));
 			} catch(error) {
 				res.status(404).json({ error: `No existe el producto de id ${prodId}` });
 			}
@@ -103,7 +106,11 @@ export class ProductsController {
 
 		try {
 			//VERIFICACIÓN DE LOGIN (se obtiene el usuario en base al token de la petición)
-			const user = this.mercadoLibreService.getUser("u_1") //hardcodeado por ahora. Remplazar
+			//¿obtendría su id o el usuario?
+			//const user = this.mercadoLibreService.getUser("u_1")
+			const userId = "u_1"; //hardcodeado por ahora. Remplazar
+
+			//falta verificación de los datos recibidos. Se hace con yup o zod. En caso de error, debemos tirar un 400.
 
 			try {
 				//ahora sí, la operación en sí
