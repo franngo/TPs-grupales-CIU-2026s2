@@ -1,5 +1,6 @@
 import express from "express";
 
+
 export const authRouter = (authController) => {
 	const authRouter = express.Router();
 
@@ -7,3 +8,6 @@ export const authRouter = (authController) => {
 
 	return authRouter;
 };
+
+
+

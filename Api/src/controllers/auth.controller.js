@@ -1,10 +1,10 @@
 // import { constante_a_importar } from "../dtos/dtos.js"
-import { HEADER } from '../constants.js'
+import { HEADER } from '../utils/constants.js'
 import { toUserDTO, userToDto } from '../dtos/dtos.js';
 
 class AuthController {
     
-	constructor(mercadoLibreService) {
+	constructor(mercadoLibreService,tokenController) {
 		this.mercadoLibreService = mercadoLibreService;
 		this.tokenController = tokenController;
 	}

@@ -13,11 +13,8 @@ class TokenController {
 
   checkRole = (role) => {
     return (req, res, next) => {
-      if (role === 'public') {
-        next();
-        return
-      }
-      if (role === 'admin' || role === 'user') {
+     
+      if ( role === 'user') {
         const authHeader = req.headers.authorization;
         if (!authHeader) {
           res.status(401).json({ error: 'Authorization header is required' });
