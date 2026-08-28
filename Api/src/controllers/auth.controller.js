@@ -10,23 +10,30 @@ export class AuthController {
 
 
     async login(req, res) {
-        const {email, password} = await validarSchemaLogin.validate(req.body, { abortEarly: false });
+    const { email, password } = req.body;
 
-        try{
+    try {
+        console.log("1 - antes del login");
 
         const user = this.mercadoLibreService.login(email, password);
+   
+
         const token = this.tokenController.generateToken(user.id);
+     
 
         const responseData = toUserDTO(user);
+       
 
         res.header(HEADER, token).json(responseData);
-      
 
+    } catch (error) {
+        
 
-        } catch (error) {
-          res.status(401).send("Invalid credentials");
-        }
+        return res.status(400).json({
+             message: "Invalid credentials"
+        });
     }
+}
 
 	// async register(req, res) {
     //     const { name, email, password, image } = req.body;

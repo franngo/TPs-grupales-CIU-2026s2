@@ -1,5 +1,6 @@
 import express from "express";
 import { validateSchema } from "../middlewares/validateSchema.js";
+import { validarSchemaLogin } from "../schemas/auth.schemas.js";
 
 export const authRouter = (authController) => {
 	const authRouter = express.Router();
