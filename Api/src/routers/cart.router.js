@@ -5,7 +5,7 @@ export const cartRouter = (cartController) => {
 
 	cartRouter.get("/", cartController.getUserCart.bind(cartController));
 	cartRouter.put("/", cartController.updateUserCart.bind(cartController));
-	cartRouter.delete("/:id", cartController.deleteProductUserCart.bind(cartController));
+	cartRouter.delete("/:productId", cartController.deleteProductUserCart.bind(cartController));
 
 	return cartRouter;
 };

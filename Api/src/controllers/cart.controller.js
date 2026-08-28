@@ -1,4 +1,4 @@
-import { cartDTO } from "../dtos/dtos.js";
+import { toCartDTO } from "../dtos/dtos.js";
 
 export class CartController {
 	constructor(mercadoLibreService) {
@@ -10,7 +10,7 @@ export class CartController {
 
 		try {
 			const userCart = this.mercadoLibreService.getCart(userID);
-			return res.status(200).json(cartDTO(userCart));
+			return res.status(200).json(toCartDTO(userCart));
 		} catch {
 			return res.status(401).json({ error: 'Unauthorized.' });
 		}
@@ -36,17 +36,19 @@ export class CartController {
 
 		try {
 			const updatedUserCart = this.mercadoLibreService.updateItemCart(userID, productId, amount);
-			return res.status(200).json(cartDTO(updatedUserCart));
+			return res.status(200).json(toCartDTO(updatedUserCart));
 		} catch {
 			return res.status(404).json({ error: 'Product not found.' });
 		}
 	}
 
 	deleteProductUserCart(req, res) {
-		const userID = req.headers['user-id'];
+		const userID = req.get('user-id');
+		const productId = req.params.productId;
 
 		try {
-
+			const updatedUserCart = this.mercadoLibreService.deleteItemFromCart(userID, productId);
+			return res.status(200).json(toCartDTO(updatedUserCart));
 		} catch {
 			return res.status(401).json({ error: 'Unauthorized.' });
 		}

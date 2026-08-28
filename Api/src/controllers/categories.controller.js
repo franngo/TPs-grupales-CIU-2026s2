@@ -1,4 +1,4 @@
-import {categoryDTO, productPageDTO} from "../dtos/dtos.js"
+import { toCategoryDTO, toProductPageDTO } from "../dtos/dtos.js"
 
 export class CategoriesController {
 	constructor(mercadoLibreService) {
@@ -7,7 +7,7 @@ export class CategoriesController {
 
 	getCategories(req, res) {
 		const categories = this.mercadoLibreService.getAllCategories();
-		const categoriesDTO = categories.map(categoryDTO);
+		const categoriesDTO = categories.map(toCategoryDTO);
 		return res.status(200).json(categoriesDTO);
 	}
 
@@ -20,7 +20,6 @@ export class CategoriesController {
 			return res.status(404).json({ error: 'Category not found or Invalid Page.' });
 		}
 
-		const productsPageDTO = productPageDTO(productsPage);
-		return res.status(200).json(productsPageDTO);
+		return res.status(200).json(toProductPageDTO(productsPage));
 	}
 }
