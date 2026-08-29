@@ -99,11 +99,7 @@ export class ProductsController {
 		try {
 			const idProduct = req.params.productId;
 
-			console.log("ID recibido:", idProduct);
-
 			const product = this.mercadoLibreService.getProduct(idProduct);
-
-			console.log("Producto encontrado:", product);
 
 			return res.status(200).json(toProductDTO(product));
 
@@ -116,6 +112,51 @@ export class ProductsController {
 		}
 	} 
 
-	// editProduct
+	async editProduct(req,res) {
+		try {
+			const userId = req.user.id;
+			const productId = req.params.productId;
+
+			const validatedData = await addProductSchema.validate(req.body, {
+				abortEarly: false,
+			});
+
+			const category = this.mercadoLibreService.getCategory(validatedData.categoryId,);
+
+			const draftProduct = {
+				title: validatedData.title,
+				description: validatedData.description,
+				price: validatedData.price,
+				images: validatedData.images,
+				stock: validatedData.stock,
+				characteristics: validatedData.characteristics,
+				category: category,
+				shipping: validatedData.shipping,
+			};
+
+			const product = this.mercadoLibreService.editProduct(userId, productId, draftProduct);
+
+			return res.status(200).json(toProductDTO(product));
+
+		} catch (error) {
+			console.error("ERROR:", error);
+
+			if (error.name === "ValidationError") {
+				return res.status(400).json({
+					error: "Invalid data.",
+				});
+			}
+
+			if (error.name === "ProductException") {
+				return res.status(404).json({
+					error: "Product not found.",
+				});
+			}
+
+			return res.status(400).json({
+				error: "Invalid data.",
+			});
+		}
+	}
 
 }

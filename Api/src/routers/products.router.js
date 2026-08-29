@@ -21,6 +21,7 @@ export const productsRouter = (productController) => {
 
 	productsRouter.put(
 		"/products/:productId/",
+		tokenController.authenticate(),
 		productController.editProduct.bind(productController),
 	);
 
