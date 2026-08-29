@@ -1,5 +1,5 @@
 import { HEADER } from '../utils/constants.js'
-import { toUserDTO, } from '../dtos/dtos.js';
+import { errorToDto, toUserDTO, } from '../dtos/dtos.js';
 
 export class AuthController {
     
@@ -24,14 +24,11 @@ export class AuthController {
         const responseData = toUserDTO(user);
        
 
-        res.header(HEADER, token).json(responseData);
+        res.header(HEADER, `Bearer ${token}`).json(responseData);
 
     } catch (error) {
         
-
-        return res.status(400).json({
-             message: "Invalid credentials"
-        });
+       errorToDto(404,"Invalid Credentials")
     }
 }
 
@@ -53,17 +50,14 @@ export class AuthController {
 
             const responseData = toUserDTO(user)
                 
-            res.header(HEADER, token).json(responseData);
+         
+            res.header(HEADER, `Bearer ${token}`).json(responseData);
 
         } catch (error) {
-              console.error("ERROR EN REGISTER:", error);
-
-                return res.status(400).json({
-                    message: error.message
-                });
-        //   return res.status(400).json({
-        //      message: "Invalid data"
-        // });
+             
+                return res.status(400).json(errorToDto(400,error.message))
+                    
+       
         }
     }
 	    

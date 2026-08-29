@@ -130,3 +130,13 @@ export const toSimpleUserDTO = (user) => {
 		image: user.image,
 	};
 };
+
+export const errorToDto = (numeroError,message) => {
+
+    return {
+		error : numeroError,
+	
+		message: message
+	};
+        
+}

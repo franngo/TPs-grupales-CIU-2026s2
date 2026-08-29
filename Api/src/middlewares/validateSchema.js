@@ -1,3 +1,5 @@
+import { errorToDto } from "../dtos/dtos.js";
+
 export const validateSchema = (schema) => {
     return async (req, res, next) => {
         try {
@@ -7,9 +9,9 @@ export const validateSchema = (schema) => {
 
             next();
         } catch (error) {
-            return res.status(400).json({
-                message: error.errors
-            });
+            console.log("error: ", error)
+            res.status(400).json(errorToDto(400,"Invalid Data"))
+           
         }
     };
 }

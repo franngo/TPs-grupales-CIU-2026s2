@@ -11,7 +11,7 @@ export class UserController {
 		
 		 const user = req.user;
 
-         const responseData = userToDto(user);
+         const responseData = toUserDTO(user);
 
          res.json(responseData);
 		
