@@ -1,12 +1,11 @@
 import express from "express";
 
-export const purchaseRouter = (purchaseController) => {
+export const purchaseRouter = (purchaseController, tokenController) => {
 	const purchaseRouter = express.Router();
 
 	purchaseRouter.post(
 		"/purchase/",
-		// requiere un usuario autenticado
-		// tokenController.checkRole("user"),
+		tokenController.authenticate(),
 		purchaseController.purchase.bind(purchaseController),
 	);
 
