@@ -16,7 +16,14 @@ export class UserController {
          res.json(responseData);
 		
 	}
-	getUser(req,res){}
+	getUser(req,res){
+		const user = req.user;
+
+         const responseData = toUserDTO(user);
+
+         res.json(responseData);
+		
+	}
 	getUserProducts(req,res){}
     /*
 	
