@@ -95,7 +95,26 @@ export class ProductsController {
 		}
 	}
 
-	// getProduct
+	getProduct(req, res) {
+		try {
+			const idProduct = req.params.productId;
+
+			console.log("ID recibido:", idProduct);
+
+			const product = this.mercadoLibreService.getProduct(idProduct);
+
+			console.log("Producto encontrado:", product);
+
+			return res.status(200).json(toProductDTO(product));
+
+		} catch (error) {
+			console.error("ERROR:", error);
+
+			return res.status(404).json({
+				error: "Product not found.",
+			});
+		}
+	} 
 
 	// editProduct
 
