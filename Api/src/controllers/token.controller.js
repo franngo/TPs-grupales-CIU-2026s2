@@ -17,7 +17,7 @@ export class TokenController {
             const authHeader = req.headers.authorization;
            
             if (!authHeader) {
-                 console.log("ACAAAA")
+                
                 return res.status(401).json({
                     error: "Authorization header is required"
                 });
@@ -26,9 +26,9 @@ export class TokenController {
             try {
                
                const token = authHeader.split(" ")[1];
-              console.log(token,"token")
+            
              const decoded = this.validateToken(token);
-              console.log("Paso validacion")
+              
              const user = this.mercadoLibreService.getUser(decoded.userId);
                
             req.user = user;
@@ -37,7 +37,7 @@ export class TokenController {
                 
 
             } catch (error) {
-               console.log(error)
+            
                 return res.status(401).json({
                     error: "Invalid or expired token"
                 });
