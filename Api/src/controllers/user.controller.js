@@ -1,14 +1,19 @@
 import { toUserDTO } from "../dtos/dtos.js";
 
 export class UserController {
-	constructor(mercadoLibreService) {
+	constructor(mercadoLibreService,tokenController) {
 		this.mercadoLibreService = mercadoLibreService;
+		this.tokenController=tokenController;
 	}
     
 	//IMPLEMENTAR!!!!
 	getUsers(req, res) {
 		
-		 
+		 const user = req.user;
+
+         const responseData = userToDto(user);
+
+         res.json(responseData);
 		
 	}
 	getUser(req,res){}

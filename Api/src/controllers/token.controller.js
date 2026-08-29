@@ -11,7 +11,7 @@ export class TokenController {
   
   validateToken = (token) => jwt.verify(token, JWT_SECRET);
 
-  checkRole = (role) => {
+  authenticate = (role) => {
     return (req, res, next) => {
      
       if ( role === 'user') {
