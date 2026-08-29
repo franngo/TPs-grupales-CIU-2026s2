@@ -1,4 +1,4 @@
-import { toUserDTO } from "../dtos/dtos.js";
+import { errorToDto, toUserDTO } from "../dtos/dtos.js";
 
 export class UserController {
 	constructor(mercadoLibreService,tokenController) {
@@ -9,7 +9,8 @@ export class UserController {
 	//IMPLEMENTAR!!!!
 	getUsers(req, res) {
 		
-		 const user = req.user;
+		 //const user = req.user;
+		 const userReal = this.mercadoLibreService.getUser(req.user.userId)
 
          const responseData = toUserDTO(user);
 
@@ -17,14 +18,21 @@ export class UserController {
 		
 	}
 	getUser(req,res){
-		const user = req.user;
+		const idABuscar = req.params.userId
+		try {
 
-         const responseData = toUserDTO(user);
+		const user = this.mercadoLibreService.getUser(idABuscar)
+
+         const responseData = toSimpleUserDTO(user);
 
          res.json(responseData);
+		} catch (error){
+			res.status(404).json(errorToDto(404,"User not found"))
+		}
 		
 	}
 	getUserProducts(req,res){}
+	//me faltaria el dto de paginado
     /*
 	
 	getUser(req, res) {
