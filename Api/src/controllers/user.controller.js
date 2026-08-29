@@ -45,9 +45,10 @@ export class UserController {
 	} catch (error){
 		res.status(404).json(errorToDto(404,"User not found"))
 	}
-    
-	
-	
 }
+}   
+	
+	
+
 
 export default UserController;
