@@ -31,27 +31,23 @@ export class UserController {
 		}
 		
 	}
-	getUserProducts(req,res){}
-	//me faltaria el dto de paginado
-    /*
-	
-	getUser(req, res) {
-		
-        const userId = req.params.userId;
-
-        const user = this.mercadoLibreService.getUser(userId);
-		const usuarioADevolver = userToDto(user)
-
-        res.json(user);
-    }
-    
-	  Devuelve los productos del usuario
-	
 	getUserProducts(req,res){
-		const userId = req.params.userId;
-		  this.mercadoLibreService.getProductsByUser(userId)
+	
+	const userId = req.user.userId
+	try{
+
+	const productosPage = this.mercadoLibreService. getProductsByUser(userId)
+
+	const responseData = toProductPageDTO(productosPage)
+
+	res.status(200).json(responseData)
+
+	} catch (error){
+		res.status(404).json(errorToDto(404,"User not found"))
 	}
-	*/
+    
+	
+	
 }
 
 export default UserController;

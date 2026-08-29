@@ -71,6 +71,8 @@ export const toSimpleProductDTO = (product) => {
 	};
 };
 
+
+
 export const toPurchaseHistoryDTO = (purchaseHistory) => {
 	return {
 		items: purchaseHistory.items.map(toItemDTO),
@@ -140,3 +142,14 @@ export const errorToDto = (numeroError,message) => {
 	};
         
 }
+
+export const toProductPageDTO = (productPage) => {
+    return {
+        amountOfPages: productPage.amountOfPages,
+        currentPage: productPage.currentPage,
+        items: productPage.items.map(toSimpleProductDTO),
+        amountOfElements: productPage.amountOfElements
+    }
+}
+
+
