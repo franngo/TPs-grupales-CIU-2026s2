@@ -131,3 +131,23 @@ export const toSimpleUserDTO = (user) => {
 	};
 };
 
+export const errorToDto = (numeroError,message) => {
+
+    return {
+		error : numeroError,
+	
+		message: message
+	};
+        
+}
+
+export const toProductPageDTO = (productPage) => {
+    return {
+        amountOfPages: productPage.amountOfPages,
+        currentPage: productPage.currentPage,
+        items: productPage.items.map(toSimpleProductDTO),
+        amountOfElements: productPage.amountOfElements
+    }
+}
+
+
