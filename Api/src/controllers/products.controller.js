@@ -14,6 +14,8 @@ import {
 	toSimpleUserDTO,
 } from "../dtos/dtos.js";
 
+import { addProductSchema } from "../schemas/products.schemas.js";
+
 export class ProductsController {
 	constructor(mercadoLibreService) {
 		this.mercadoLibreService = mercadoLibreService;
@@ -47,26 +49,51 @@ export class ProductsController {
 		}
 	}
 
-	// addProduct(req, res) {
-	// 	try {
-	// 		const page = req.query.page ? Number(req.query.page) : 1;
+	async addProduct(req, res) {
+		try {
+			const userId = req.user.id;
 
-	// 		if(!Number.isInteger(page) || page < 1){
-	// 			return res.status(400).json(
-	// 				{error:`Not valid page`}
-	// 			);
-	// 		}
+			const validatedData = await addProductSchema.validate(req.body, {
+				abortEarly: false,
+			});
 
-	// 		const products = this.mercadoLibreService.getAllProducts(page);
+			const category = this.mercadoLibreService.getCategory(req.body.categoryId,);
+
+			const draftProduct = {
+				title: validatedData.title,
+				description: validatedData.description,
+				price: validatedData.price,
+				images: validatedData.images,
+				stock: validatedData.stock,
+				characteristics: validatedData.characteristics,
+				category: category,
+				shipping: validatedData.shipping,
+			};
 			
-	// 		res.status(200).json(products);
+			const product = this.mercadoLibreService.addProduct(userId, draftProduct,);
 
-	// 	} catch (error) {
-	// 		res.status(400).json(
-	// 			{error:`Not valid page`}
-	// 		);
-	// 	}
-	// }
+			res.status(201).json(toProductDTO(product));
+
+		} catch (error) {
+			console.error(error);
+
+			if (error.name === "ValidationError") {
+				return res.status(400).json({
+					error: "Invalid data.",
+				});
+			}
+
+			if (error.name === "CategoryException") {
+				return res.status(400).json({
+					error: "Category not found.",
+				});
+			}
+
+			return res.status(400).json({
+				error: "Error creating product.",
+			});
+		}
+	}
 
 	// getProduct
 

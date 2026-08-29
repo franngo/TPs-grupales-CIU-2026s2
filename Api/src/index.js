@@ -9,6 +9,7 @@ import {
 	PurchaseController,
 	SearchController,
 	UserController,
+	TokenController,
 } from "./controllers/index.js";
 import {
 	authRouter,
@@ -31,13 +32,14 @@ const cartController = new CartController(mercadolibreService);
 const purchaseController = new PurchaseController(mercadolibreService);
 const searchController = new SearchController(mercadolibreService);
 const categoriesController = new CategoriesController(mercadolibreService);
+const tokenController = new TokenController(mercadolibreService);
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
 app.use("/", userRouter(userController));
 app.use("/", authRouter(authController));
-app.use("/", productsRouter(productsController));
+app.use("/", productsRouter(productsController, tokenController));
 app.use("/", cartRouter(cartController));
 app.use("/", purchaseRouter(purchaseController));
 app.use("/", searchRouter(searchController));

@@ -10,6 +10,7 @@ export const productsRouter = (productController) => {
 
 	productsRouter.post(
 		"/products/",
+		tokenController.authenticate(),
 		productController.addProduct.bind(productController),
 	);
 
