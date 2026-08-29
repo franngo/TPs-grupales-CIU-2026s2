@@ -12,7 +12,7 @@ export class UserController {
 		 //const user = req.user;
 		 const userReal = this.mercadoLibreService.getUser(req.user.userId)
 
-         const responseData = toUserDTO(user);
+         const responseData = toUserDTO(userReal);
 
          res.json(responseData);
 		
