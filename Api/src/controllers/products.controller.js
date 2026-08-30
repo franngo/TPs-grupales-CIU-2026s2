@@ -143,6 +143,8 @@ export class ProductsController {
 			if (errorName === "QuestionException") {
 				res.status(403).json({ error: `O bien la pregunta de id ${questionId} no existe, o bien el usuario de id ${userId} no es dueño del producto de id ${prodId}, por lo que no puede responder la pregunta de id ${questionId}` });
 			}
+		}
+	}
 	getAllProducts(req, res) {
 		try {
 			const page = req.query.page ? Number(req.query.page) : 1;
@@ -169,7 +171,8 @@ export class ProductsController {
 				{error:`Not valid page`}
 			);
 		}
-	}
+	 }
+    
 
 	async addProduct(req, res) {
 		try {
@@ -282,3 +285,4 @@ export class ProductsController {
 	}
 
 }
+	
