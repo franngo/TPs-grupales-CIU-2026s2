@@ -33,17 +33,20 @@ export class UserController {
 
         	res.json(responseData);
 		} catch (error){
-			res.status(404).json(errorToDto(404,"User not found"))
+			res.status(404).json(errorToDto(404,"User not found")) 
 		}
 	}
 
 	getUserProducts(req,res){
-	
-	const userId = req.user.id;
+
+
+	const userId = req.params.userId
+    const pageNumber = Number(req.query.pageNumber);
+
 
 	try{
 
-	const productosPage = this.mercadoLibreService. getProductsByUser(userId)
+	const productosPage = this.mercadoLibreService. getProductsByUser(userId,pageNumber)
 
 	const responseData = toProductPageDTO(productosPage)
 
@@ -55,7 +58,5 @@ export class UserController {
 }
 }   
 	
-	
-
-
 export default UserController;
+

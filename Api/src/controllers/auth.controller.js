@@ -7,27 +7,30 @@ export class AuthController {
 		this.tokenController = tokenController;
 	}
 
-
     async login(req, res) {
+     
     const { email, password } = req.body;
 
     try {
         
-
+       
+       
         const user = this.mercadoLibreService.login(email, password);
    
-
+         
         const token = this.tokenController.generateToken(user.id);
      
-
+       
         const responseData = toUserDTO(user);
        
-
+        
+        
         res.header(HEADER, `Bearer ${token}`).json(responseData);
 
+        
     } catch (error) {
         
-       errorToDto(404,"Invalid Credentials")
+       res.status(404).json(errorToDto(404,"Invalid Credentials"))
     }
 }
 

@@ -22,7 +22,6 @@ export class TokenController {
                     error: "Authorization header is required"
                 });
             }
-
             try {
                
                const token = authHeader.split(" ")[1];
