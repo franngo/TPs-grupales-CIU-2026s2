@@ -10,7 +10,7 @@ export class SearchController {
 	searchProducts(req, res) {
 
 		const text = req.query.text;
-		const pageNumber = Number(req.query.pageNumber || 1);
+		const pageNumber = Number(req.query.pageNumber ?? 1);
 
 		//Como searchProducts del service no tiene ningún throws declarado, no hago un try-catch
 
