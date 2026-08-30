@@ -22,15 +22,16 @@ export class UserController {
          res.json(responseData);
 		
 	}
+
 	getUser(req,res){
 		const idABuscar = req.params.userId
 		try {
 
-		const user = this.mercadoLibreService.getUser(idABuscar)
+			const user = this.mercadoLibreService.getUser(idABuscar)
 
-         const responseData = toSimpleUserDTO(user);
+        	const responseData = toSimpleUserDTO(user);
 
-         res.json(responseData);
+        	res.json(responseData);
 		} catch (error){
 			res.status(404).json(errorToDto(404,"User not found")) 
 		}
@@ -38,8 +39,10 @@ export class UserController {
 
 	getUserProducts(req,res){
 
+
 	const userId = req.params.userId
     const pageNumber = Number(req.query.pageNumber);
+
 
 	try{
 
@@ -56,3 +59,4 @@ export class UserController {
 }   
 	
 export default UserController;
+

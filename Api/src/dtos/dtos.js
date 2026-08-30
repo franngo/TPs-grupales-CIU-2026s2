@@ -5,7 +5,6 @@ export const toCartDTO = (cart) => {
 	};
 };
 
-//se devuelve igual que como está el objeto pasado, ¿no? ¿Entonces no es medio inútil?
 export const toCategoryDTO = (category) => {
 	return {
 		id: category.id,
@@ -66,14 +65,12 @@ export const toItemDTO = (item) => {
 
 // ########################################################################################################### //
 
-//se devuelve igual que como está el objeto pasado, ¿no? ¿Entonces no es medio inútil?
 export const toCharacteristicDTO = (characteristic) => {
 	return {
 		name: characteristic.name,
 		value: characteristic.value,
 	};
 };
-
 export const toItemDTO = (item) => {
 	return {
 		product: toSimpleProductDTO(item.product),
@@ -88,12 +85,10 @@ export const toPaymentDTO = (payment) => {
 	};
 };
 
-//mmm... ¿Usamos o no usamos estas subtareas?
 export const productosUsuario = (productos) => {
 	return productos.map((producto) => toProductDTO(producto));
 };
 
-//Usamos para la funcionalidad de devolver un cierto producto
 export const toProductDTO = (product) => {
 	return {
 		id: product.id,
@@ -110,7 +105,6 @@ export const toProductDTO = (product) => {
 	};
 };
 
-//Usamos este cuando tenemos que devolver otra cosa que dentro tiene productos. Los mapeamos todos con este.
 export const toSimpleProductDTO = (product) => {
 	return {
 		id: product.id,
@@ -124,8 +118,6 @@ export const toSimpleProductDTO = (product) => {
 	};
 };
 
-
-
 export const toPurchaseHistoryDTO = (purchaseHistory) => {
 	return {
 		items: purchaseHistory.items.map(toItemDTO),
@@ -134,7 +126,7 @@ export const toPurchaseHistoryDTO = (purchaseHistory) => {
 	};
 };
 
-//OJO: ¡El campo "response" de las Questions es opcional! Hay que atajarse
+// OJO: ¡el campo "response" de las Questions es opcional!
 export const toQuestionDTO = (question) => {
 	return {
 		id: question.id,
@@ -145,7 +137,6 @@ export const toQuestionDTO = (question) => {
 	};
 };
 
-//se devuelve igual que como está el objeto pasado, ¿no? ¿Entonces no es medio inútil?
 export const toShippingDTO = (shipping) => {
 	return {
 		price: shipping.price,
@@ -162,7 +153,6 @@ export const toSaleHistoryDTO = (saleHistory) => {
 	};
 };
 
-//Usamos para la funcionalidad de devolver un cierto usuario
 export const toUserDTO = (user) => {
 	return {
 		id: user.id,
@@ -176,7 +166,6 @@ export const toUserDTO = (user) => {
 	};
 };
 
-//Usamos este cuando tenemos que devolver otra cosa que dentro tiene un usuario. Lo mapeamos con este.
 export const toSimpleUserDTO = (user) => {
 	return {
 		id: user.id,
@@ -186,23 +175,18 @@ export const toSimpleUserDTO = (user) => {
 	};
 };
 
-export const errorToDto = (numeroError,message) => {
-
-    return {
-		error : numeroError,
-	
-		message: message
+export const errorToDto = (numeroError, message) => {
+	return {
+		error: numeroError,
+		message: message,
 	};
-        
-}
+};
 
 export const toProductPageDTO = (productPage) => {
-    return {
-        amountOfPages: productPage.amountOfPages,
-        currentPage: productPage.currentPage,
-        items: productPage.items.map(toSimpleProductDTO),
-        amountOfElements: productPage.amountOfElements
-    }
-}
-
-
+	return {
+		amountOfPages: productPage.amountOfPages,
+		currentPage: productPage.currentPage,
+		items: productPage.items.map(toSimpleProductDTO),
+		amountOfElements: productPage.amountOfElements,
+	};
+};
