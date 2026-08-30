@@ -44,13 +44,8 @@ export class ProductsController {
 	//Recibimos prodId como path parameter
 	//Devuelve un UserDTO (que es el del usuario loggeado).
 	updateLike(req, res) {
-		//VERIFICACIÓN DE LOGIN (se obtiene el id del usuario en base al token de la petición)
-		//Si falla, lanzaríamos un 401.
-		//Se realiza la verificación de login en tokenController.checkRole("user");
 
-		const userId = "u_1"; //hardcodeado por ahora. Remplazar por el id del usuario del token ya validado.
-
-		//Se asume la existencia de req.user
+		const userId = req.user.id; //id del usuario relacionado al token provisto
 
 		const prodId = req.params.productId;
 
@@ -81,13 +76,8 @@ export class ProductsController {
 	*/
 	//Devuelve un ProductDTO (que es el del producto sobre el cual se agregó una pregunta).
 	addQuestion(req, res) {
-		//VERIFICACIÓN DE LOGIN (se obtiene el id del usuario en base al token de la petición)
-		//Si falla, lanzaríamos un 401.
-		//Se realiza la verificación de login en tokenController.checkRole("user");
 
-		const userId = "u_1"; //hardcodeado por ahora. Remplazar por el id del usuario del token ya validado.
-
-		//Se asume la existencia de req.user
+		const userId = req.user.id; //id del usuario relacionado al token provisto
 
 		const prodId = req.params.productId;
 
@@ -127,13 +117,8 @@ export class ProductsController {
 	*/
 	//Devuelve un ProductDTO
 	answerQuestion(req, res) {
-		//VERIFICACIÓN DE LOGIN (se obtiene el id del usuario en base al token de la petición)
-		//Si falla, lanzaríamos un 401.
-		//Se realiza la verificación de login en tokenController.checkRole("user");
 
-		const userId = "u_2"; //hardcodeado por ahora. Remplazar por el id del usuario del token ya validado.
-
-		//Se asume la existencia de req.user
+		const userId = req.user.id; //id del usuario relacionado al token provisto
 
 		const prodId = req.params.productId;
 		const questionId = req.params.questionId;
