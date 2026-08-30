@@ -1,5 +1,5 @@
 import express from "express";
-import { validateSchema } from "../middlewares/validateSchema.js";
+import { validateSchema } from "../middlewares/validate.schema.js";
 import { validarSchemaLogin } from "../schemas/auth.schemas.js";
 import { validarSchemaRegister } from "../schemas/auth.schemas.js";
 
