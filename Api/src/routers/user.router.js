@@ -16,7 +16,7 @@ export const userRouter = (userController, tokenController) => {
     );
 
     userRouter.get(
-        "/users/:userId/:products",
+        "/users/:userId/:products/:page",
         userController.getUserProducts.bind(userController)
     );
 
