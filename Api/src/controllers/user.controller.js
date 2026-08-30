@@ -34,7 +34,7 @@ export class UserController {
 	getUserProducts(req,res){
 	
 	const userId = req.params.userId
-	const page = req.params.page
+	const page = req.query.pageNumber
 	try{
 
 	const productosPage = this.mercadoLibreService. getProductsByUser(userId,page)
