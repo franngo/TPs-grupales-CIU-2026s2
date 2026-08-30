@@ -1,4 +1,6 @@
 import express from "express";
+import { validateSchema } from "../middlewares/validateSchema.js";
+import { addOrAnswerQuestionBodySchema } from "../schemas/product.schemas.js";
 
 export const productsRouter = (productController, tokenController) => {
 	const productsRouter = express.Router();
@@ -15,11 +17,13 @@ export const productsRouter = (productController, tokenController) => {
 	productsRouter.post(
 		"/products/:productId/question",
 		tokenController.authenticate(),
+		validateSchema(addOrAnswerQuestionBodySchema),
 		productController.addQuestion.bind(productController),
 	);
 	productsRouter.put(
 		"/products/:productId/question/:questionId",
 		tokenController.authenticate(),
+		validateSchema(addOrAnswerQuestionBodySchema),
 		productController.answerQuestion.bind(productController),
 	);
 
