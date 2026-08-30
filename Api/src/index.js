@@ -9,7 +9,7 @@ import {
 	PurchaseController,
 	SearchController,
 	UserController,
-	TokenController
+	TokenController,
 } from "./controllers/index.js";
 import {
 	authRouter,
@@ -24,7 +24,6 @@ import {
 const app = express();
 const port = process.env.PORT;
 const mercadolibreService = initSystem();
-
 
 const tokenController = new TokenController(mercadolibreService);
 const userController = new UserController(mercadolibreService,tokenController);

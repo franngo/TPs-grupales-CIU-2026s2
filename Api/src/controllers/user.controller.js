@@ -1,4 +1,9 @@
-import { errorToDto, toUserDTO } from "../dtos/dtos.js";
+import {
+	errorToDto,
+	toUserDTO,
+	toSimpleUserDTO,
+	toProductPageDTO,
+} from "../dtos/dtos.js";
 
 export class UserController {
 	constructor(mercadoLibreService,tokenController) {
@@ -10,7 +15,7 @@ export class UserController {
 	getUsers(req, res) {
 		
 		 //const user = req.user;
-		 const userReal = this.mercadoLibreService.getUser(req.user.userId)
+		 const userReal = this.mercadoLibreService.getUser(req.user.id)
 
          const responseData = toUserDTO(userReal);
 
@@ -32,9 +37,10 @@ export class UserController {
 	}
 
 	getUserProducts(req,res){
-	
+
 	const userId = req.params.userId
     const pageNumber = Number(req.query.pageNumber);
+
 	try{
 
 	const productosPage = this.mercadoLibreService. getProductsByUser(userId,pageNumber)

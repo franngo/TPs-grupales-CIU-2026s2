@@ -2,12 +2,10 @@ import { HEADER } from '../utils/constants.js'
 import { errorToDto, toUserDTO, } from '../dtos/dtos.js';
 
 export class AuthController {
-    
 	constructor(mercadoLibreService,tokenController) {
 		this.mercadoLibreService = mercadoLibreService;
 		this.tokenController = tokenController;
 	}
-
 
     async login(req, res) {
      
