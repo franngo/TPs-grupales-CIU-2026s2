@@ -9,5 +9,3 @@ export class PurchaseController {
 		console.log("Funciona el Purchase Controller.");
 	}
 }
-
-export default PurchaseController;

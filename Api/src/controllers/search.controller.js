@@ -9,5 +9,3 @@ export class SearchController {
 		console.log("Funciona el Search Controller.");
 	}
 }
-
-export default SearchController;

@@ -9,5 +9,3 @@ export class CartController {
 		console.log("Funciona el Cart Controller.");
 	}
 }
-
-export default CartController;

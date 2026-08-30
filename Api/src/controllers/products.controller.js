@@ -9,5 +9,3 @@ export class ProductsController {
 		console.log("Funciona el Products Controller.");
 	}
 }
-
-export default ProductsController;

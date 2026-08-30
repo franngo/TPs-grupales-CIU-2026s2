@@ -9,5 +9,3 @@ export class CategoriesController {
 		console.log("Funciona el Categories Controller.");
 	}
 }
-
-export default CategoriesController;
