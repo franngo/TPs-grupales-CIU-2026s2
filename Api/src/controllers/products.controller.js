@@ -50,6 +50,8 @@ export class ProductsController {
 
 		const userId = "u_1"; //hardcodeado por ahora. Remplazar por el id del usuario del token ya validado.
 
+		//Se asume la existencia de req.user
+
 		const prodId = req.params.productId;
 
 		try {
@@ -84,6 +86,8 @@ export class ProductsController {
 		//Se realiza la verificación de login en tokenController.checkRole("user");
 
 		const userId = "u_1"; //hardcodeado por ahora. Remplazar por el id del usuario del token ya validado.
+
+		//Se asume la existencia de req.user
 
 		const prodId = req.params.productId;
 
@@ -128,6 +132,8 @@ export class ProductsController {
 		//Se realiza la verificación de login en tokenController.checkRole("user");
 
 		const userId = "u_2"; //hardcodeado por ahora. Remplazar por el id del usuario del token ya validado.
+
+		//Se asume la existencia de req.user
 
 		const prodId = req.params.productId;
 		const questionId = req.params.questionId;
