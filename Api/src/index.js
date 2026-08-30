@@ -9,7 +9,7 @@ import {
 	PurchaseController,
 	SearchController,
 	UserController,
-	TokenController
+	TokenController,
 } from "./controllers/index.js";
 import {
 	authRouter,
@@ -25,7 +25,6 @@ const app = express();
 const port = process.env.PORT;
 const mercadolibreService = initSystem();
 
-
 const tokenController = new TokenController(mercadolibreService);
 const userController = new UserController(mercadolibreService,tokenController);
 const authController = new AuthController(mercadolibreService,tokenController);
@@ -40,11 +39,11 @@ app.use(express.json());
 
 app.use("/", userRouter(userController,tokenController));
 app.use("/", authRouter(authController));
-app.use("/", productsRouter(productsController, tokenController));
-app.use("/", cartRouter(cartController));
+app.use("/", productsRouter(productsController));
+app.use("/cart/", cartRouter(cartController));
 app.use("/", purchaseRouter(purchaseController));
 app.use("/", searchRouter(searchController));
-app.use("/", categoriesRouter(categoriesController));
+app.use("/categories/", categoriesRouter(categoriesController));
 
 app.listen(port, () => {
 	console.log(`Servidor iniciado en http://localhost:${port}`);

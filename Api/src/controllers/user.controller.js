@@ -1,4 +1,9 @@
-import { errorToDto, toUserDTO } from "../dtos/dtos.js";
+import {
+	errorToDto,
+	toUserDTO,
+	toSimpleUserDTO,
+	toProductPageDTO,
+} from "../dtos/dtos.js";
 
 export class UserController {
 	constructor(mercadoLibreService,tokenController) {
@@ -10,33 +15,38 @@ export class UserController {
 	getUsers(req, res) {
 		
 		 //const user = req.user;
-		 const userReal = this.mercadoLibreService.getUser(req.user.userId)
+		 const userReal = this.mercadoLibreService.getUser(req.user.id)
 
          const responseData = toUserDTO(userReal);
 
          res.json(responseData);
 		
 	}
+
 	getUser(req,res){
 		const idABuscar = req.params.userId
 		try {
 
-		const user = this.mercadoLibreService.getUser(idABuscar)
+			const user = this.mercadoLibreService.getUser(idABuscar)
 
-         const responseData = toSimpleUserDTO(user);
+        	const responseData = toSimpleUserDTO(user);
 
-         res.json(responseData);
+        	res.json(responseData);
 		} catch (error){
-			res.status(404).json(errorToDto(404,"User not found"))
+			res.status(404).json(errorToDto(404,"User not found")) 
 		}
-		
 	}
+
 	getUserProducts(req,res){
-	
-	const userId = req.user.userId
+
+
+	const userId = req.params.userId
+    const pageNumber = Number(req.query.pageNumber);
+
+
 	try{
 
-	const productosPage = this.mercadoLibreService. getProductsByUser(userId)
+	const productosPage = this.mercadoLibreService. getProductsByUser(userId,pageNumber)
 
 	const responseData = toProductPageDTO(productosPage)
 
@@ -48,7 +58,5 @@ export class UserController {
 }
 }   
 	
-	
-
-
 export default UserController;
+
