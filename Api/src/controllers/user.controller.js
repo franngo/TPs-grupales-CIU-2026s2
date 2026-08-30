@@ -12,10 +12,10 @@ export class UserController {
 	}
     
 	//IMPLEMENTAR!!!!
-	getUsers(req, res) {
+	async getUsers(req, res) {
 		
 		 //const user = req.user;
-		 const userReal = this.mercadoLibreService.getUser(req.user.id)
+		 const userReal = await this.mercadoLibreService.getUser(req.user.id)
 
          const responseData = toUserDTO(userReal);
 
@@ -23,11 +23,11 @@ export class UserController {
 		
 	}
 
-	getUser(req,res){
+	async getUser(req,res){
 		const idABuscar = req.params.userId
 		try {
 
-			const user = this.mercadoLibreService.getUser(idABuscar)
+			const user = await this.mercadoLibreService.getUser(idABuscar)
 
         	const responseData = toSimpleUserDTO(user);
 
@@ -38,7 +38,7 @@ export class UserController {
 		}
 	}
 
-	getUserProducts(req,res){
+	async getUserProducts(req,res){
 
 
 	const userId = req.params.userId
@@ -47,7 +47,7 @@ export class UserController {
 
 	try{
 
-	const productosPage = this.mercadoLibreService. getProductsByUser(userId,pageNumber)
+	const productosPage = await this.mercadoLibreService. getProductsByUser(userId,pageNumber)
 
 	const responseData = toProductPageDTO(productosPage)
 
