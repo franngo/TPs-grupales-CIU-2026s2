@@ -25,22 +25,10 @@ export class SearchController {
 		const text = req.query.text ?? "";
 		const pageNumber = Number(req.query.pageNumber ?? 1);
 
-		console.log(text);
-		console.log(pageNumber);
+		//Como searchProducts del service no tiene ningún throws declarado, no hago un try-catch
 
-		try {
-			console.log(text);
-			console.log(pageNumber);
-
-			const prodsPage = this.mercadoLibreService.searchProducts(text, pageNumber);
-			res.status(200).json(toProductPageDTO(prodsPage)); 
-
-
-		} catch(error) {
-			const errorName = error.name;
-
-			console.log("oh, no!!!")
-		}
+		const prodsPage = this.mercadoLibreService.searchProducts(text, pageNumber);
+		res.status(200).json(toProductPageDTO(prodsPage)); 
 
 	}
 }
