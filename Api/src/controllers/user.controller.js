@@ -34,10 +34,10 @@ export class UserController {
 	getUserProducts(req,res){
 	
 	const userId = req.params.userId
-	const page = req.query.pageNumber
+    const pageNumber = Number(req.query.pageNumber);
 	try{
 
-	const productosPage = this.mercadoLibreService. getProductsByUser(userId,page)
+	const productosPage = this.mercadoLibreService. getProductsByUser(userId,pageNumber)
 
 	const responseData = toProductPageDTO(productosPage)
 
@@ -49,7 +49,4 @@ export class UserController {
 }
 }   
 	
-	
-
-
 export default UserController;
