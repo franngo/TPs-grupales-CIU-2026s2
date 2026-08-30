@@ -1,5 +1,5 @@
 import express from "express";
-import { validateSchema } from "../middlewares/validateSchema.js";
+import { validateSchema } from "../middlewares/validate.schema.js";
 import { addOrAnswerQuestionBodySchema } from "../schemas/product.schemas.js";
 
 export const productsRouter = (productController, tokenController) => {
