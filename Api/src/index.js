@@ -25,19 +25,20 @@ const app = express();
 const port = process.env.PORT;
 const mercadolibreService = initSystem();
 
-const userController = new UserController(mercadolibreService);
-const authController = new AuthController(mercadolibreService);
+
+const tokenController = new TokenController(mercadolibreService);
+const userController = new UserController(mercadolibreService,tokenController);
+const authController = new AuthController(mercadolibreService,tokenController);
 const productsController = new ProductsController(mercadolibreService);
 const cartController = new CartController(mercadolibreService);
 const purchaseController = new PurchaseController(mercadolibreService);
 const searchController = new SearchController(mercadolibreService);
 const categoriesController = new CategoriesController(mercadolibreService);
-const tokenController = new TokenController(mercadolibreService);
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-app.use("/", userRouter(userController));
+app.use("/", userRouter(userController,tokenController));
 app.use("/", authRouter(authController));
 app.use("/", productsRouter(productsController, tokenController));
 app.use("/", cartRouter(cartController));

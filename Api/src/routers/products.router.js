@@ -1,6 +1,6 @@
 import express from "express";
 
-export const productsRouter = (productController) => {
+export const productsRouter = (productController, tokenController) => {
 	const productsRouter = express.Router();
 
 	productsRouter.get(
