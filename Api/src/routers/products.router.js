@@ -24,9 +24,12 @@ export const productsRouter = (productController, tokenController) => {
 		"/products/:productId/question/:questionId",
 		tokenController.authenticate(),
 		validateSchema(addOrAnswerQuestionBodySchema),
-		productController.answerQuestion.bind(productController),
+		productController.answerQuestion.bind(productController)
+		
+	);
+	productsRouter.put(
 		"/products/",
-		productController.getAllProducts.bind(productController),
+		productController.getAllProducts.bind(productController)
 	);
 
 	productsRouter.post(
