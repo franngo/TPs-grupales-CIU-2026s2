@@ -27,10 +27,10 @@ export class UserController {
 
          res.json(responseData);
 		} catch (error){
-			res.status(404).json(errorToDto(404,"User not found"))
+			res.status(404).json(errorToDto(404,"User not found")) 
 		}
-		
 	}
+
 	getUserProducts(req,res){
 	
 	const userId = req.params.userId

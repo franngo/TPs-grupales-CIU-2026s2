@@ -17,6 +17,7 @@ export const userRouter = (userController, tokenController) => {
 
     userRouter.get(
         "/users/:userId/:products/",
+        //agregar middleware
         userController.getUserProducts.bind(userController)
     );
 
