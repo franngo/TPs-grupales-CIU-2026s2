@@ -33,7 +33,8 @@ export class UserController {
 
         	res.json(responseData);
 		} catch (error){
-			res.status(404).json(errorToDto(404,"User not found")) 
+		
+				res.status(404).json(errorSimple(404,"User not found"))
 		}
 	}
 
@@ -53,7 +54,7 @@ export class UserController {
 	res.status(200).json(responseData)
 
 	} catch (error){
-		res.status(404).json(errorToDto(404,"User not found"))
+		res.status(404).json(errorSimple(404,"User not found"))
 	}
 }
 }   
