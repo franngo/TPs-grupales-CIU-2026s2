@@ -3,7 +3,7 @@ import express from "express";
 export const searchRouter = (searchController) => {
 	const searchRouter = express.Router();
 
-	searchRouter.get("/users/", searchController.getTest.bind(searchController));
+	searchRouter.get("/search", searchController.searchProducts.bind(searchController));
 
 	return searchRouter;
 };

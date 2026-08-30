@@ -1,19 +1,7 @@
-// import { constante_a_importar } from "../dtos/dtos.js"
-
 import { 
-	toCartDTO,
-	toCategoryDTO,
-	toCharacteristicDTO,
-	toItemDTO,
-	toPaymentDTO,
 	toProductDTO,
 	toSimpleProductDTO,
-	toPurchaseHistoryDTO,
-	toQuestionDTO,
-	toShippingDTO,
-	toSaleHistoryDTO,
 	toUserDTO,
-	toSimpleUserDTO,
 } from "../dtos/dtos.js";
 
 export class ProductsController {
@@ -81,8 +69,6 @@ export class ProductsController {
 
 		const prodId = req.params.productId;
 
-		//falta verificación de los datos recibidos. Se hace con yup o zod. En caso de error, debemos tirar un 400.
-
 		const text = req.body.text;
 
 		try {
@@ -122,8 +108,6 @@ export class ProductsController {
 
 		const prodId = req.params.productId;
 		const questionId = req.params.questionId;
-
-		//falta verificación de los datos recibidos. Se hace con yup o zod. En caso de error, debemos tirar un 400.
 
 		const text = req.body.text;
 
