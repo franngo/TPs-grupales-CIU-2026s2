@@ -2,8 +2,9 @@
 import { purchaseBodySchema } from "../schemas/purchase.schemas.js";
 
 export class PurchaseController {
-	constructor(mercadoLibreService) {
+	constructor(mercadoLibreService,tokenController) {
 		this.mercadoLibreService = mercadoLibreService;
+		this.tokenController = tokenController;
 	}
 
 	async purchase(req, res) {

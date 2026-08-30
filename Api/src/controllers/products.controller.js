@@ -17,8 +17,9 @@ import {
 import { addProductSchema } from "../schemas/products.schemas.js";
 
 export class ProductsController {
-	constructor(mercadoLibreService) {
+	constructor(mercadoLibreService,tokenController) {
 		this.mercadoLibreService = mercadoLibreService;
+		this.tokenController = tokenController;
 	}
 
 	//Devuelve la lista de productos relacionados al producto dado.
