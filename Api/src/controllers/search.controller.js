@@ -1,18 +1,5 @@
 import { 
-	toCartDTO,
-	toCategoryDTO,
-	toCharacteristicDTO,
-	toItemDTO,
-	toPaymentDTO,
-	toProductDTO,
-	toSimpleProductDTO,
-	toPurchaseHistoryDTO,
-	toQuestionDTO,
-	toShippingDTO,
-	toSaleHistoryDTO,
-	toUserDTO,
-	toSimpleUserDTO,
-	toProductPageDTO
+	toProductPageDTO,
 } from "../dtos/dtos.js";
 
 export class SearchController {
@@ -22,8 +9,8 @@ export class SearchController {
 
 	searchProducts(req, res) {
 
-		const text = req.query.text ?? "";
-		const pageNumber = Number(req.query.pageNumber ?? 1);
+		const text = req.query.text;
+		const pageNumber = Number(req.query.pageNumber || 1);
 
 		//Como searchProducts del service no tiene ningún throws declarado, no hago un try-catch
 
