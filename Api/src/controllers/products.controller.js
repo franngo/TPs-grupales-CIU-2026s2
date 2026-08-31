@@ -1,18 +1,10 @@
 import { 
-	toCartDTO,
-	toCategoryDTO,
-	toCharacteristicDTO,
-	toItemDTO,
-	toPaymentDTO,
 	toProductDTO,
 	toSimpleProductDTO,
-	toPurchaseHistoryDTO,
-	toQuestionDTO,
-	toShippingDTO,
-	toSaleHistoryDTO,
 	toUserDTO,
-	toSimpleUserDTO,
 } from "../dtos/dtos.js";
+
+import { errorDetallado } from "../errores/errores.js";
 
 import { addProductSchema } from "../schemas/products.schemas.js";
 
@@ -35,9 +27,22 @@ export class ProductsController {
 			const errorName = error.name;
 
 			// Error de producto no encontrado
+
+
+			/*
 			if (errorName === "ProductException") {
 				res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto con id ${prodId} porque este no existe.` });
 			}
+			*/
+
+			
+			const productException = {
+				name: "ProductException",
+				status: 404,
+				json: { error: `No se pudieron obtener los productos relacionados al producto con id ${prodId} porque este no existe.` },
+			}
+
+			errorDetallado(res, errorName, [productException]);
 		}
 	}
 
@@ -146,6 +151,7 @@ export class ProductsController {
 			}
 		}
 	}
+
 	getAllProducts(req, res) {
 		try {
 			const page = req.query.page ? Number(req.query.page) : 1;
