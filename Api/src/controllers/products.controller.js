@@ -28,14 +28,12 @@ export class ProductsController {
 
 			// Error de producto no encontrado
 
-
 			/*
 			if (errorName === "ProductException") {
 				res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto con id ${prodId} porque este no existe.` });
 			}
 			*/
 
-			
 			const productException = {
 				name: "ProductException",
 				status: 404,
@@ -61,6 +59,7 @@ export class ProductsController {
 		} catch(error) {
 			const errorName = error.name;
 
+			/*
 			// Error de usuario no encontrado
 			if (errorName === "UserException") {
 				res.status(404).json({ error: `No existe el usuario de id ${userId}` });
@@ -70,6 +69,21 @@ export class ProductsController {
 			if (errorName === "ProductException") {
 				res.status(404).json({ error: `No existe el producto de id ${prodId}` });
 			}
+				*/
+
+			const userException = {
+				name: "UserException",
+				status: 404,
+				json: { error: `No existe el usuario de id ${userId}` },
+			}			
+
+			const productException = {
+				name: "ProductException",
+				status: 404,
+				json: { error: `No existe el producto de id ${prodId}` },
+			}
+
+			errorDetallado(res, errorName, [userException, productException]);			
 		}
 	}
 
@@ -95,6 +109,7 @@ export class ProductsController {
 		} catch(error) {
 			const errorName = error.name;
 
+			/*
 			// Error de usuario no encontrado
 			if (errorName === "UserException") {
 				res.status(404).json({ error: `No existe el usuario de id ${userId}` });
@@ -109,6 +124,27 @@ export class ProductsController {
 			if (errorName === "QuestionException") {
 				res.status(403).json({ error: `El usuario de id ${userId} es dueño del producto de id ${prodId}, por lo que no puede realizar preguntas sobre este.` });
 			}
+			*/
+
+			const userException = {
+				name: "UserException",
+				status: 404,
+				json: { error: `No existe el usuario de id ${userId}` },
+			}			
+
+			const productException = {
+				name: "ProductException",
+				status: 404,
+				json: { error: `No existe el producto de id ${prodId}` },
+			}
+
+			const questionException = {
+				name: "QuestionException",
+				status: 403,
+				json: { error: `El usuario de id ${userId} es dueño del producto de id ${prodId}, por lo que no puede realizar preguntas sobre este.` },
+			}			
+
+			errorDetallado(res, errorName, [userException, productException, questionException]);					
 		}
 	}
 
@@ -135,6 +171,7 @@ export class ProductsController {
 		} catch(error) {
 			const errorName = error.name;
 
+			/*
 			// Error de usuario no encontrado
 			if (errorName === "UserException") {
 				res.status(404).json({ error: `No existe el usuario de id ${userId}` });
@@ -149,6 +186,27 @@ export class ProductsController {
 			if (errorName === "QuestionException") {
 				res.status(403).json({ error: `O bien la pregunta de id ${questionId} no existe, o bien el usuario de id ${userId} no es dueño del producto de id ${prodId}, por lo que no puede responder la pregunta de id ${questionId}` });
 			}
+			*/
+
+			const userException = {
+				name: "UserException",
+				status: 404,
+				json: { error: `No existe el usuario de id ${userId}` },
+			}			
+
+			const productException = {
+				name: "ProductException",
+				status: 404,
+				json: { error: `No existe el producto de id ${prodId}` },
+			}
+
+			const questionException = {
+				name: "QuestionException",
+				status: 403,
+				json: { error: `O bien la pregunta de id ${questionId} no existe, o bien el usuario de id ${userId} no es dueño del producto de id ${prodId}, por lo que no puede responder la pregunta de id ${questionId}` },
+			}			
+
+			errorDetallado(res, errorName, [userException, productException, questionException]);				
 		}
 	}
 
