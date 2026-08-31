@@ -27,13 +27,6 @@ export class ProductsController {
 			const errorName = error.name;
 
 			// Error de producto no encontrado
-
-			/*
-			if (errorName === "ProductException") {
-				res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto con id ${prodId} porque este no existe.` });
-			}
-			*/
-
 			const productException = {
 				name: "ProductException",
 				status: 404,
@@ -59,24 +52,14 @@ export class ProductsController {
 		} catch(error) {
 			const errorName = error.name;
 
-			/*
 			// Error de usuario no encontrado
-			if (errorName === "UserException") {
-				res.status(404).json({ error: `No existe el usuario de id ${userId}` });
-			}
-
-			// Error de producto no encontrado
-			if (errorName === "ProductException") {
-				res.status(404).json({ error: `No existe el producto de id ${prodId}` });
-			}
-				*/
-
 			const userException = {
 				name: "UserException",
 				status: 404,
 				json: { error: `No existe el usuario de id ${userId}` },
 			}			
 
+			// Error de producto no encontrado
 			const productException = {
 				name: "ProductException",
 				status: 404,
@@ -109,35 +92,21 @@ export class ProductsController {
 		} catch(error) {
 			const errorName = error.name;
 
-			/*
 			// Error de usuario no encontrado
-			if (errorName === "UserException") {
-				res.status(404).json({ error: `No existe el usuario de id ${userId}` });
-			}
-
-			// Error de producto no encontrado
-			if (errorName === "ProductException") {
-				res.status(404).json({ error: `No existe el producto de id ${prodId}` });
-			}
-
-			// Error derivado de que el usuario que realiza la pregunta es el dueño del producto (se pregunta a sí mismo)
-			if (errorName === "QuestionException") {
-				res.status(403).json({ error: `El usuario de id ${userId} es dueño del producto de id ${prodId}, por lo que no puede realizar preguntas sobre este.` });
-			}
-			*/
-
 			const userException = {
 				name: "UserException",
 				status: 404,
 				json: { error: `No existe el usuario de id ${userId}` },
 			}			
 
+			// Error de producto no encontrado
 			const productException = {
 				name: "ProductException",
 				status: 404,
 				json: { error: `No existe el producto de id ${prodId}` },
 			}
 
+			// Error derivado de que el usuario que realiza la pregunta es el dueño del producto (se pregunta a sí mismo)
 			const questionException = {
 				name: "QuestionException",
 				status: 403,
@@ -171,35 +140,21 @@ export class ProductsController {
 		} catch(error) {
 			const errorName = error.name;
 
-			/*
 			// Error de usuario no encontrado
-			if (errorName === "UserException") {
-				res.status(404).json({ error: `No existe el usuario de id ${userId}` });
-			}
-
-			// Error de producto no encontrado
-			if (errorName === "ProductException") {
-				res.status(404).json({ error: `No existe el producto de id ${prodId}` });
-			}
-
-			// Error derivado de que, o bien la pregunta no existe, o bien el usuario que añade la respuesta NO es el dueño del producto (responde una pregunta que no le corresponde).
-			if (errorName === "QuestionException") {
-				res.status(403).json({ error: `O bien la pregunta de id ${questionId} no existe, o bien el usuario de id ${userId} no es dueño del producto de id ${prodId}, por lo que no puede responder la pregunta de id ${questionId}` });
-			}
-			*/
-
 			const userException = {
 				name: "UserException",
 				status: 404,
 				json: { error: `No existe el usuario de id ${userId}` },
 			}			
 
+			// Error de producto no encontrado
 			const productException = {
 				name: "ProductException",
 				status: 404,
 				json: { error: `No existe el producto de id ${prodId}` },
 			}
 
+			// Error derivado de que, o bien la pregunta no existe, o bien el usuario que añade la respuesta NO es el dueño del producto (responde una pregunta que no le corresponde).
 			const questionException = {
 				name: "QuestionException",
 				status: 403,
