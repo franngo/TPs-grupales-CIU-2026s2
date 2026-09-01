@@ -9,17 +9,20 @@ export const productsRouter = (productController, tokenController) => {
 		"/products/:productId/related",
 		productController.getRelatedProducts.bind(productController),
 	);
+
 	productsRouter.put(
 		"/products/:productId/like",
 		tokenController.authenticate(),
 		productController.updateLike.bind(productController),
 	);
+
 	productsRouter.post(
 		"/products/:productId/question",
 		tokenController.authenticate(),
 		validateSchema(addOrAnswerQuestionBodySchema),
 		productController.addQuestion.bind(productController),
 	);
+
 	productsRouter.put(
 		"/products/:productId/question/:questionId",
 		tokenController.authenticate(),
@@ -27,6 +30,7 @@ export const productsRouter = (productController, tokenController) => {
 		productController.answerQuestion.bind(productController)
 		
 	);
+
 	productsRouter.put(
 		"/products/",
 		productController.getAllProducts.bind(productController)

@@ -31,3 +31,14 @@ export const validateQueryParamsSchema = (schema) => {
         }
     };
 }
+
+export const validateBody = (schema) => (req, res, next) => {
+    const result = schema.safeParse(req.body);
+
+    if (!result.success) {
+        return res.status(400).json(errorToDto(400,"Invalid Data"));
+    }
+
+    req.body = result.data;
+    next();
+};

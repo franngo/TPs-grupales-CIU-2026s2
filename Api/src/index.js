@@ -40,7 +40,7 @@ app.use(express.json());
 app.use("/", userRouter(userController,tokenController));
 app.use("/", authRouter(authController));
 app.use("/", productsRouter(productsController,tokenController));
-app.use("/cart/", cartRouter(cartController));
+app.use("/cart/", cartRouter(cartController, tokenController));
 app.use("/", purchaseRouter(purchaseController,tokenController));
 app.use("/", searchRouter(searchController));
 app.use("/categories/", categoriesRouter(categoriesController));

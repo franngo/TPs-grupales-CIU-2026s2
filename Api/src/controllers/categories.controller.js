@@ -1,4 +1,5 @@
 import { toCategoryDTO, toProductPageDTO } from "../dtos/dtos.js"
+import { errorSimple } from "../errores/errores.js";
 
 export class CategoriesController {
 	constructor(mercadoLibreService) {
@@ -17,7 +18,7 @@ export class CategoriesController {
 		const productsPage = this.mercadoLibreService.getProductsByCategory(categoryId, pageNumber);
 
 		if (pageNumber > productsPage.amountOfPages || productsPage.amountOfElements === 0) {
-			return res.status(404).json({ error: 'Category not found or Invalid Page.' });
+			return res.status(404).json(errorSimple(404, "Category not found or Invalid Page."));
 		}
 
 		return res.status(200).json(toProductPageDTO(productsPage));

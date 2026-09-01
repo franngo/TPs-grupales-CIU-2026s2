@@ -146,6 +146,7 @@ export class ProductsController {
 			}
 		}
 	}
+
 	getAllProducts(req, res) {
 		try {
 			const page = req.query.page ? Number(req.query.page) : 1;
