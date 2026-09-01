@@ -17,10 +17,9 @@ import {
 import { addProductSchema } from "../schemas/products.schemas.js";
 
 export class ProductsController {
-	constructor(mercadoLibreService,tokenController) {
+	constructor(mercadoLibreService) {
 		this.mercadoLibreService = mercadoLibreService;
-		this.tokenController = tokenController;
-	}
+	};
 
 	//Devuelve la lista de productos relacionados al producto dado.
 	//Devuelve una lista de SimpleProductDTO
@@ -39,15 +38,13 @@ export class ProductsController {
 				res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto con id ${prodId} porque este no existe.` });
 			}
 		}
-	}
+	};
 
 	//Conmuta el estado de "like" del usuario loggeado respecto de un producto dado (lo saca o lo mete de su lista de likedProducts).
 	//Recibimos prodId como path parameter
 	//Devuelve un UserDTO (que es el del usuario loggeado).
 	updateLike(req, res) {
-
 		const userId = req.user.id; //id del usuario relacionado al token provisto
-
 		const prodId = req.params.productId;
 
 		try {
@@ -66,7 +63,7 @@ export class ProductsController {
 				res.status(404).json({ error: `No existe el producto de id ${prodId}` });
 			}
 		}
-	}
+	};
 
 	//Recibimos prodId como path parameter
 	/*
@@ -77,11 +74,8 @@ export class ProductsController {
 	*/
 	//Devuelve un ProductDTO (que es el del producto sobre el cual se agregó una pregunta).
 	addQuestion(req, res) {
-
 		const userId = req.user.id; //id del usuario relacionado al token provisto
-
 		const prodId = req.params.productId;
-
 		const text = req.body.text;
 
 		try {
@@ -105,7 +99,7 @@ export class ProductsController {
 				res.status(403).json({ error: `El usuario de id ${userId} es dueño del producto de id ${prodId}, por lo que no puede realizar preguntas sobre este.` });
 			}
 		}
-	}
+	};
 
 	//Recibimos prodId y questionId como path parameters
 	/*
@@ -116,12 +110,9 @@ export class ProductsController {
 	*/
 	//Devuelve un ProductDTO
 	answerQuestion(req, res) {
-
 		const userId = req.user.id; //id del usuario relacionado al token provisto
-
 		const prodId = req.params.productId;
 		const questionId = req.params.questionId;
-
 		const text = req.body.text;
 
 		try {
@@ -145,7 +136,7 @@ export class ProductsController {
 				res.status(403).json({ error: `O bien la pregunta de id ${questionId} no existe, o bien el usuario de id ${userId} no es dueño del producto de id ${prodId}, por lo que no puede responder la pregunta de id ${questionId}` });
 			}
 		}
-	}
+	};
 
 	getAllProducts(req, res) {
 		try {
@@ -167,14 +158,11 @@ export class ProductsController {
 			res.status(200).json(productsDTO);
 
 		} catch (error) {
-			console.error(error);
-
 			res.status(400).json(
 				{error:`Not valid page`}
 			);
 		}
-	 }
-    
+	 };
 
 	async addProduct(req, res) {
 		try {
@@ -202,7 +190,6 @@ export class ProductsController {
 			res.status(201).json(toProductDTO(product));
 
 		} catch (error) {
-			console.error(error);
 
 			if (error.name === "ValidationError") {
 				return res.status(400).json({
@@ -220,7 +207,7 @@ export class ProductsController {
 				error: "Error creating product.",
 			});
 		}
-	}
+	};
 
 	getProduct(req, res) {
 		try {
@@ -231,13 +218,12 @@ export class ProductsController {
 			return res.status(200).json(toProductDTO(product));
 
 		} catch (error) {
-			console.error("ERROR:", error);
 
 			return res.status(404).json({
 				error: "Product not found.",
 			});
 		}
-	} 
+	};
 
 	async editProduct(req,res) {
 		try {
@@ -266,7 +252,6 @@ export class ProductsController {
 			return res.status(200).json(toProductDTO(product));
 
 		} catch (error) {
-			console.error("ERROR:", error);
 
 			if (error.name === "ValidationError") {
 				return res.status(400).json({
@@ -284,7 +269,5 @@ export class ProductsController {
 				error: "Invalid data.",
 			});
 		}
-	}
-
+	};
 }
-	

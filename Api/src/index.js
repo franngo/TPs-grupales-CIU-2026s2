@@ -26,8 +26,8 @@ const port = process.env.PORT;
 const mercadolibreService = initSystem();
 
 const tokenController = new TokenController(mercadolibreService);
-const userController = new UserController(mercadolibreService,tokenController);
-const authController = new AuthController(mercadolibreService,tokenController);
+const authController = new AuthController(mercadolibreService, tokenController);
+const userController = new UserController(mercadolibreService);
 const productsController = new ProductsController(mercadolibreService);
 const cartController = new CartController(mercadolibreService);
 const purchaseController = new PurchaseController(mercadolibreService);

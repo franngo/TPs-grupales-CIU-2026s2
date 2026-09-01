@@ -1,11 +1,9 @@
-// import { constante_a_importar } from "../dtos/dtos.js"
 import { purchaseBodySchema } from "../schemas/purchase.schemas.js";
 
 export class PurchaseController {
-	constructor(mercadoLibreService,tokenController) {
+	constructor(mercadoLibreService) {
 		this.mercadoLibreService = mercadoLibreService;
-		this.tokenController = tokenController;
-	}
+	};
 
 	async purchase(req, res) {
 		try {
@@ -31,5 +29,5 @@ export class PurchaseController {
 				message: "Error creating purchase",
 			});
 		}
-	}
+	};
 }

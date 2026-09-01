@@ -17,6 +17,4 @@ export const purchaseBodySchema = object({
 	expirationDate: string()
 		.required("La fecha de vencimiento es obligatoria")
 		.matches(/^\d{4}\/\d{2}$/, "La fecha debe tener el formato YYYY/MM"),
-})
-	.noUnknown(true)
-	.strict();
+}).noUnknown(true).strict();

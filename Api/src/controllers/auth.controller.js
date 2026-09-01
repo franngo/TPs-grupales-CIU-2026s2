@@ -29,11 +29,11 @@ export class AuthController {
         try {
             const user = this.mercadoLibreService.registerNewUser(draftNewUser);
             const token = this.tokenController.generateToken(user.id);
-            const responseData = toUserDTO(user)
+            const responseData = toUserDTO(user);
 
             res.header(HEADER, `Bearer ${token}`).json(responseData);
         } catch (error) {
-                return res.status(400).json(errorSimple(400, error.message))
+            return res.status(400).json(errorSimple(400, error.message));
         }
     };
 }

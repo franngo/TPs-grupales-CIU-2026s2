@@ -1,6 +1,6 @@
-import * as yup from 'yup';
+import { string, object, number } from 'yup';
 
-export const updateCartSchema = yup.object({
-  productId: yup.string().required(),
-  amount: yup.number().integer().min(0).required()
-});
+export const updateCartSchema = object({
+	productId: string().required("El ID del producto debe ser valido"),
+    amount: number().integer().min(0).required("El monto del producto debe ser valido")
+}).noUnknown(true).strict();

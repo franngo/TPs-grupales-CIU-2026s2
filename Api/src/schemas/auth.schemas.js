@@ -1,4 +1,4 @@
-import { object , string } from 'yup';
+import { object, string } from 'yup';
 
 export const validarSchemaLogin = object({
     email: string().email('Debe ser un email valido').required('El email es obligatorio'),
