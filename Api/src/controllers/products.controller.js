@@ -146,16 +146,10 @@ export class ProductsController {
 			}
 		}
 	}
+
 	getAllProducts(req, res) {
 		try {
 			const page = req.query.page ? Number(req.query.page) : 1;
-
-			if(!Number.isInteger(page) || page < 1){
-				return res.status(400).json(
-					{error:`Not valid page`}
-				);
-			}
-
 			const products = this.mercadoLibreService.getAllProducts(page);
 			
 			const productsDTO = {
@@ -175,28 +169,23 @@ export class ProductsController {
 	 }
     
 
-	async addProduct(req, res) {
+	addProduct(req, res) {
 		try {
 			const userId = req.user.id;
-
-			const validatedData = await addProductSchema.validate(req.body, {
-				abortEarly: false,
-			});
-
-			const category = this.mercadoLibreService.getCategory(req.body.categoryId,);
+			const category = this.mercadoLibreService.getCategory(req.body.categoryId);
 
 			const draftProduct = {
-				title: validatedData.title,
-				description: validatedData.description,
-				price: validatedData.price,
-				images: validatedData.images,
-				stock: validatedData.stock,
-				characteristics: validatedData.characteristics,
+				title: req.body.title,
+				description: req.body.description,
+				price: req.body.price,
+				images: req.body.images,
+				stock: req.body.stock,
+				characteristics: req.body.characteristics,
 				category: category,
-				shipping: validatedData.shipping,
+				shipping: req.body.shipping,
 			};
 			
-			const product = this.mercadoLibreService.addProduct(userId, draftProduct,);
+			const product = this.mercadoLibreService.addProduct(userId, draftProduct);
 
 			res.status(201).json(toProductDTO(product));
 
@@ -238,26 +227,21 @@ export class ProductsController {
 		}
 	} 
 
-	async editProduct(req,res) {
+	editProduct(req,res) {
 		try {
 			const userId = req.user.id;
 			const productId = req.params.productId;
-
-			const validatedData = await addProductSchema.validate(req.body, {
-				abortEarly: false,
-			});
-
-			const category = this.mercadoLibreService.getCategory(validatedData.categoryId,);
+			const category = this.mercadoLibreService.getCategory(req.body.categoryId);
 
 			const draftProduct = {
-				title: validatedData.title,
-				description: validatedData.description,
-				price: validatedData.price,
-				images: validatedData.images,
-				stock: validatedData.stock,
-				characteristics: validatedData.characteristics,
+				title: req.body.title,
+				description: req.body.description,
+				price: req.body.price,
+				images: req.body.images,
+				stock: req.body.stock,
+				characteristics: req.body.characteristics,
 				category: category,
-				shipping: validatedData.shipping,
+				shipping: req.body.shipping,
 			};
 
 			const product = this.mercadoLibreService.editProduct(userId, productId, draftProduct);

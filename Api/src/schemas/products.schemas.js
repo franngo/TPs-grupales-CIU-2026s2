@@ -1,6 +1,6 @@
 import { object, string, number, array } from "yup";
 
-export const addProductSchema = object({
+export const productSchema = object({
 	title: string()
 		.required("El título es obligatorio")
 		.trim(),
@@ -39,4 +39,11 @@ export const addProductSchema = object({
 			.required("El precio de envío es obligatorio")
 			.min(0, "El precio de envío no puede ser negativo"),
 	}).required("El envío es obligatorio"),
+}).noUnknown(true);
+
+export const pageQuerySchema = object({
+	page: number()
+		.integer("La página debe ser un número entero")
+		.min(1, "La página debe ser mayor o igual a 1")
+		.optional(),
 }).noUnknown(true);

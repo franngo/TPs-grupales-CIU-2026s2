@@ -1,6 +1,7 @@
 import express from "express";
-import { validateSchema } from "../middlewares/validate.schema.js";
+import { validateSchema, validateQueryParamsSchema } from "../middlewares/validate.schema.js";
 import { addOrAnswerQuestionBodySchema } from "../schemas/product.schemas.js";
+import { productSchema, pageQuerySchema } from "../schemas/products.schemas.js";
 
 export const productsRouter = (productController, tokenController) => {
 	const productsRouter = express.Router();
@@ -27,14 +28,17 @@ export const productsRouter = (productController, tokenController) => {
 		productController.answerQuestion.bind(productController)
 		
 	);
-	productsRouter.put(
+
+	productsRouter.get(
 		"/products/",
+		validateQueryParamsSchema(pageQuerySchema),
 		productController.getAllProducts.bind(productController)
 	);
 
 	productsRouter.post(
 		"/products/",
 		tokenController.authenticate(),
+		validateSchema(productSchema),
 		productController.addProduct.bind(productController),
 	);
 
@@ -46,6 +50,7 @@ export const productsRouter = (productController, tokenController) => {
 	productsRouter.put(
 		"/products/:productId/",
 		tokenController.authenticate(),
+		validateSchema(productSchema),
 		productController.editProduct.bind(productController),
 	);
 
