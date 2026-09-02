@@ -1,61 +1,59 @@
-import {
-	errorToDto,
-	toUserDTO,
-	toSimpleUserDTO,
-	toProductPageDTO,
-} from "../dtos/dtos.js";
+import { toUserDTO, toSimpleUserDTO,toProductPageDTO } from "../dtos/dtos.js";
+import { errorSimple } from "../errores/errores.js";
 
 export class UserController {
-	constructor(mercadoLibreService,tokenController) {
+	constructor(mercadoLibreService) {
 		this.mercadoLibreService = mercadoLibreService;
-		this.tokenController=tokenController;
+		
 	}
     
-	//IMPLEMENTAR!!!!
-	async getUsers(req, res) {
+	getUsers(req, res) {
 		
-		 //const user = req.user;
-		 const userReal = await this.mercadoLibreService.getUser(req.user.id)
+		try{
+		const userReal =  this.mercadoLibreService.getUser(req.user.id)
 
-         const responseData = toUserDTO(userReal);
+        const responseData = toUserDTO(userReal);
 
          res.json(responseData);
-		
-	}
-
-	async getUser(req,res){
-		const idABuscar = req.params.userId
-		try {
-
-			const user = await this.mercadoLibreService.getUser(idABuscar)
-
-        	const responseData = toSimpleUserDTO(user);
-
-        	res.json(responseData);
-		} catch (error){
-		
-				res.status(404).json(errorSimple(404,"User not found"))
 		}
+		catch(error){
+			
+			errorSimple(res,401,"Unauthorized - User not authenticated")
+		}		
 	}
 
-	async getUserProducts(req,res){
+	getUser(req, res) {
+     
+        const idABuscar = req.params.userId;
 
+		try {
+			const user = this.mercadoLibreService.getUser(idABuscar);
+			const responseData = toSimpleUserDTO(user);
 
-	const userId = req.params.userId
-    const pageNumber = Number(req.query.pageNumber);
+			return res.json(responseData);
+		} catch (error) {
+			errorSimple(res,404, "User not found")
+			
+    }
+}
 
+	getUserProducts(req,res){
 
-	try{
+		const userId = req.params.userId
+		const pageNumber = Number(req.query.pageNumber);
 
-	const productosPage = await this.mercadoLibreService. getProductsByUser(userId,pageNumber)
+		try{
 
-	const responseData = toProductPageDTO(productosPage)
+         const userRequerido = this.mercadoLibreService.getUser(userId);
+		const productosPage =  this.mercadoLibreService.getProductsByUser(userRequerido.userId,pageNumber)
 
-	res.status(200).json(responseData)
+		const responseData = toProductPageDTO(productosPage)
 
-	} catch (error){
-		res.status(404).json(errorSimple(404,"User not found"))
-	}
+		res.status(200).json(responseData)
+
+		} catch (error){
+			errorSimple(res,404,"User not found")
+		}
 }
 }   
 	

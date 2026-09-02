@@ -1,8 +1,8 @@
-export const errorSimple = (codigo,mensaje) => {
-   return {
+export const errorSimple = (res,codigo,mensaje) => {
+    res.status(codigo).json({
       error : codigo,
       mensaje : mensaje
-   }
+   })  
 }
 
 export const errorDetallado = (res, errorName, errorObjects) => {
@@ -13,3 +13,4 @@ export const errorDetallado = (res, errorName, errorObjects) => {
       }
    }
 }
+

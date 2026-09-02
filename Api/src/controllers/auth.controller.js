@@ -1,5 +1,6 @@
 import { HEADER } from '../utils/constants.js'
-import { errorToDto, toUserDTO, } from '../dtos/dtos.js';
+import { toUserDTO, } from '../dtos/dtos.js';
+import { errorSimple } from "../errores/errores.js";
 
 export class AuthController {
 	constructor(mercadoLibreService,tokenController) {
@@ -23,7 +24,8 @@ export class AuthController {
        
     } catch (error) {
         
-        res.status(400).json(errorToDto(400,"Invalid Credentials"))
+          errorSimple(res,400, "Invalid Credentials")
+        
     }
 }
 
@@ -41,7 +43,8 @@ export class AuthController {
             res.header(HEADER, `Bearer ${token}`).json(responseData);
 
         } catch (error) {            
-            return res.status(400).json(errorToDto(400,error.message))      
+            
+            errorSimple(res,400, error.message)      
         }
     }
 	    

@@ -38,7 +38,7 @@ export class TokenController {
             } catch (error) {
             
                 return res.status(401).json({
-                    error: "Invalid or expired token"
+                    error: "Unauthorized - User not authenticated"
                 });
             }
         };
