@@ -6,21 +6,23 @@ import {
 } from "../dtos/dtos.js";
 
 export class UserController {
-	constructor(mercadoLibreService,tokenController) {
+	constructor(mercadoLibreService) {
 		this.mercadoLibreService = mercadoLibreService;
-		this.tokenController=tokenController;
+		
 	}
     
-	//IMPLEMENTAR!!!!
-	async getUsers(req, res) {
+	getUsers(req, res) {
 		
-		 //const user = req.user;
-		 const userReal = await this.mercadoLibreService.getUser(req.user.id)
+		 try{
+		 const userReal =  this.mercadoLibreService.getUser(req.user.id)
 
          const responseData = toUserDTO(userReal);
 
          res.json(responseData);
-		
+		 }
+		catch(error){
+			res.status(401).json(errorSimple(401,"Unauthorized - User not authenticated"))
+		}		
 	}
 
 	async getUser(req,res){
