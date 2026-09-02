@@ -9,7 +9,7 @@ import {
 	PurchaseController,
 	SearchController,
 	UserController,
-	TokenController,
+	TokenController
 } from "./controllers/index.js";
 import {
 	authRouter,
@@ -18,7 +18,7 @@ import {
 	productsRouter,
 	purchaseRouter,
 	searchRouter,
-	userRouter,
+	userRouter
 } from "./routers/index.js";
 
 const app = express();

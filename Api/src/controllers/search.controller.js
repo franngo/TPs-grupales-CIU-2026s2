@@ -1,6 +1,4 @@
-import { 
-	toProductPageDTO,
-} from "../dtos/dtos.js";
+import { toProductPageDTO } from "../dtos/dtos.js";
 
 export class SearchController {
 	constructor(mercadoLibreService) {

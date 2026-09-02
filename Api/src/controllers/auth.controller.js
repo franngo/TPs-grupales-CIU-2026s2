@@ -1,5 +1,5 @@
 import { HEADER } from '../utils/constants.js'
-import { toUserDTO, } from '../dtos/dtos.js';
+import { toUserDTO } from '../dtos/dtos.js';
 import { errorSimple } from '../errores/errores.js'
 
 export class AuthController {
