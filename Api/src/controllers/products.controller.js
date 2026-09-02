@@ -1,5 +1,4 @@
 import { toProductDTO, toSimpleProductDTO, toUserDTO } from "../dtos/dtos.js";
-import { addProductSchema } from "../schemas/products.schemas.js";
 import { errorDetallado } from "../errores/errores.js";
 
 export class ProductsController {
@@ -197,7 +196,6 @@ export class ProductsController {
 	getProduct(req, res) {
 		const idProduct = req.params.productId;
 		try {
-
 			const product = this.mercadoLibreService.getProduct(idProduct);
 			return res.status(200).json(toProductDTO(product));
 		} catch (error) {

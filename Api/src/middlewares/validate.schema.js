@@ -5,7 +5,7 @@ export const validateSchema = (schema) => (req, res, next) => {
         req.body = schema.validate(req.body, { abortEarly: false });
         next();
     } catch {
-        res.status(400).json(errorSimple(400, "Invalid Data"));
+        errorSimple(res, 400, "Invalid Data");
     }
 };
 
@@ -14,6 +14,6 @@ export const validateQueryParamsSchema = (schema) => (req, res, next) => {
         schema.validate(req.query, { abortEarly: false });
         next();
     } catch {
-        res.status(400).json(errorSimple(400,"Invalid Data"));
+        errorSimple(res, 400,"Invalid Data");
     }
 };

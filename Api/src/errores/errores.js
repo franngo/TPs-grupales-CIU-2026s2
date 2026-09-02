@@ -1,4 +1,4 @@
-export const errorSimple = (res,codigo,mensaje) => {
+export const errorSimple = (res, codigo, mensaje) => {
     res.status(codigo).json({
       error : codigo,
       mensaje : mensaje

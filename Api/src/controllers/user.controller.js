@@ -7,12 +7,12 @@ export class UserController {
 	};
     
 	getUsers(req, res) {
-  	 try {
-     	 const userReal = this.mercadoLibreService.getUser(req.user.id);
-     	 res.status(200).json(toUserDTO(userReal));
-    } catch {
-     	 errorSimple(res, 401, "Unauthorized - User not authenticated")
-    }
+		try {
+			const userReal = this.mercadoLibreService.getUser(req.user.id);
+			res.status(200).json(toUserDTO(userReal));
+		} catch {
+			errorSimple(res, 401, "Unauthorized - User not authenticated");
+		}
 	};
 
 	getUser(req,res){
@@ -20,7 +20,7 @@ export class UserController {
 
 		try {
 			const user = this.mercadoLibreService.getUser(idABuscar);
-      res.status(200).json(toSimpleUserDTO(user));
+      		res.status(200).json(toSimpleUserDTO(user));
 		} catch {
 			errorSimple(res, 404, "User not found");
 		}
@@ -28,14 +28,14 @@ export class UserController {
 
 	getUserProducts(req,res){
 		const userId = req.params.userId;
-    const pageNumber = Number(req.query.pageNumber);
+    	const pageNumber = Number(req.query.pageNumber);
 
 		try {
-      const userRequerido = this.mercadoLibreService.getUser(userId);
+      		const userRequerido = this.mercadoLibreService.getUser(userId);
 			const productosPage = this.mercadoLibreService.getProductsByUser(userRequerido.userId, pageNumber);
 			res.status(200).json(toProductPageDTO(productosPage));
 		} catch {
-			errorSimple(res,404,"User not found");
+			errorSimple(res, 404, "User not found");
 		}
 	};
 }   
