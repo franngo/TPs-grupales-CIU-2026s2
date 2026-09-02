@@ -1,5 +1,6 @@
 import { toProductDTO, toSimpleProductDTO, toUserDTO } from "../dtos/dtos.js";
 import { addProductSchema } from "../schemas/products.schemas.js";
+import { errorDetallado } from "../errores/errores.js";
 
 export class ProductsController {
 	constructor(mercadoLibreService) {
@@ -19,9 +20,13 @@ export class ProductsController {
 			const errorName = error.name;
 
 			// Error de producto no encontrado
-			if (errorName === "ProductException") {
-				res.status(404).json({ error: `No se pudieron obtener los productos relacionados al producto con id ${prodId} porque este no existe.` });
+			const productException = {
+				name: "ProductException",
+				status: 404,
+				json: { error: `No se pudieron obtener los productos relacionados al producto con id ${prodId} porque este no existe.` },
 			}
+
+			errorDetallado(res, errorName, [productException]);
 		}
 	};
 
@@ -39,14 +44,20 @@ export class ProductsController {
 			const errorName = error.name;
 
 			// Error de usuario no encontrado
-			if (errorName === "UserException") {
-				res.status(404).json({ error: `No existe el usuario de id ${userId}` });
-			}
+			const userException = {
+				name: "UserException",
+				status: 404,
+				json: { error: `No existe el usuario de id ${userId}` },
+			}			
 
 			// Error de producto no encontrado
-			if (errorName === "ProductException") {
-				res.status(404).json({ error: `No existe el producto de id ${prodId}` });
+			const productException = {
+				name: "ProductException",
+				status: 404,
+				json: { error: `No existe el producto de id ${prodId}` },
 			}
+
+			errorDetallado(res, errorName, [userException, productException]);			
 		}
 	};
 
@@ -70,19 +81,27 @@ export class ProductsController {
 			const errorName = error.name;
 
 			// Error de usuario no encontrado
-			if (errorName === "UserException") {
-				res.status(404).json({ error: `No existe el usuario de id ${userId}` });
-			}
+			const userException = {
+				name: "UserException",
+				status: 404,
+				json: { error: `No existe el usuario de id ${userId}` },
+			}			
 
 			// Error de producto no encontrado
-			if (errorName === "ProductException") {
-				res.status(404).json({ error: `No existe el producto de id ${prodId}` });
+			const productException = {
+				name: "ProductException",
+				status: 404,
+				json: { error: `No existe el producto de id ${prodId}` },
 			}
 
 			// Error derivado de que el usuario que realiza la pregunta es el dueño del producto (se pregunta a sí mismo)
-			if (errorName === "QuestionException") {
-				res.status(403).json({ error: `El usuario de id ${userId} es dueño del producto de id ${prodId}, por lo que no puede realizar preguntas sobre este.` });
-			}
+			const questionException = {
+				name: "QuestionException",
+				status: 403,
+				json: { error: `El usuario de id ${userId} es dueño del producto de id ${prodId}, por lo que no puede realizar preguntas sobre este.` },
+			}			
+
+			errorDetallado(res, errorName, [userException, productException, questionException]);					
 		}
 	};
 
@@ -107,150 +126,127 @@ export class ProductsController {
 			const errorName = error.name;
 
 			// Error de usuario no encontrado
-			if (errorName === "UserException") {
-				res.status(404).json({ error: `No existe el usuario de id ${userId}` });
-			}
+			const userException = {
+				name: "UserException",
+				status: 404,
+				json: { error: `No existe el usuario de id ${userId}` },
+			}			
 
 			// Error de producto no encontrado
-			if (errorName === "ProductException") {
-				res.status(404).json({ error: `No existe el producto de id ${prodId}` });
+			const productException = {
+				name: "ProductException",
+				status: 404,
+				json: { error: `No existe el producto de id ${prodId}` },
 			}
 
 			// Error derivado de que, o bien la pregunta no existe, o bien el usuario que añade la respuesta NO es el dueño del producto (responde una pregunta que no le corresponde).
-			if (errorName === "QuestionException") {
-				res.status(403).json({ error: `O bien la pregunta de id ${questionId} no existe, o bien el usuario de id ${userId} no es dueño del producto de id ${prodId}, por lo que no puede responder la pregunta de id ${questionId}` });
-			}
+			const questionException = {
+				name: "QuestionException",
+				status: 403,
+				json: { error: `O bien la pregunta de id ${questionId} no existe, o bien el usuario de id ${userId} no es dueño del producto de id ${prodId}, por lo que no puede responder la pregunta de id ${questionId}` },
+			}			
+
+			errorDetallado(res, errorName, [userException, productException, questionException]);				
 		}
-	};
+	}
 
 	getAllProducts(req, res) {
-		try {
-			const page = req.query.page ? Number(req.query.page) : 1;
-
-			if(!Number.isInteger(page) || page < 1){
-				return res.status(400).json(
-					{error:`Not valid page`}
-				);
-			}
-
-			const products = this.mercadoLibreService.getAllProducts(page);
-			
-			const productsDTO = {
-				...products,
-				items: products.items.map(toProductDTO),
-			};
-
-			res.status(200).json(productsDTO);
-
-		} catch (error) {
-			res.status(400).json(
-				{error:`Not valid page`}
-			);
-		}
-	 };
-
+		const page = req.query.page ? Number(req.query.page) : 1;
+		const products = this.mercadoLibreService.getAllProducts(page);
+		
+		const productsDTO = {
+			...products,
+			items: products.items.map(toProductDTO),
+		};
+		res.status(200).json(productsDTO);
+		// page se valida con el pageQuerySchema que esta en products.schema.js
+	} 
+    
 	addProduct(req, res) {
+		const categoryId = req.body.categoryId;
+
 		try {
 			const userId = req.user.id;
-
-			const validatedData = addProductSchema.validate(req.body, {
-				abortEarly: false
-			});
-
-			const category = this.mercadoLibreService.getCategory(req.body.categoryId);
+			const category = this.mercadoLibreService.getCategory(categoryId);
 
 			const draftProduct = {
-				title: validatedData.title,
-				description: validatedData.description,
-				price: validatedData.price,
-				images: validatedData.images,
-				stock: validatedData.stock,
-				characteristics: validatedData.characteristics,
+				title: req.body.title,
+				description: req.body.description,
+				price: req.body.price,
+				images: req.body.images,
+				stock: req.body.stock,
+				characteristics: req.body.characteristics,
 				category: category,
-				shipping: validatedData.shipping,
+				shipping: req.body.shipping,
 			};
-			
-			const product = this.mercadoLibreService.addProduct(userId, draftProduct,);
-
+		
+			const product = this.mercadoLibreService.addProduct(userId, draftProduct);
 			res.status(201).json(toProductDTO(product));
 
 		} catch (error) {
+			const categoryException = {
+				name: "CategoryException",
+				status: 400,
+				json: { error: `No existe la categoría de id ${categoryId}.`},
+			};
 
-			if (error.name === "ValidationError") {
-				return res.status(400).json({
-					error: "Invalid data.",
-				});
-			}
-
-			if (error.name === "CategoryException") {
-				return res.status(400).json({
-					error: "Category not found.",
-				});
-			}
-
-			return res.status(400).json({
-				error: "Error creating product.",
-			});
+			errorDetallado(res, error.name, [categoryException]);
 		}
 	};
 
 	getProduct(req, res) {
+		const idProduct = req.params.productId;
 		try {
-			const idProduct = req.params.productId;
-			const product = this.mercadoLibreService.getProduct(idProduct);
 
+			const product = this.mercadoLibreService.getProduct(idProduct);
 			return res.status(200).json(toProductDTO(product));
 		} catch (error) {
+			const productException = {
+				name: "ProductException",
+				status: 404,
+				json: { error: `No existe el producto de id ${idProduct}.`},
+			};
 
-			return res.status(404).json({
-				error: "Product not found.",
-			});
+			errorDetallado(res, error.name, [productException]);
 		}
 	};
 
 	editProduct(req,res) {
+		const productId = req.params.productId;
+
 		try {
 			const userId = req.user.id;
-			const productId = req.params.productId;
-
-			const validatedData = addProductSchema.validate(req.body, {
-				abortEarly: false
-			});
-
-			const category = this.mercadoLibreService.getCategory(validatedData.categoryId);
+			const category = this.mercadoLibreService.getCategory(req.body.categoryId);
 
 			const draftProduct = {
-				title: validatedData.title,
-				description: validatedData.description,
-				price: validatedData.price,
-				images: validatedData.images,
-				stock: validatedData.stock,
-				characteristics: validatedData.characteristics,
+				title: req.body.title,
+				description: req.body.description,
+				price: req.body.price,
+				images: req.body.images,
+				stock: req.body.stock,
+				characteristics: req.body.characteristics,
 				category: category,
-				shipping: validatedData.shipping,
+				shipping: req.body.shipping,
 			};
 
 			const product = this.mercadoLibreService.editProduct(userId, productId, draftProduct);
-
 			return res.status(200).json(toProductDTO(product));
 
 		} catch (error) {
 
-			if (error.name === "ValidationError") {
-				return res.status(400).json({
-					error: "Invalid data.",
-				});
-			}
+			const productException = {
+				name: "ProductException",
+				status: 404,
+				json: { error: `No existe el producto de id ${productId} o el usuario no es dueño del producto.`},
+			};
 
-			if (error.name === "ProductException") {
-				return res.status(404).json({
-					error: "Product not found.",
-				});
-			}
+			const categoryException = {
+				name: "CategoryException",
+				status: 400,
+				json: { error: `No existe la categoría de id ${req.body.categoryId}.` },
+			};
 
-			return res.status(400).json({
-				error: "Invalid data.",
-			});
+			errorDetallado(res, error.name, [productException, categoryException]);
 		}
 	};
 }

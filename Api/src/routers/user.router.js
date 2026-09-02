@@ -1,22 +1,23 @@
 import express from "express";
+import { validatePageNumber } from "../middlewares/validate.query.js";
 
 export const userRouter = (userController, tokenController) => {
     const userRouter = express.Router();
 
     userRouter.get(
-        "/users/",
+        "/",
         tokenController.authenticate(),
         userController.getUsers.bind(userController)
     );
 
     userRouter.get(
-        "/users/:userId",
+        "/:userId",
         userController.getUser.bind(userController)
     );
 
     userRouter.get(
-        "/users/:userId/:products/",
-        // Agregar middleware como el que hizo Franco.
+        "/:userId/:products/",
+        validatePageNumber,
         userController.getUserProducts.bind(userController)
     );
 

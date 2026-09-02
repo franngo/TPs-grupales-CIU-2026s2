@@ -6,7 +6,7 @@ export const searchRouter = (searchController) => {
 	const searchRouter = express.Router();
 
 	searchRouter.get(
-		"/search",
+    "/",
 		validateQueryParamsSchema(searchProductsQueryParamsSchema),
 		searchController.searchProducts.bind(searchController)
 	);
