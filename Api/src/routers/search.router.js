@@ -5,7 +5,7 @@ import { searchProductsQueryParamsSchema } from "../schemas/search.schemas.js";
 export const searchRouter = (searchController) => {
 	const searchRouter = express.Router();
 
-	searchRouter.get("/search",
+	searchRouter.get("/",
 		validateQueryParamsSchema(searchProductsQueryParamsSchema),
 		searchController.searchProducts.bind(searchController));
 
