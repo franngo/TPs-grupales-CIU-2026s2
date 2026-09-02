@@ -8,20 +8,20 @@ export const productsRouter = (productController, tokenController) => {
 
 	productsRouter.get(
 		"/:productId/related",
-		productController.getRelatedProducts.bind(productController),
+		productController.getRelatedProducts.bind(productController)
 	);
 
 	productsRouter.put(
 		"/:productId/like",
 		tokenController.authenticate(),
-		productController.updateLike.bind(productController),
+		productController.updateLike.bind(productController)
 	);
 
 	productsRouter.post(
 		"/:productId/question",
 		tokenController.authenticate(),
 		validateSchema(addOrAnswerQuestionBodySchema),
-		productController.addQuestion.bind(productController),
+		productController.addQuestion.bind(productController)
 	);
 
 	productsRouter.put(
@@ -42,19 +42,19 @@ export const productsRouter = (productController, tokenController) => {
 		"/",
 		tokenController.authenticate(),
 		validateSchema(productSchema),
-		productController.addProduct.bind(productController),
+		productController.addProduct.bind(productController)
 	);
 
 	productsRouter.get(
 		"/:productId/",
-		productController.getProduct.bind(productController),
+		productController.getProduct.bind(productController)
 	);
 
 	productsRouter.put(
 		"/:productId/",
 		tokenController.authenticate(),
 		validateSchema(productSchema),
-		productController.editProduct.bind(productController),
+		productController.editProduct.bind(productController)
 	);
 
 	return productsRouter;

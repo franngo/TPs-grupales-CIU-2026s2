@@ -14,6 +14,6 @@ export const validateQueryParamsSchema = (schema) => (req, res, next) => {
         schema.validate(req.query, { abortEarly: false });
         next();
     } catch {
-        errorSimple(res, 400,"Invalid Data");
+        errorSimple(res, 400, "Invalid Data");
     }
 };

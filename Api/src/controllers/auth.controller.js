@@ -15,9 +15,9 @@ export class AuthController {
             const user = this.mercadoLibreService.login(email, password);
             const token = this.tokenController.generateToken(user.id);
 
-            res.header(HEADER, `Bearer ${token}`).json(toUserDTO(user));
+            return res.header(HEADER, `Bearer ${token}`).json(toUserDTO(user));
         } catch {
-            errorSimple(res, 400, "Invalid Credentials");
+            return errorSimple(res, 400, "Invalid Credentials");
         }
     };
 
@@ -28,10 +28,10 @@ export class AuthController {
         try {
             const user = this.mercadoLibreService.registerNewUser(draftNewUser);
             const token = this.tokenController.generateToken(user.id);
- 
-            res.header(HEADER, `Bearer ${token}`).json(toUserDTO(user));
+
+            return res.header(HEADER, `Bearer ${token}`).json(toUserDTO(user));
         } catch (error) {
-            errorSimple(res, 400, error.message);
+            return errorSimple(res, 400, error.message);
         }
     };
 }

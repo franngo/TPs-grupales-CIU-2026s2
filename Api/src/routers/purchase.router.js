@@ -9,7 +9,7 @@ export const purchaseRouter = (purchaseController, tokenController) => {
 		"/purchase/",
 		tokenController.authenticate(),
 		validateSchema(purchaseBodySchema),
-		purchaseController.purchase.bind(purchaseController),
+		purchaseController.purchase.bind(purchaseController)
 	);
 
 	return purchaseRouter;
