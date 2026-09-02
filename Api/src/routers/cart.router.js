@@ -1,5 +1,5 @@
 import express from "express";
-import { validateBody } from '../middlewares/validate.schema.js';
+import { validateSchema } from '../middlewares/validate.schema.js';
 import { updateCartSchema } from '../schemas/cart.schema.js';
 
 export const cartRouter = (cartController, tokenController) => {
@@ -14,7 +14,7 @@ export const cartRouter = (cartController, tokenController) => {
 
 	cartRouter.put(
 		"/",
-		validateBody(updateCartSchema),
+		validateSchema(updateCartSchema),
 		cartController.updateUserCart.bind(cartController)
 	);
 

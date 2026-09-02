@@ -6,38 +6,38 @@ export class CartController {
 		this.mercadoLibreService = mercadoLibreService;
 	};
 
-	getUserCart(req, res) {
+	async getUserCart(req, res) {
 		const userID = req.user.id;
 
 		try {
-			const userCart = this.mercadoLibreService.getCart(userID);
+			const userCart = await this.mercadoLibreService.getCart(userID);
 			return res.status(200).json(toCartDTO(userCart));
 		} catch {
 			return res.status(401).json(errorSimple(401, "Unauthorized"));
 		}
 	};
 
-	updateUserCart(req, res) {
+	async updateUserCart(req, res) {
 		const userID = req.user.id;
 		const { productId, amount } = req.body;
 
 		try {
-			const updatedUserCart = this.mercadoLibreService.updateItemCart(userID, productId, amount);
+			const updatedUserCart = await this.mercadoLibreService.updateItemCart(userID, productId, amount);
 			return res.status(200).json(toCartDTO(updatedUserCart));
 		} catch {
-			return res.status(404).json(errorSimple(404, "Product not found."));
+			return res.status(404).json(errorSimple(404, "Product not found"));
 		}
 	};
 
-	deleteProductUserCart(req, res) {
+	async deleteProductUserCart(req, res) {
 		const userID = req.user.id;
 		const productId = req.params.productId;
 
 		try {
-			const updatedUserCart = this.mercadoLibreService.deleteItemFromCart(userID, productId);
+			const updatedUserCart = await this.mercadoLibreService.deleteItemFromCart(userID, productId);
 			return res.status(200).json(toCartDTO(updatedUserCart));
 		} catch {
-			return res.status(401).json(errorSimple(401, "Unauthorized."));
+			return res.status(401).json(errorSimple(401, "Unauthorized"));
 		}
 	};
 }
