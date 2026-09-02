@@ -1,48 +1,31 @@
 import jwt from 'jsonwebtoken';
-
-import { JWT_SECRET } from '../utils/constants.js';
-import { EXPIRATION_TOKEN } from '../utils/constants.js';
+import { JWT_SECRET } from "../utils/constants.js";
+import { EXPIRATION_TOKEN } from "../utils/constants.js";
+import { errorSimple } from "../errores/errores.js";
 
 export class TokenController {
-  constructor(mercadoLibreService) {
-    this.mercadoLibreService = mercadoLibreService;
-  }
+    constructor(mercadoLibreService) {
+        this.mercadoLibreService = mercadoLibreService;
+    };
   
-  generateToken = (userId) => jwt.sign({ userId }, JWT_SECRET, { expiresIn: EXPIRATION_TOKEN });
-  
-  validateToken = (token) => jwt.verify(token, JWT_SECRET);
+    generateToken = (userId) => jwt.sign({ userId }, JWT_SECRET, { expiresIn: EXPIRATION_TOKEN });
 
-  authenticate = () => {
-        return (req, res, next) => {
+    validateToken = (token) => jwt.verify(token, JWT_SECRET);
+
+    authenticate = () => (req, res, next) => {
             const authHeader = req.headers.authorization;
-           
-            if (!authHeader) {
-                
-                return res.status(401).json({
-                    error: "Authorization header is required"
-                });
+            const token = authHeader && authHeader.split(' ')[1];
+
+            if (!token) {
+                return res.status(401).json(errorSimple(401, "Unauthorized."));
             }
+
             try {
-               
-               const token = authHeader.split(" ")[1];
-            
-             const decoded = this.validateToken(token);
-              
-             const user = this.mercadoLibreService.getUser(decoded.userId);
-               
-            req.user = user;
-
-            next();
-                
-
-            } catch (error) {
-            
-                return res.status(401).json({
-                    error: "Unauthorized - User not authenticated"
-                });
+                const decoded = this.validateToken(token);
+                req.user = this.mercadoLibreService.getUser(decoded.userId);
+                next();
+            } catch {
+                return res.status(401).json(errorSimple(401, "Unauthorized - User not authenticated"));
             }
-        };
     };
 }
-
-export default TokenController;

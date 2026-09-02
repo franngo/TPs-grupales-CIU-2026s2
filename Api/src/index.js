@@ -9,7 +9,7 @@ import {
 	PurchaseController,
 	SearchController,
 	UserController,
-	TokenController,
+	TokenController
 } from "./controllers/index.js";
 import {
 	authRouter,
@@ -18,7 +18,7 @@ import {
 	productsRouter,
 	purchaseRouter,
 	searchRouter,
-	userRouter,
+	userRouter
 } from "./routers/index.js";
 
 const app = express();
@@ -26,8 +26,8 @@ const port = process.env.PORT;
 const mercadolibreService = initSystem();
 
 const tokenController = new TokenController(mercadolibreService);
+const authController = new AuthController(mercadolibreService, tokenController);
 const userController = new UserController(mercadolibreService);
-const authController = new AuthController(mercadolibreService,tokenController);
 const productsController = new ProductsController(mercadolibreService);
 const cartController = new CartController(mercadolibreService);
 const purchaseController = new PurchaseController(mercadolibreService);
@@ -37,11 +37,11 @@ const categoriesController = new CategoriesController(mercadolibreService);
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-app.use("/users/", userRouter(userController,tokenController));
+app.use("/users/", userRouter(userController, tokenController));
 app.use("/", authRouter(authController));
-app.use("/products", productsRouter(productsController,tokenController));
-app.use("/cart/", cartRouter(cartController));
-app.use("/", purchaseRouter(purchaseController,tokenController));
+app.use("/products", productsRouter(productsController, tokenController));
+app.use("/cart/", cartRouter(cartController, tokenController));
+app.use("/", purchaseRouter(purchaseController, tokenController));
 app.use("/search", searchRouter(searchController));
 app.use("/categories/", categoriesRouter(categoriesController));
 

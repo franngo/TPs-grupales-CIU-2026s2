@@ -1,15 +1,11 @@
-import { 
-	toProductDTO,
-	toSimpleProductDTO,
-	toUserDTO,
-} from "../dtos/dtos.js";
-
+import { toProductDTO, toSimpleProductDTO, toUserDTO } from "../dtos/dtos.js";
+import { addProductSchema } from "../schemas/products.schemas.js";
 import { errorDetallado } from "../errores/errores.js";
 
 export class ProductsController {
 	constructor(mercadoLibreService) {
 		this.mercadoLibreService = mercadoLibreService;
-	}
+	};
 
 	//Devuelve la lista de productos relacionados al producto dado.
 	//Devuelve una lista de SimpleProductDTO
@@ -32,15 +28,13 @@ export class ProductsController {
 
 			errorDetallado(res, errorName, [productException]);
 		}
-	}
+	};
 
 	//Conmuta el estado de "like" del usuario loggeado respecto de un producto dado (lo saca o lo mete de su lista de likedProducts).
 	//Recibimos prodId como path parameter
 	//Devuelve un UserDTO (que es el del usuario loggeado).
 	updateLike(req, res) {
-
 		const userId = req.user.id; //id del usuario relacionado al token provisto
-
 		const prodId = req.params.productId;
 
 		try {
@@ -65,7 +59,7 @@ export class ProductsController {
 
 			errorDetallado(res, errorName, [userException, productException]);			
 		}
-	}
+	};
 
 	//Recibimos prodId como path parameter
 	/*
@@ -76,11 +70,8 @@ export class ProductsController {
 	*/
 	//Devuelve un ProductDTO (que es el del producto sobre el cual se agregó una pregunta).
 	addQuestion(req, res) {
-
 		const userId = req.user.id; //id del usuario relacionado al token provisto
-
 		const prodId = req.params.productId;
-
 		const text = req.body.text;
 
 		try {
@@ -112,7 +103,7 @@ export class ProductsController {
 
 			errorDetallado(res, errorName, [userException, productException, questionException]);					
 		}
-	}
+	};
 
 	//Recibimos prodId y questionId como path parameters
 	/*
@@ -123,12 +114,9 @@ export class ProductsController {
 	*/
 	//Devuelve un ProductDTO
 	answerQuestion(req, res) {
-
 		const userId = req.user.id; //id del usuario relacionado al token provisto
-
 		const prodId = req.params.productId;
 		const questionId = req.params.questionId;
-
 		const text = req.body.text;
 
 		try {
@@ -204,7 +192,7 @@ export class ProductsController {
 
 			errorDetallado(res, error.name, [categoryException]);
 		}
-	}
+	};
 
 	getProduct(req, res) {
 		const idProduct = req.params.productId;
@@ -212,7 +200,6 @@ export class ProductsController {
 
 			const product = this.mercadoLibreService.getProduct(idProduct);
 			return res.status(200).json(toProductDTO(product));
-
 		} catch (error) {
 			const productException = {
 				name: "ProductException",
@@ -222,7 +209,7 @@ export class ProductsController {
 
 			errorDetallado(res, error.name, [productException]);
 		}
-	} 
+	};
 
 	editProduct(req,res) {
 		const productId = req.params.productId;
@@ -261,7 +248,5 @@ export class ProductsController {
 
 			errorDetallado(res, error.name, [productException, categoryException]);
 		}
-	}
-
+	};
 }
-	

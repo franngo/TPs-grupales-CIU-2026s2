@@ -1,3 +1,4 @@
+import { purchaseBodySchema } from "../schemas/purchase.schemas.js";
 import { errorDetallado } from "../errores/errores.js"; 
 
 export class PurchaseController {
@@ -28,5 +29,5 @@ export class PurchaseController {
 
 			errorDetallado(res, error.name, [purchaseException, userException]);
 		}
-	}
+	};
 }

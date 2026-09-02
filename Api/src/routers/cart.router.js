@@ -1,16 +1,27 @@
 import express from "express";
-import { verifyToken } from '../middlewares/auth.middleware.js';
-import { validateBody } from '../middlewares/validate.middleware.js';
+import { validateSchema } from '../middlewares/validate.schema.js';
 import { updateCartSchema } from '../schemas/cart.schema.js';
 
-export const cartRouter = (cartController) => {
+export const cartRouter = (cartController, tokenController) => {
 	const cartRouter = express.Router();
 
-	cartRouter.use(verifyToken);
+	cartRouter.use(tokenController.authenticate());
 
-	cartRouter.get("/", cartController.getUserCart.bind(cartController));
-	cartRouter.put("/", validateBody(updateCartSchema), cartController.updateUserCart.bind(cartController));
-	cartRouter.delete("/:productId", cartController.deleteProductUserCart.bind(cartController));
+	cartRouter.get(
+		"/",
+		cartController.getUserCart.bind(cartController)
+	);
+
+	cartRouter.put(
+		"/",
+		validateSchema(updateCartSchema),
+		cartController.updateUserCart.bind(cartController)
+	);
+
+	cartRouter.delete(
+		"/:productId",
+		cartController.deleteProductUserCart.bind(cartController)
+	);
 
 	return cartRouter;
 };

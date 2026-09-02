@@ -1,7 +1,6 @@
 import express from "express";
 import { validatePageNumber } from "../middlewares/validate.query.js";
 
-
 export const userRouter = (userController, tokenController) => {
     const userRouter = express.Router();
 
@@ -18,7 +17,7 @@ export const userRouter = (userController, tokenController) => {
 
     userRouter.get(
         "/:userId/:products/",
-       validatePageNumber,
+        validatePageNumber,
         userController.getUserProducts.bind(userController)
     );
 
