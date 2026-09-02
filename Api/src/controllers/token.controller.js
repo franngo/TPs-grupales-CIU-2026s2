@@ -12,8 +12,7 @@ export class TokenController {
 
     validateToken = (token) => jwt.verify(token, JWT_SECRET);
 
-    authenticate = () => {
-        return async (req, res, next) => {
+    authenticate = () => (req, res, next) => {
             const authHeader = req.headers.authorization;
             const token = authHeader && authHeader.split(' ')[1];
 
@@ -23,11 +22,10 @@ export class TokenController {
 
             try {
                 const decoded = this.validateToken(token);
-                req.user = await this.mercadoLibreService.getUser(decoded.userId);
+                req.user = this.mercadoLibreService.getUser(decoded.userId);
                 next();
             } catch {
                 return res.status(401).json(errorSimple(401, "Invalid or expired token."));
             }
-        }
     };
 }

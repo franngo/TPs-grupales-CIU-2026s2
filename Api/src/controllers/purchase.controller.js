@@ -5,9 +5,9 @@ export class PurchaseController {
 		this.mercadoLibreService = mercadoLibreService;
 	};
 
-	async purchase(req, res) {
+	purchase(req, res) {
 		try {
-			const validatedData = await purchaseBodySchema.validate(req.body, {
+			const validatedData = purchaseBodySchema.validate(req.body, {
 				abortEarly: false,
 			});
 

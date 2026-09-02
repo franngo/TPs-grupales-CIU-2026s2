@@ -8,7 +8,7 @@ export class AuthController {
 		this.tokenController = tokenController;
 	};
 
-    async login(req, res) {
+    login(req, res) {
         const { email, password } = req.body;
 
         try {
@@ -22,7 +22,7 @@ export class AuthController {
         }
     };
 
-	async register(req, res) {
+	register(req, res) {
         const { name, email, password, image } = req.body;
         const draftNewUser = { name, email, password, image };
 

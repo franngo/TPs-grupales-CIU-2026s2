@@ -1,19 +1,4 @@
-import { 
-	toCartDTO,
-	toCategoryDTO,
-	toCharacteristicDTO,
-	toItemDTO,
-	toPaymentDTO,
-	toProductDTO,
-	toSimpleProductDTO,
-	toPurchaseHistoryDTO,
-	toQuestionDTO,
-	toShippingDTO,
-	toSaleHistoryDTO,
-	toUserDTO,
-	toSimpleUserDTO,
-} from "../dtos/dtos.js";
-
+import { toProductDTO, toSimpleProductDTO, toUserDTO } from "../dtos/dtos.js";
 import { addProductSchema } from "../schemas/products.schemas.js";
 
 export class ProductsController {
@@ -164,15 +149,15 @@ export class ProductsController {
 		}
 	 };
 
-	async addProduct(req, res) {
+	addProduct(req, res) {
 		try {
 			const userId = req.user.id;
 
-			const validatedData = await addProductSchema.validate(req.body, {
-				abortEarly: false,
+			const validatedData = addProductSchema.validate(req.body, {
+				abortEarly: false
 			});
 
-			const category = this.mercadoLibreService.getCategory(req.body.categoryId,);
+			const category = this.mercadoLibreService.getCategory(req.body.categoryId);
 
 			const draftProduct = {
 				title: validatedData.title,
@@ -212,11 +197,9 @@ export class ProductsController {
 	getProduct(req, res) {
 		try {
 			const idProduct = req.params.productId;
-
 			const product = this.mercadoLibreService.getProduct(idProduct);
 
 			return res.status(200).json(toProductDTO(product));
-
 		} catch (error) {
 
 			return res.status(404).json({
@@ -225,16 +208,16 @@ export class ProductsController {
 		}
 	};
 
-	async editProduct(req,res) {
+	editProduct(req,res) {
 		try {
 			const userId = req.user.id;
 			const productId = req.params.productId;
 
-			const validatedData = await addProductSchema.validate(req.body, {
-				abortEarly: false,
+			const validatedData = addProductSchema.validate(req.body, {
+				abortEarly: false
 			});
 
-			const category = this.mercadoLibreService.getCategory(validatedData.categoryId,);
+			const category = this.mercadoLibreService.getCategory(validatedData.categoryId);
 
 			const draftProduct = {
 				title: validatedData.title,
