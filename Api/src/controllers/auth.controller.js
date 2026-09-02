@@ -3,7 +3,7 @@ import { toUserDTO, } from '../dtos/dtos.js';
 import { errorSimple } from '../errores/errores.js'
 
 export class AuthController {
-	constructor(mercadoLibreService,tokenController) {
+	constructor(mercadoLibreService, tokenController) {
 		this.mercadoLibreService = mercadoLibreService;
 		this.tokenController = tokenController;
 	};
