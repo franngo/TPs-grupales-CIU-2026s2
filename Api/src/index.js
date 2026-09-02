@@ -37,7 +37,7 @@ const categoriesController = new CategoriesController(mercadolibreService);
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-app.use("/", userRouter(userController,tokenController));
+app.use("/users/", userRouter(userController,tokenController));
 app.use("/", authRouter(authController));
 app.use("/products", productsRouter(productsController,tokenController));
 app.use("/cart/", cartRouter(cartController));
