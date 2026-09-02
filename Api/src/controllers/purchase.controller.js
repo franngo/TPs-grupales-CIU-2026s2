@@ -1,3 +1,4 @@
+import { errorDetallado } from "../errores/errores.js"; 
 
 export class PurchaseController {
 	constructor(mercadoLibreService) {
@@ -6,16 +7,26 @@ export class PurchaseController {
 
 	purchase(req, res) {
 		try {
-			const userId = req.user?.id;
+			const userId = req.user.id;
 			this.mercadoLibreService.purchase(userId, req.body);
 
 			res.status(201).json({
 				message: "Purchase created successfully",
 			});
 		} catch (error) {
-			return res.status(400).json({
-				message: "Error creating purchase",
-			});
+			const purchaseException = {
+				name: "PurchaseException",
+				status: 400,
+				json: { error: "No se pudo realizar la compra porque el carrito esta vacío o alguno de los productos no tiene stock suficiente." },
+			};
+			
+			const userException = {
+				name: "UserException",
+				status: 404,
+				json: {	error: `No existe el usuario de id ${req.user.id}.` },
+			};
+
+			errorDetallado(res, error.name, [purchaseException, userException]);
 		}
 	}
 }
