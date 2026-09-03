@@ -6,7 +6,7 @@ export const purchaseRouter = (purchaseController, tokenController) => {
 	const purchaseRouter = express.Router();
 
 	purchaseRouter.post(
-		"/purchase/",
+		"/",
 		tokenController.authenticate(),
 		validateSchema(purchaseBodySchema),
 		purchaseController.purchase.bind(purchaseController)
