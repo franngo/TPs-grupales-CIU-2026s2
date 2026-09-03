@@ -9,7 +9,7 @@
 ## Ejemplo de Archivo .env:
 
 ```js
-PORT = "3500"
+PORT = "3000"
 JWT_SECRET = "super-secret"
 EXPIRATION_TOKEN = "12h"
 ```

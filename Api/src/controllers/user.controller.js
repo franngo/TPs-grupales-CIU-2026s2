@@ -32,7 +32,7 @@ export class UserController {
 
 		try {
       		const userRequerido = this.mercadoLibreService.getUser(userId);
-			const productosPage = this.mercadoLibreService.getProductsByUser(userRequerido.userId, pageNumber);
+			const productosPage = this.mercadoLibreService.getProductsByUser(userRequerido.id, pageNumber);
 			res.status(200).json(toProductPageDTO(productosPage));
 		} catch (error) {
 			errorSimple(res, 404, error.message);

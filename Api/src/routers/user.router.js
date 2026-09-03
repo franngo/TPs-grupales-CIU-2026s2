@@ -11,12 +11,12 @@ export const userRouter = (userController, tokenController) => {
     );
 
     userRouter.get(
-        "/:userId",
+        "/:userId",   
         userController.getUser.bind(userController)
     );
 
     userRouter.get(
-        "/:userId/:products/",
+        "/:userId/products/",
         validatePageNumber,
         userController.getUserProducts.bind(userController)
     );
