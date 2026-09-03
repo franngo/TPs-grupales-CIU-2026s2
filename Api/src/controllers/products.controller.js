@@ -15,7 +15,6 @@ export class ProductsController {
 			items: products.items.map(toProductDTO),
 		};
 		res.status(200).json(productsDTO);
-		// page se valida con el pageQuerySchema que esta en products.schema.js
 	} 
     
 	addProduct(req, res) {
@@ -40,13 +39,7 @@ export class ProductsController {
 			res.status(201).json(toProductDTO(product));
 
 		} catch (error) {
-			const categoryException = {
-				name: "CategoryException",
-				status: 400,
-				json: { error: `No existe la categoría de id ${categoryId}.`},
-			};
-
-			errorDetallado(res, error.name, [categoryException]);
+			errorSimple(res, 400, error.message); //¿o 404? Hace sentido tirar un 404, pero el swagger solo dice 401 y 400...
 		}
 	};
 
@@ -86,13 +79,19 @@ export class ProductsController {
 			const productException = {
 				name: "ProductException",
 				status: 404,
-				json: { error: `No existe el producto de id ${productId} o el usuario no es dueño del producto.`},
+				json: { 
+					error: 404,
+					mensaje: error.message
+				},
 			};
 
 			const categoryException = {
 				name: "CategoryException",
 				status: 400,
-				json: { error: `No existe la categoría de id ${req.body.categoryId}.` },
+				json: { 
+					error: 400,
+					mensaje: error.message
+				}, //¿o un 404?
 			};
 
 			errorDetallado(res, error.name, [productException, categoryException]);
