@@ -1,5 +1,5 @@
 import { toProductDTO, toSimpleProductDTO, toUserDTO } from "../dtos/dtos.js";
-import { errorDetallado } from "../errores/errores.js";
+import { errorSimple, errorDetallado } from "../errores/errores.js";
 
 export class ProductsController {
 	constructor(mercadoLibreService) {
