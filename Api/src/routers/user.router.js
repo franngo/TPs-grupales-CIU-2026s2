@@ -1,9 +1,25 @@
 import express from "express";
+import { validatePageNumber } from "../middlewares/validate.query.js";
 
-export const userRouter = (userController) => {
-	const userRouter = express.Router();
+export const userRouter = (userController, tokenController) => {
+    const userRouter = express.Router();
 
-	userRouter.get("/users/", userController.getTest.bind(userController));
+    userRouter.get(
+        "/",
+        tokenController.authenticate(),
+        userController.getUsers.bind(userController)
+    );
 
-	return userRouter;
+    userRouter.get(
+        "/:userId",   
+        userController.getUser.bind(userController)
+    );
+
+    userRouter.get(
+        "/:userId/products/",
+        validatePageNumber,
+        userController.getUserProducts.bind(userController)
+    );
+
+    return userRouter;
 };
