@@ -8,13 +8,8 @@ export class CartController {
 
 	getUserCart(req, res) {
 		const userID = req.user.id;
-
-		try {
-			const userCart = this.mercadoLibreService.getCart(userID);
-			return res.status(200).json(toCartDTO(userCart));
-		} catch {
-			return errorSimple(res, 401, "Unauthorized");
-		}
+		const userCart = this.mercadoLibreService.getCart(userID);
+		res.status(200).json(toCartDTO(userCart));
 	};
 
 	updateUserCart(req, res) {
@@ -23,9 +18,9 @@ export class CartController {
 
 		try {
 			const updatedUserCart = this.mercadoLibreService.updateItemCart(userID, productId, amount);
-			return res.status(200).json(toCartDTO(updatedUserCart));
-		} catch {
-			return errorSimple(res, 404, "Product not found");
+			res.status(200).json(toCartDTO(updatedUserCart));
+		} catch (error) {
+			errorSimple(res, 404, error.message);
 		}
 	};
 
@@ -35,9 +30,9 @@ export class CartController {
 
 		try {
 			const updatedUserCart = this.mercadoLibreService.deleteItemFromCart(userID, productId);
-			return res.status(200).json(toCartDTO(updatedUserCart));
-		} catch {
-			return errorSimple(res, 401, "Unauthorized");
+			res.status(200).json(toCartDTO(updatedUserCart));
+		} catch (error) {
+			errorSimple(res, 401, error.message);
 		}
 	};
 }

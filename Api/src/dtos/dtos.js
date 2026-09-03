@@ -25,13 +25,6 @@ export const toSimpleProductDTO = (product) => {
 	}
 };
 
-export const toCharacteristicDTO = (characteristic) => {
-	return {
-		name: characteristic.name,
-		value: characteristic.value
-	}
-};
-
 export const toItemDTO = (item) => {
 	return {
 		product: toSimpleProductDTO(item.product),

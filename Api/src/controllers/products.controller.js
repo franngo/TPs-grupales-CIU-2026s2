@@ -197,7 +197,7 @@ export class ProductsController {
 		const idProduct = req.params.productId;
 		try {
 			const product = this.mercadoLibreService.getProduct(idProduct);
-			return res.status(200).json(toProductDTO(product));
+			res.status(200).json(toProductDTO(product));
 		} catch (error) {
 			const productException = {
 				name: "ProductException",
@@ -228,7 +228,7 @@ export class ProductsController {
 			};
 
 			const product = this.mercadoLibreService.editProduct(userId, productId, draftProduct);
-			return res.status(200).json(toProductDTO(product));
+			res.status(200).json(toProductDTO(product));
 
 		} catch (error) {
 

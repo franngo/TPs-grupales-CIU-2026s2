@@ -9,7 +9,7 @@ export class CategoriesController {
 	getCategories(req, res) {
 		const categories = this.mercadoLibreService.getAllCategories();
 		const categoriesDTO = categories.map(toCategoryDTO);
-		return res.status(200).json(categoriesDTO);
+		res.status(200).json(categoriesDTO);
 	};
 
 	getCategoriesById(req, res) {
@@ -18,9 +18,9 @@ export class CategoriesController {
 		const productsPage = this.mercadoLibreService.getProductsByCategory(categoryId, pageNumber);
 
 		if (pageNumber > productsPage.amountOfPages || productsPage.amountOfElements === 0) {
-			return errorSimple(res, 404, "Category not found or Invalid Page");
+			errorSimple(res, 404, "Category not found or Invalid Page");
 		}
 
-		return res.status(200).json(toProductPageDTO(productsPage));
+		res.status(200).json(toProductPageDTO(productsPage));
 	};
 }

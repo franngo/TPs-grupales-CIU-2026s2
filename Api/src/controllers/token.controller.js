@@ -17,7 +17,7 @@ export class TokenController {
             const token = authHeader && authHeader.split(' ')[1];
 
             if (!token) {
-                return errorSimple(res, 401, "Unauthorized.");
+                errorSimple(res, 401, "Unauthorized.");
             }
 
             try {
@@ -25,7 +25,7 @@ export class TokenController {
                 req.user = this.mercadoLibreService.getUser(decoded.userId);
                 next();
             } catch {
-                return errorSimple(res, 401, "Unauthorized - User not authenticated");
+                errorSimple(res, 401, "Unauthorized - User not authenticated");
             }
     };
 }
