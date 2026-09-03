@@ -126,7 +126,6 @@ export class ProductsController {
 		}
 	};
 
-
 	//Agrega una pregunta dada sobre el producto dado. El usuario loggeado NO puede ser el dueño de dicho producto.
 	//Devuelve un ProductDTO (que es el del producto sobre el cual se agregó una pregunta).
 	addQuestion(req, res) {

@@ -25,7 +25,7 @@ export class TokenController {
                 req.user = this.mercadoLibreService.getUser(decoded.userId);
                 next();
             } catch {
-                errorSimple(res, 401, "Unauthorized - User not authenticated");
+                errorSimple(res, 401, "User not authenticated");
             }
     };
 }
