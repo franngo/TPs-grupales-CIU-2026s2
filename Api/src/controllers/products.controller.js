@@ -145,21 +145,30 @@ export class ProductsController {
 			const userException = {
 				name: "UserException",
 				status: 404,
-				json: { error: error.message },
+				json: { 
+					error: 404,
+					mensaje: error.message
+				},
 			}			
 
 			// Error de producto no encontrado
 			const productException = {
 				name: "ProductException",
 				status: 404,
-				json: { error: error.message },
+				json: { 
+					error: 404,
+					mensaje: error.message
+				},
 			}
 
 			// Error derivado de que el usuario que realiza la pregunta es el dueño del producto (se pregunta a sí mismo)
 			const questionException = {
 				name: "QuestionException",
 				status: 403,
-				json: { error: error.message },
+				json: { 
+					error: 403,
+					mensaje: error.message
+				},
 			}			
 
 			errorDetallado(res, errorName, [userException, productException, questionException]);					
@@ -184,21 +193,30 @@ export class ProductsController {
 			const userException = {
 				name: "UserException",
 				status: 404,
-				json: { error: error.message },
+				json: { 
+					error: 404,
+					mensaje: error.message
+				},
 			}			
 
 			// Error de producto no encontrado
 			const productException = {
 				name: "ProductException",
 				status: 404,
-				json: { error: error.message },
+				json: { 
+					error: 404,
+					mensaje: error.message
+				},
 			}
 
 			// Error derivado de que, o bien la pregunta no existe, o bien el usuario que añade la respuesta NO es el dueño del producto (responde una pregunta que no le corresponde).
 			const questionException = {
 				name: "QuestionException",
 				status: 403,
-				json: { error: error.message },
+				json: { 
+					error: 403,
+					mensaje: error.message
+				},
 			}			
 
 			errorDetallado(res, errorName, [userException, productException, questionException]);				
