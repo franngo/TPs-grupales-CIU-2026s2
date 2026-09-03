@@ -47,3 +47,7 @@ export const pageQuerySchema = object({
 		.min(1, "La página debe ser mayor o igual a 1")
 		.optional(),
 }).noUnknown(true);
+
+export const addOrAnswerQuestionBodySchema = object({
+    text: string().required('El texto es obligatorio')
+}).noUnknown(true).strict();
