@@ -6,31 +6,114 @@ export class ProductsController {
 		this.mercadoLibreService = mercadoLibreService;
 	};
 
+	getAllProducts(req, res) {
+		const page = req.query.page ? Number(req.query.page) : 1;
+		const products = this.mercadoLibreService.getAllProducts(page);
+		
+		const productsDTO = {
+			...products,
+			items: products.items.map(toProductDTO),
+		};
+		res.status(200).json(productsDTO);
+		// page se valida con el pageQuerySchema que esta en products.schema.js
+	} 
+    
+	addProduct(req, res) {
+		const categoryId = req.body.categoryId;
+
+		try {
+			const userId = req.user.id;
+			const category = this.mercadoLibreService.getCategory(categoryId);
+
+			const draftProduct = {
+				title: req.body.title,
+				description: req.body.description,
+				price: req.body.price,
+				images: req.body.images,
+				stock: req.body.stock,
+				characteristics: req.body.characteristics,
+				category: category,
+				shipping: req.body.shipping,
+			};
+		
+			const product = this.mercadoLibreService.addProduct(userId, draftProduct);
+			res.status(201).json(toProductDTO(product));
+
+		} catch (error) {
+			const categoryException = {
+				name: "CategoryException",
+				status: 400,
+				json: { error: `No existe la categoría de id ${categoryId}.`},
+			};
+
+			errorDetallado(res, error.name, [categoryException]);
+		}
+	};
+
+	getProduct(req, res) {
+		const idProduct = req.params.productId;
+		try {
+			const product = this.mercadoLibreService.getProduct(idProduct);
+			res.status(200).json(toProductDTO(product));
+		} catch (error) {			
+			errorSimple(res, 404, error.message);
+		}
+	};
+
+	editProduct(req,res) {
+		const productId = req.params.productId;
+
+		try {
+			const userId = req.user.id;
+			const category = this.mercadoLibreService.getCategory(req.body.categoryId);
+
+			const draftProduct = {
+				title: req.body.title,
+				description: req.body.description,
+				price: req.body.price,
+				images: req.body.images,
+				stock: req.body.stock,
+				characteristics: req.body.characteristics,
+				category: category,
+				shipping: req.body.shipping,
+			};
+
+			const product = this.mercadoLibreService.editProduct(userId, productId, draftProduct);
+			res.status(200).json(toProductDTO(product));
+
+		} catch (error) {
+
+			const productException = {
+				name: "ProductException",
+				status: 404,
+				json: { error: `No existe el producto de id ${productId} o el usuario no es dueño del producto.`},
+			};
+
+			const categoryException = {
+				name: "CategoryException",
+				status: 400,
+				json: { error: `No existe la categoría de id ${req.body.categoryId}.` },
+			};
+
+			errorDetallado(res, error.name, [productException, categoryException]);
+		}
+	};
+
 	//Devuelve la lista de productos relacionados al producto dado.
 	//Devuelve una lista de SimpleProductDTO
-	getRelatedProducts(req, res) {
+	getRelatedProducts(req, res){
 		const prodId = req.params.productId;
 
 		try {
 			const relProds = this.mercadoLibreService.getRelatedProducts(prodId);
 			const simpleProds = relProds.map(toSimpleProductDTO); 
 			res.status(200).json(simpleProds); 
-		} catch(error) {
-			const errorName = error.name;
-
-			// Error de producto no encontrado
-			const productException = {
-				name: "ProductException",
-				status: 404,
-				json: { error: `No se pudieron obtener los productos relacionados al producto con id ${prodId} porque este no existe.` },
-			}
-
-			errorDetallado(res, errorName, [productException]);
+		} catch(error) {		
+			errorSimple(res, 404, error.message);
 		}
 	};
 
 	//Conmuta el estado de "like" del usuario loggeado respecto de un producto dado (lo saca o lo mete de su lista de likedProducts).
-	//Recibimos prodId como path parameter
 	//Devuelve un UserDTO (que es el del usuario loggeado).
 	updateLike(req, res) {
 		const userId = req.user.id; //id del usuario relacionado al token provisto
@@ -40,33 +123,11 @@ export class ProductsController {
 			const user = this.mercadoLibreService.toggleLike(userId, prodId);
 			res.status(200).json(toUserDTO(user));
 		} catch(error) {
-			const errorName = error.name;
-
-			// Error de usuario no encontrado
-			const userException = {
-				name: "UserException",
-				status: 404,
-				json: { error: `No existe el usuario de id ${userId}` },
-			}			
-
-			// Error de producto no encontrado
-			const productException = {
-				name: "ProductException",
-				status: 404,
-				json: { error: `No existe el producto de id ${prodId}` },
-			}
-
-			errorDetallado(res, errorName, [userException, productException]);			
+			errorSimple(res, 404, error.message);			
 		}
 	};
 
-	//Recibimos prodId como path parameter
-	/*
-	Recibimos un body así:
-	{
-  		"text": "texto con la pregunta"
-	}
-	*/
+
 	//Devuelve un ProductDTO (que es el del producto sobre el cual se agregó una pregunta).
 	addQuestion(req, res) {
 		const userId = req.user.id; //id del usuario relacionado al token provisto
@@ -148,103 +209,4 @@ export class ProductsController {
 			errorDetallado(res, errorName, [userException, productException, questionException]);				
 		}
 	}
-
-	getAllProducts(req, res) {
-		const page = req.query.page ? Number(req.query.page) : 1;
-		const products = this.mercadoLibreService.getAllProducts(page);
-		
-		const productsDTO = {
-			...products,
-			items: products.items.map(toProductDTO),
-		};
-		res.status(200).json(productsDTO);
-		// page se valida con el pageQuerySchema que esta en products.schema.js
-	} 
-    
-	addProduct(req, res) {
-		const categoryId = req.body.categoryId;
-
-		try {
-			const userId = req.user.id;
-			const category = this.mercadoLibreService.getCategory(categoryId);
-
-			const draftProduct = {
-				title: req.body.title,
-				description: req.body.description,
-				price: req.body.price,
-				images: req.body.images,
-				stock: req.body.stock,
-				characteristics: req.body.characteristics,
-				category: category,
-				shipping: req.body.shipping,
-			};
-		
-			const product = this.mercadoLibreService.addProduct(userId, draftProduct);
-			res.status(201).json(toProductDTO(product));
-
-		} catch (error) {
-			const categoryException = {
-				name: "CategoryException",
-				status: 400,
-				json: { error: `No existe la categoría de id ${categoryId}.`},
-			};
-
-			errorDetallado(res, error.name, [categoryException]);
-		}
-	};
-
-	getProduct(req, res) {
-		const idProduct = req.params.productId;
-		try {
-			const product = this.mercadoLibreService.getProduct(idProduct);
-			res.status(200).json(toProductDTO(product));
-		} catch (error) {
-			const productException = {
-				name: "ProductException",
-				status: 404,
-				json: { error: `No existe el producto de id ${idProduct}.`},
-			};
-
-			errorDetallado(res, error.name, [productException]);
-		}
-	};
-
-	editProduct(req,res) {
-		const productId = req.params.productId;
-
-		try {
-			const userId = req.user.id;
-			const category = this.mercadoLibreService.getCategory(req.body.categoryId);
-
-			const draftProduct = {
-				title: req.body.title,
-				description: req.body.description,
-				price: req.body.price,
-				images: req.body.images,
-				stock: req.body.stock,
-				characteristics: req.body.characteristics,
-				category: category,
-				shipping: req.body.shipping,
-			};
-
-			const product = this.mercadoLibreService.editProduct(userId, productId, draftProduct);
-			res.status(200).json(toProductDTO(product));
-
-		} catch (error) {
-
-			const productException = {
-				name: "ProductException",
-				status: 404,
-				json: { error: `No existe el producto de id ${productId} o el usuario no es dueño del producto.`},
-			};
-
-			const categoryException = {
-				name: "CategoryException",
-				status: 400,
-				json: { error: `No existe la categoría de id ${req.body.categoryId}.` },
-			};
-
-			errorDetallado(res, error.name, [productException, categoryException]);
-		}
-	};
 }

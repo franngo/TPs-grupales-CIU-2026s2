@@ -7,6 +7,31 @@ export const productsRouter = (productController, tokenController) => {
 	const productsRouter = express.Router();
 
 	productsRouter.get(
+		"/",
+		validateQueryParamsSchema(pageQuerySchema),
+		productController.getAllProducts.bind(productController)
+	);
+
+	productsRouter.post(
+		"/",
+		tokenController.authenticate(),
+		validateSchema(productSchema),
+		productController.addProduct.bind(productController)
+	);
+
+	productsRouter.get(
+		"/:productId/",
+		productController.getProduct.bind(productController)
+	);
+
+	productsRouter.put(
+		"/:productId/",
+		tokenController.authenticate(),
+		validateSchema(productSchema),
+		productController.editProduct.bind(productController)
+	);
+
+	productsRouter.get(
 		"/:productId/related",
 		productController.getRelatedProducts.bind(productController)
 	);
@@ -32,30 +57,7 @@ export const productsRouter = (productController, tokenController) => {
 		
 	);
 
-	productsRouter.get(
-		"/",
-		validateQueryParamsSchema(pageQuerySchema),
-		productController.getAllProducts.bind(productController)
-	);
-
-	productsRouter.post(
-		"/",
-		tokenController.authenticate(),
-		validateSchema(productSchema),
-		productController.addProduct.bind(productController)
-	);
-
-	productsRouter.get(
-		"/:productId/",
-		productController.getProduct.bind(productController)
-	);
-
-	productsRouter.put(
-		"/:productId/",
-		tokenController.authenticate(),
-		validateSchema(productSchema),
-		productController.editProduct.bind(productController)
-	);
+	
 
 	return productsRouter;
 };
