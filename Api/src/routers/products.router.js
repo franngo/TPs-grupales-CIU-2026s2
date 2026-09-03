@@ -11,7 +11,7 @@ export const productsRouter = (productController, tokenController) => {
 		validateQueryParamsSchema(pageQuerySchema),
 		productController.getAllProducts.bind(productController)
 	);
-
+	
 	productsRouter.post(
 		"/",
 		tokenController.authenticate(),
@@ -53,11 +53,8 @@ export const productsRouter = (productController, tokenController) => {
 		"/:productId/question/:questionId",
 		tokenController.authenticate(),
 		validateSchema(addOrAnswerQuestionBodySchema),
-		productController.answerQuestion.bind(productController)
-		
+		productController.answerQuestion.bind(productController)		
 	);
-
-	
 
 	return productsRouter;
 };

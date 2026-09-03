@@ -17,7 +17,7 @@ export class PurchaseController {
 		} catch (error) {
 			const purchaseException = {
 				name: "PurchaseException",
-				status: 400,
+				status: 409,  // reflexionar si es 400 o 409
 				json: { error: "No se pudo realizar la compra porque el carrito esta vacío o alguno de los productos no tiene stock suficiente." },
 			};
 			

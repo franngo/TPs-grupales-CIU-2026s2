@@ -7,7 +7,7 @@ export class CartController {
 	};
 
 	getUserCart(req, res) {
-		const userID = req.user.id;
+		const userID   = req.user.id;
 		const userCart = this.mercadoLibreService.getCart(userID);
 		res.status(200).json(toCartDTO(userCart));
 	};
@@ -25,14 +25,14 @@ export class CartController {
 	};
 
 	deleteProductUserCart(req, res) {
-		const userID = req.user.id;
+		const userID    = req.user.id;
 		const productId = req.params.productId;
 
 		try {
 			const updatedUserCart = this.mercadoLibreService.deleteItemFromCart(userID, productId);
 			res.status(200).json(toCartDTO(updatedUserCart));
 		} catch (error) {
-			errorSimple(res, 401, error.message);
+			errorSimple(res, 404, error.message);
 		}
 	};
 }
