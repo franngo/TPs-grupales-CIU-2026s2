@@ -10,8 +10,8 @@ export class UserController {
 		try {
 			const userReal = this.mercadoLibreService.getUser(req.user.id);
 			res.status(200).json(toUserDTO(userReal));
-		} catch {
-			errorSimple(res, 401, "Unauthorized - User not authenticated");
+		} catch (error) {
+			errorSimple(res, 404, error.message);
 		}
 	};
 
@@ -21,8 +21,8 @@ export class UserController {
 		try {
 			const user = this.mercadoLibreService.getUser(idABuscar);
       		res.status(200).json(toSimpleUserDTO(user));
-		} catch {
-			errorSimple(res, 404, "User not found");
+		} catch (error) {
+			errorSimple(res, 404, error.message);
 		}
 	};
 
@@ -34,8 +34,8 @@ export class UserController {
       		const userRequerido = this.mercadoLibreService.getUser(userId);
 			const productosPage = this.mercadoLibreService.getProductsByUser(userRequerido.userId, pageNumber);
 			res.status(200).json(toProductPageDTO(productosPage));
-		} catch {
-			errorSimple(res, 404, "User not found");
+		} catch (error) {
+			errorSimple(res, 404, error.message);
 		}
 	};
 }   

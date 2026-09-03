@@ -16,12 +16,12 @@ export class AuthController {
             const token = this.tokenController.generateToken(user.id);
 
             res.header(HEADER, `Bearer ${token}`).json(toUserDTO(user));
-        } catch {
-            errorSimple(res, 400, "Invalid Credentials");
+        } catch (error) {
+            errorSimple(res, 400, error.message);
         }
     };
 
-	 register(req, res) {
+	register(req, res) {
         const { name, email, password, image } = req.body;
         const draftNewUser = { name, email, password, image };
 
