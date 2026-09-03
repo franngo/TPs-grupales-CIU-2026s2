@@ -116,7 +116,7 @@ export class ProductsController {
 	//Conmuta el estado de "like" del usuario loggeado respecto de un producto dado (lo saca o lo mete de su lista de likedProducts).
 	//Devuelve un UserDTO (que es el del usuario loggeado).
 	updateLike(req, res) {
-		const userId = req.user.id; //id del usuario relacionado al token provisto
+		const userId = req.user.id;
 		const prodId = req.params.productId;
 
 		try {
@@ -128,9 +128,10 @@ export class ProductsController {
 	};
 
 
+	//Agrega una pregunta dada sobre el producto dado. El usuario loggeado NO puede ser el dueño de dicho producto.
 	//Devuelve un ProductDTO (que es el del producto sobre el cual se agregó una pregunta).
 	addQuestion(req, res) {
-		const userId = req.user.id; //id del usuario relacionado al token provisto
+		const userId = req.user.id; 
 		const prodId = req.params.productId;
 		const text = req.body.text;
 
@@ -144,37 +145,31 @@ export class ProductsController {
 			const userException = {
 				name: "UserException",
 				status: 404,
-				json: { error: `No existe el usuario de id ${userId}` },
+				json: { error: error.message },
 			}			
 
 			// Error de producto no encontrado
 			const productException = {
 				name: "ProductException",
 				status: 404,
-				json: { error: `No existe el producto de id ${prodId}` },
+				json: { error: error.message },
 			}
 
 			// Error derivado de que el usuario que realiza la pregunta es el dueño del producto (se pregunta a sí mismo)
 			const questionException = {
 				name: "QuestionException",
 				status: 403,
-				json: { error: `El usuario de id ${userId} es dueño del producto de id ${prodId}, por lo que no puede realizar preguntas sobre este.` },
+				json: { error: error.message },
 			}			
 
 			errorDetallado(res, errorName, [userException, productException, questionException]);					
 		}
 	};
 
-	//Recibimos prodId y questionId como path parameters
-	/*
-	Recibimos un body así:
-	{
-  		"text": "texto con la respuesta"
-	}
-	*/
-	//Devuelve un ProductDTO
+	//Responde la pregunta dada sobre el producto dado. El usuario loggeado DEBE ser el dueño de dicho producto.
+	//Devuelve un ProductDTO (que es el producto sobre el cual se respondió la pregunta)
 	answerQuestion(req, res) {
-		const userId = req.user.id; //id del usuario relacionado al token provisto
+		const userId = req.user.id;
 		const prodId = req.params.productId;
 		const questionId = req.params.questionId;
 		const text = req.body.text;
@@ -189,21 +184,21 @@ export class ProductsController {
 			const userException = {
 				name: "UserException",
 				status: 404,
-				json: { error: `No existe el usuario de id ${userId}` },
+				json: { error: error.message },
 			}			
 
 			// Error de producto no encontrado
 			const productException = {
 				name: "ProductException",
 				status: 404,
-				json: { error: `No existe el producto de id ${prodId}` },
+				json: { error: error.message },
 			}
 
 			// Error derivado de que, o bien la pregunta no existe, o bien el usuario que añade la respuesta NO es el dueño del producto (responde una pregunta que no le corresponde).
 			const questionException = {
 				name: "QuestionException",
 				status: 403,
-				json: { error: `O bien la pregunta de id ${questionId} no existe, o bien el usuario de id ${userId} no es dueño del producto de id ${prodId}, por lo que no puede responder la pregunta de id ${questionId}` },
+				json: { error: error.message },
 			}			
 
 			errorDetallado(res, errorName, [userException, productException, questionException]);				
