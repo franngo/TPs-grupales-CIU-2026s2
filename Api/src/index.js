@@ -21,8 +21,13 @@ import {
 	userRouter
 } from "./routers/index.js";
 
-const app = express();
 const port = process.env.PORT;
+
+if (!port) {
+	process.exit(1);
+}
+
+const app = express();
 const mercadolibreService = initSystem();
 
 const tokenController = new TokenController(mercadolibreService);
