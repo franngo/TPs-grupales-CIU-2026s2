@@ -15,6 +15,7 @@ export const productSchema = object({
 
 	images: array()
 		.of(string())
+		.min(1, "Debe tener al menos una imagen")
 		.required("Las imágenes son obligatorias"),
 
 	stock: number()
