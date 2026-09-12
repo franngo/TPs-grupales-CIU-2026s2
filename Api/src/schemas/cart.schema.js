@@ -1,10 +1,10 @@
 import { string, object, number } from 'yup';
 
 export const updateCartSchema = object({
-	productId: string()
-              .required("El ID del producto debe ser valido"),
-    amount: number()
-           .integer()
-           .min(0)
-           .required("El monto del producto debe ser valido")
+    productId: string()
+        .required("El producto ID es obligatorio"),
+    amount: number("El monto debe ser un número")
+        .integer()
+        .min(0)
+        .required("El monto es obligatorio")
 }).noUnknown(true).strict();

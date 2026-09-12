@@ -1,10 +1,10 @@
 import { object , string, number } from 'yup';
 
 export const searchProductsQueryParamsSchema = object({
-    text: string().required('El texto es obligatorio'),
-    pageNumber: 
+    q: string().required('La query es obligatoria'),
+    page:
          number()
-        .typeError('pageNumber debe ser un número')
-        .integer('pageNumber debe ser un número entero')
-        .min(1, 'pageNumber debe ser mayor o igual a 1')
+        .typeError('La página debe ser un número')
+        .integer('La página debe ser un número entero')
+        .min(1, 'La página debe ser mayor o igual a 1')
 }).noUnknown(true);
