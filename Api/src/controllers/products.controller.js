@@ -75,23 +75,33 @@ export class ProductsController {
 			res.status(200).json(toProductDTO(product));
 
 		} catch (error) {
-
-			const productException = {
+			let productException = {
 				name: "ProductException",
 				status: 404,
-				json: { 
+				json: {
 					error: 404,
-					mensaje: error.message
-				},
+					mensaje: "El producto no fue encontrado"
+				}
 			};
+
+			if (error.name === "ProductException" && error.message === "Not allowed.") {
+				productException = {
+					name: "ProductException",
+					status: 403,
+					json: {
+						error: 403,
+						mensaje: "No tenes permisos para modificar el producto porque no sos el dueño de este"
+					}
+				}
+			}
 
 			const categoryException = {
 				name: "CategoryException",
-				status: 400,
+				status: 404,
 				json: { 
-					error: 400,
-					mensaje: error.message
-				}, //¿o un 404?
+					error: 404,
+					mensaje: "La categoría no existe"
+				}
 			};
 
 			errorDetallado(res, error.name, [productException, categoryException]);
@@ -167,9 +177,9 @@ export class ProductsController {
 					error: 403,
 					mensaje: error.message
 				},
-			}			
+			}
 
-			errorDetallado(res, errorName, [userException, productException, questionException]);					
+			errorDetallado(res, errorName, [userException, productException, questionException]);
 		}
 	};
 

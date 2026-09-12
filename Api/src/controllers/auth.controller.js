@@ -1,6 +1,8 @@
 import { HEADER } from '../utils/constants.js'
 import { toUserDTO } from '../dtos/dtos.js';
 import { errorSimple } from '../errores/errores.js'
+import { ValidationError } from "yup";
+import { validarSchemaLogin } from '../schemas/auth.schemas.js';
 
 export class AuthController {
 	constructor(mercadoLibreService, tokenController) {
@@ -16,8 +18,8 @@ export class AuthController {
             const token = this.tokenController.generateToken(user.id);
 
             res.header(HEADER, `Bearer ${token}`).json(toUserDTO(user));
-        } catch (error) {
-            errorSimple(res, 400, error.message);
+        } catch {
+            errorSimple(res, 400, 'Invalid credentials');
         }
     };
 

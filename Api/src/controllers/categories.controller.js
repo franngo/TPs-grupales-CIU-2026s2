@@ -14,12 +14,7 @@ export class CategoriesController {
 
 	getCategoriesById(req, res) {
 		const categoryId = req.params.id;
-		const pageNumber = Number(req.query.page ?? 1);
-
-		if (!Number.isInteger(pageNumber) || pageNumber < 1) {
-			return errorSimple(res, 404, "Invalid page number"); // Para mi, en este caso debería ser un 400 y delegarselo al middleware.
-		}
-
+		const pageNumber = req.query.page ? Number(req.query.page) : 1;
 		const productsPage = this.mercadoLibreService.getProductsByCategory(categoryId, pageNumber);
 
 		if (productsPage.amountOfElements === 0 || productsPage.amountOfPages === 0) {

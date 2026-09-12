@@ -1,5 +1,6 @@
 import express from "express";
-import { validatePageNumber } from "../middlewares/validate.query.js";
+import { validateQueryParamsSchema } from "../middlewares/validate.schema.js";
+import { pageQuerySchema } from "../schemas/products.schemas.js";
 
 export const userRouter = (userController, tokenController) => {
     const userRouter = express.Router();
@@ -17,7 +18,7 @@ export const userRouter = (userController, tokenController) => {
 
     userRouter.get(
         "/:userId/products/",
-        validatePageNumber,
+        validateQueryParamsSchema(pageQuerySchema),
         userController.getUserProducts.bind(userController)
     );
 
