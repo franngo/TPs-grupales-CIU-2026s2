@@ -1,6 +1,7 @@
 import initSystem from "@unq-ui/mercadolibre-model-js/dist/InitSystem.js";
 import express from "express";
-import "dotenv/config";
+import { validateEnv } from "./middlewares/validate.schema.js";
+import { envSchema } from "./schemas/env.schema.js";
 import {
 	AuthController,
 	CartController,
@@ -21,12 +22,9 @@ import {
 	userRouter
 } from "./routers/index.js";
 
+validateEnv(envSchema);
+
 const port = process.env.PORT;
-
-if (!port) {
-	process.exit(1);
-}
-
 const app = express();
 const mercadolibreService = initSystem();
 
