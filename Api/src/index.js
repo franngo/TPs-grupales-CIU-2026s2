@@ -26,6 +26,7 @@ validateEnv(envSchema);
 
 const port = process.env.PORT;
 const app = express();
+
 const mercadolibreService = initSystem();
 
 const tokenController = new TokenController(mercadolibreService);
@@ -37,6 +38,7 @@ const purchaseController = new PurchaseController(mercadolibreService);
 const searchController = new SearchController(mercadolibreService);
 const categoriesController = new CategoriesController(mercadolibreService);
 
+app.use(cors({ origin: '*', exposedHeaders: ['Authorization'] }));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
