@@ -12,7 +12,7 @@ const App = () => {
                 closeOnClick={true}
                 pauseOnHover={false}
             />*/}
-
+           
             <Routes>
 
                 {/* Rutas no protegidas */}
@@ -35,6 +35,7 @@ const App = () => {
 
             </Routes>
         </>
+     
     );
 };
   
