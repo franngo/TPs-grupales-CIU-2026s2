@@ -1,7 +1,14 @@
-import { Routes, Route, Navigate } from 'react-router';
+import { Routes, Route } from 'react-router';
 import './App.css'
+import { Navbar, Home } from './componentes';
+/*import { useState } from 'react';*/
 
 const App = () => {
+
+    /*
+    const {user,setUser} = useState()
+      todo componente que requiera al usuario debera pasarse con user
+    */
     return (
         <>
           {/*
@@ -11,31 +18,16 @@ const App = () => {
                 autoClose={2000}
                 closeOnClick={true}
                 pauseOnHover={false}
-            />*/}
-           
-            <Routes>
+            />*/}          
+           <Routes>
 
-                {/* Rutas no protegidas */}
-                <Route element={<Navbar />}>
-
-                    <Route path="/login" element={<Login />} />
-                    <Route path="/register" element={<Register />} />
-
-                </Route>
-
-                {/* Rutas protegidas */}
-                <Route element={<RutaProtegida />}>
-
+                <Route element={<Navbar user= "Matias" />}>
                     {/* Agregar rutas protegidas */}
-                    <Route path="/home" element={<Home />} />
+                    <Route path="/" element={<Home />} />
 
                 </Route>
-
-                <Route path="*" element={<Navigate to="/" replace />} />
-
             </Routes>
-        </>
-     
+        </>     
     );
 };
   
