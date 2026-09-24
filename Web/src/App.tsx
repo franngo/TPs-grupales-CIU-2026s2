@@ -1,7 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router';
+import type { Usuario } from '../../types/types';
 import { useState } from 'react';
 import { Home, Login, Register, Search } from './components';
-import { Usuario } from './types/types.ts';
 import './App.css'
 
 const App = () => {
