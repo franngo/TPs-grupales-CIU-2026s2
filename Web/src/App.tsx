@@ -10,7 +10,7 @@ const App = () => {
 
     return (
         <>
-            {/* <Navbar user={user} cartCount={cart.length} /> */}
+            {/* Debería ser el navbar, hay que definirlo bien <Navbar user={user} cartCount={cart.length} /> */}
 
             <Routes>
                 <Route path='/' element={<Home user={user} />} />
@@ -18,7 +18,7 @@ const App = () => {
                 <Route path='/register' element={<Register setUser={setUser} />} />
                 <Route path='/search' element={<Search />} />
 
-                {/* 4. Rutas Privadas: ProtectedRoute recibe el 'user' por prop para decidir si te deja pasar
+                {/* Rutas Privadas
                 <Route element={<ProtectedRoute user={user} />}>
                     <Route path='/perfil/:id' element={<PerfilUsuario user={user} />} />
                     <Route path='/createPost' element={<PostPreview esEdit={false} user={user} />} />
