@@ -1,42 +1,34 @@
 import { Routes, Route, Navigate } from 'react-router';
+import { useState } from 'react';
+import { Home, Login, Register, Search } from './components';
+import { Usuario } from './types/types.ts';
 import './App.css'
 
 const App = () => {
+    const [user, setUser] = useState<Usuario | null>(null);
+    const [cart, setCart] = useState([]);
+
     return (
         <>
-          {/*
-          / investigar esta parte
-            <ToastContainer
-                position="top-right"
-                autoClose={2000}
-                closeOnClick={true}
-                pauseOnHover={false}
-            />*/}
+            {/* <Navbar user={user} cartCount={cart.length} /> */}
 
             <Routes>
+                <Route path='/' element={<Home user={user} />} />
+                <Route path='/login' element={<Login setUser={setUser} />} />
+                <Route path='/register' element={<Register setUser={setUser} />} />
+                <Route path='/search' element={<Search />} />
 
-                {/* Rutas no protegidas */}
-                <Route element={<Navbar />}>
-
-                    <Route path="/login" element={<Login />} />
-                    <Route path="/register" element={<Register />} />
-
-                </Route>
-
-                {/* Rutas protegidas */}
-                <Route element={<RutaProtegida />}>
-
-                    {/* Agregar rutas protegidas */}
-                    <Route path="/home" element={<Home />} />
-
-                </Route>
+                {/* 4. Rutas Privadas: ProtectedRoute recibe el 'user' por prop para decidir si te deja pasar
+                <Route element={<ProtectedRoute user={user} />}>
+                    <Route path='/perfil/:id' element={<PerfilUsuario user={user} />} />
+                    <Route path='/createPost' element={<PostPreview esEdit={false} user={user} />} />
+                    <Route path='/editPost/:postId' element={<PostPreview esEdit={true} user={user} />} />
+                </Route> */}
 
                 <Route path="*" element={<Navigate to="/" replace />} />
-
             </Routes>
         </>
-    );
+    )
 };
-  
 
-export default App
+export default App;
