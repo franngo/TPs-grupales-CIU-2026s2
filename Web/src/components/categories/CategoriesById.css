@@ -1,0 +1,138 @@
+.category-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.category-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 300;
+    color: #333;
+    margin-bottom: 24px;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.product-card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px 0 rgba(0,0,0,.12);
+    position: relative;
+    transition: box-shadow 0.2s ease-out;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    box-shadow: 0 8px 24px 0 rgba(0,0,0,.1);
+}
+
+.favorite-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 20px;
+    color: #3483fa;
+    cursor: pointer;
+    z-index: 10;
+    background: white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 2px 0 rgba(0,0,0,.12);
+}
+
+.product-image {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    padding: 20px;
+    box-sizing: border-box;
+    border-bottom: 2px solid #ebebeb;
+}
+
+.product-details {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-title {
+    font-size: 14px;
+    font-weight: 400;
+    color: #333;
+    margin: 0 0 5px 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.product-owner {
+    font-size: 12px;
+    color: #999;
+    margin: 0 0 15px 0;
+}
+
+.product-price {
+    font-size: 24px;
+    font-weight: 300;
+    color: #333;
+    margin: 0 0 5px 0;
+}
+
+.product-installments {
+    font-size: 13px;
+    color: #00a650;
+    margin: 0;
+}
+
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px;
+    gap: 8px;
+    color: #666;
+}
+
+.pagination-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #666;
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.pagination-btn:not(:disabled):hover {
+    background-color: rgba(52, 131, 250, 0.15);
+    color: #3483fa;
+}
+
+.pagination-btn:disabled {
+    color: #ccc;
+    cursor: default;
+}
+
+.page-info {
+    font-size: 14px;
+    color: #666;
+    margin: 0 10px;
+}

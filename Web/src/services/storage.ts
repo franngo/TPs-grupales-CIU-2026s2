@@ -1,4 +1,4 @@
-const TOKEN_KEY = 'mercado-libre-token'; // Para evitar errores de tipo
+const TOKEN_KEY = 'mercado-libre-token';
 
 export const getToken = (): string | null => {
     return localStorage.getItem(TOKEN_KEY);
