@@ -24,7 +24,7 @@ export const updateUserCart = (datos : UpdateCartBody) => {
     })
 };
 
-export const deleteProductUserCart = (productId) => {
+export const deleteProductUserCart = (productId : number) => {
     return Axios.delete(`${url}/cart/${productId}`, {
         headers: {
             Authorization: getToken()
