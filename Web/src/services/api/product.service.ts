@@ -1,5 +1,4 @@
 import Axios from 'axios';
-// import { getToken } from '../storage';
 
 const url = 'http://localhost:3000'
 

@@ -1,18 +1,15 @@
 import { useEffect, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router';
-import { getCategoriesById } from '../../services/api/categories.service';
+import { getCategories, getCategoriesById } from '../../services/api/categories.service';
 import './CategoriesById.css';
 
 const CategoriesById = () => {
     /*
         Cosas a mejorar de esto:
-            - Actualmente el nombre de la categoría está hardcodeado, habria que buscar la forma de encontrar el nombre de la categoría.
-            - Lo mismo pasa con el ícono de la categoría, capaz es algo que se puede evitar poner (o asociar imagenes con nombres de categorias).
-            - Hay cosas que siento que podrían evitarse, o validaciones innecesarias por todos lados. Revisar a fondo.
-            - Habría que agregar una página 404 para cuando alguien consulta algo que no tiene sentido.
-            - Revisar bien el tema de los DTOs creados recientemente, capaz hay cosas mal.
             - El boton de "me gusta" no tiene funcionalidad, ¿debería desde este componente?
             - Hacer click en un producto no tiene ningún efecto, ¿es correcto?
+
+            - Habría que agregar una página 404 para cuando alguien consulta algo que no tiene sentido.
             - ¿Debería hacer falta un arreglo de estilos cuando se agregue la Navbar?
     */
     const { id } = useParams<{ id: string }>();
@@ -21,6 +18,27 @@ const CategoriesById = () => {
 
     const [isLoading, setIsLoading] = useState(true);
     const [data, setData] = useState<any | null>(null);
+    const [categoryName, setCategoryName] = useState<string>("Categoría");
+
+    useEffect(() => {
+        if (!id) return;
+
+        const fetchCategoryName = async () => {
+            try {
+                const response = await getCategories();
+                const foundCategory = response.data.find(
+                    (cat: { id: string, name: string }) => cat.id === id
+                );
+                if (foundCategory) {
+                    setCategoryName(foundCategory.name);
+                }
+            } catch (error) {
+                console.error("Error al buscar el nombre de la categoría:", error);
+            }
+        };
+
+        fetchCategoryName();
+    }, [id]);
 
     useEffect(() => {
         if (!id) return;
@@ -58,7 +76,15 @@ const CategoriesById = () => {
     return (
         <div className="category-container">
             <h2 className="category-title">
-                <span>🚧️</span> {data.categoryName || "Categoría"}
+                <img
+                    src={`/categories-icons/${id}.png`}
+                    alt={`Ícono de ${categoryName}`}
+                    className="category-icon"
+                    onError={(e) => {
+                        e.currentTarget.src = '/categories-icons/default.png';
+                    }}
+                />
+                {categoryName}
             </h2>
 
             <div className="products-grid">
@@ -67,7 +93,7 @@ const CategoriesById = () => {
                         <span className="favorite-icon">☆</span>
 
                         <img
-                            src={product.images?.[0] || 'https://via.placeholder.com/150'}
+                            src={product.images?.[0] || 'https://placehold.co/150'}
                             alt={product.title}
                             className="product-image"
                         />
@@ -75,10 +101,15 @@ const CategoriesById = () => {
                         <div className="product-details">
                             <h3 className="product-title">{product.title}</h3>
                             <p className="product-owner">Por {product.owner?.name}</p>
-                            <p className="product-price">$ {product.price}</p>
+                            <p className="product-price">
+                                $ {product.price.toLocaleString('es-AR')}
+                            </p>
 
                             <p className="product-installments">
-                                En 12 cuotas de ${(product.price / 12).toFixed(2)}
+                                En 12 cuotas de $ {(product.price / 12).toLocaleString('es-AR', {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2
+                            })}
                             </p>
                         </div>
                     </div>
