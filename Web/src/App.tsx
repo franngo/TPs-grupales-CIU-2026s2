@@ -28,7 +28,8 @@ const App = () => {
 
                     {/* Agregar rutas protegidas */}
                     <Route path="/home" element={<Home />} />
-
+                    <Route path="/newProduct" element={<NewProduct />} />
+                     <Route path="/cart" element={<Cart />} />
                 </Route>
 
                 <Route path="*" element={<Navigate to="/" replace />} />
