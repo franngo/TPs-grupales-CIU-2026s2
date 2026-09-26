@@ -5,12 +5,9 @@ import './CategoriesById.css';
 
 const CategoriesById = () => {
     /*
-        Cosas a mejorar de esto:
-            - El boton de "me gusta" no tiene funcionalidad, ¿debería desde este componente?
-            - Hacer click en un producto no tiene ningún efecto, ¿es correcto?
-
-            - Habría que agregar una página 404 para cuando alguien consulta algo que no tiene sentido.
-            - ¿Debería hacer falta un arreglo de estilos cuando se agregue la Navbar?
+        Implementaciones Futuras:
+            - Implementar la delegación a /product/[idProduct] al hacer click en un producto.
+            - Implementar la interacción del "Me gusta", separando en un componente el Product Card.
     */
     const { id } = useParams<{ id: string }>();
     const [searchParams, setSearchParams] = useSearchParams();

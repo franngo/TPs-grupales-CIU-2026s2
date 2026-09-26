@@ -16,6 +16,7 @@ const App = () => {
                     <Route path='/editProduct/:productId' element={<EditProduct user={user as Usuario} />} />
                 </Route>
 
+                {/* Implementar la página de 404. */}
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
         </>

@@ -42,8 +42,10 @@
     min-width: 0;
 }
 
-.product-card:hover {
+.product-card:hover .favorite-icon {
     box-shadow: 0 8px 24px 0 rgba(0,0,0,.1);
+    opacity: 1;
+    visibility: visible;
 }
 
 .favorite-icon {
@@ -62,6 +64,9 @@
     align-items: center;
     justify-content: center;
     box-shadow: 0 1px 2px 0 rgba(0,0,0,.12);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
 .product-image {
