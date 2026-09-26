@@ -1,4 +1,4 @@
-.category-container {
+.page-container {
     width: 100%;
     max-width: 1000px;
     margin: 0 auto;
@@ -6,7 +6,7 @@
     box-sizing: border-box;
 }
 
-.category-title {
+.main-title {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -36,14 +36,18 @@
     border-radius: 10px;
     box-shadow: 0 1px 2px 0 rgba(0,0,0,.12);
     position: relative;
-    transition: box-shadow 0.2s ease-out;
+    transition: box-shadow 0.2s ease-out, transform 0.2s ease-out;
     display: flex;
     flex-direction: column;
     min-width: 0;
 }
 
+.product-card:hover {
+    box-shadow: 0 8px 24px 0 rgba(0,0,0,.15);
+    transform: translateY(-2px);
+}
+
 .product-card:hover .favorite-icon {
-    box-shadow: 0 8px 24px 0 rgba(0,0,0,.1);
     opacity: 1;
     visibility: visible;
 }

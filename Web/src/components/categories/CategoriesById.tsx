@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router';
 import { getCategories, getCategoriesById } from '../../services/api/categories.service';
-import './CategoriesById.css';
+import './PageOfProducts.css';
 
 const CategoriesById = () => {
     /*
-        Implementaciones Futuras:
+        Implementaciones futuras:
             - Implementar la delegación a /product/[idProduct] al hacer click en un producto.
             - Implementar la interacción del "Me gusta", separando en un componente el Product Card.
+            - ¿La categoría debería ser del estilo /categories/vehicle?
     */
     const { id } = useParams<{ id: string }>();
     const [searchParams, setSearchParams] = useSearchParams();
@@ -71,8 +72,8 @@ const CategoriesById = () => {
     if (!data) return <h2>No se encontraron productos.</h2>;
 
     return (
-        <div className="category-container">
-            <h2 className="category-title">
+        <div className="page-container">
+            <h2 className="main-title">
                 <img
                     src={`/categories-icons/${id}.png`}
                     alt={`Ícono de ${categoryName}`}
