@@ -6,7 +6,7 @@ const url = 'http://localhost:3000'
 export interface UpdateCartBody {
     productId: string | number;
     amount: number;
-}
+};
 
 export const getUserCart = () => {
     return Axios.get(`${url}/cart`, {
