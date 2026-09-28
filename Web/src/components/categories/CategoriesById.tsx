@@ -77,15 +77,19 @@ const CategoriesById = () => {
 
     if (isLoading) return <h2>Cargando productos...</h2>;
 
-    if (!data || data.items?.length === 0) {
-        return <NoResults title="No hay publicaciones en esta categoría" />;
+    if (!data) {
+        return <NoResults title="La categoría no existe" />;
     }
 
-    if (currentPage > data.amountOfPages) {
+    if (data.amountOfPages > 0 && currentPage > data.amountOfPages) {
         return <NoResults
             title="No hay productos en esta página"
             message={`Solo existen resultados hasta la página ${data.amountOfPages}.`}
         />;
+    }
+
+    if (data.items?.length === 0) {
+        return <NoResults title="La categoría no existe" />;
     }
 
     return (

@@ -57,15 +57,19 @@ const Search = () => {
 
     if (isLoading) return <h2>Buscando resultados...</h2>;
 
-    if (!data || data.items?.length === 0) {
+    if (!data) {
         return <NoResults title={`No hay publicaciones que coincidan con tu búsqueda`} />;
     }
 
-    if (currentPage > data.amountOfPages) {
+    if (data.amountOfPages > 0 && currentPage > data.amountOfPages) {
         return <NoResults
             title="No hay productos en esta página"
-            message={`Solo tenemos resultados hasta la página ${data.amountOfPages}.`}
+            message={`Solo existen resultados hasta la página ${data.amountOfPages}.`}
         />;
+    }
+
+    if (data.items?.length === 0) {
+        return <NoResults title={`No hay publicaciones que coincidan con tu búsqueda`} />;
     }
 
     return (
