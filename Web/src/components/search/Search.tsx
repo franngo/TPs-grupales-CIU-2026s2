@@ -34,6 +34,16 @@ const Search = () => {
         fetchSearchResults();
     }, [query, currentPage]);
 
+    useEffect(() => {
+        if (query) {
+            document.title = `${query} | MercadoLibre 📦`;
+        }
+
+        return () => {
+            document.title = "Mercado Libre Argentina - Envíos Gratis en el día";
+        };
+    }, [query]);
+
     const handlePrevPage = () => {
         if (currentPage > 1) {
             setSearchParams({ q: query, page: (currentPage - 1).toString() });

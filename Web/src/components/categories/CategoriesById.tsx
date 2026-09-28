@@ -58,7 +58,7 @@ const CategoriesById = () => {
         }
 
         return () => {
-            document.title = "MercadoLibre 📦";
+            document.title = "Mercado Libre Argentina - Envíos Gratis en el día";
         };
     }, [categoryName]);
 
