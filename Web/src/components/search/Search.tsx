@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { searchProducts } from '../../services/api/search.service';
+import ProductCard from '../product-card/ProductCard'
 import '../categories/PageOfProducts.css';
 
 const Search = () => {
@@ -9,6 +10,7 @@ const Search = () => {
             - Implementar la delegación a /product/[idProduct] al hacer click en un producto.
             - Implementar la interacción del "Me gusta", separando en un componente el Product Card.
             - Fijarse si es necesario fallar si se recibe una query vacía desde el Front.
+            - Pensar si vale la pena modificar el title de la página con la query que se busca.
     */
 
     const [searchParams, setSearchParams] = useSearchParams();
@@ -60,30 +62,7 @@ const Search = () => {
 
             <div className="products-grid">
                 {(data.items || []).map((product: any) => (
-                    <div key={product.id} className="product-card">
-                        <span className="favorite-icon">☆</span>
-
-                        <img
-                            src={product.images?.[0] || 'https://placehold.co/150'}
-                            alt={product.title}
-                            className="product-image"
-                        />
-
-                        <div className="product-details">
-                            <h3 className="product-title">{product.title}</h3>
-                            <p className="product-owner">Por {product.owner?.name}</p>
-                            <p className="product-price">
-                                $ {product.price.toLocaleString('es-AR')}
-                            </p>
-
-                            <p className="product-installments">
-                                En 12 cuotas de $ {(product.price / 12).toLocaleString('es-AR', {
-                                minimumFractionDigits: 2,
-                                maximumFractionDigits: 2
-                            })}
-                            </p>
-                        </div>
-                    </div>
+                    <ProductCard key={product.id} product={product} />
                 ))}
             </div>
 
