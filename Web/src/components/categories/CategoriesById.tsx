@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router';
 import { getCategories, getCategoriesById } from '../../services/api/categories.service';
+import NoResults from '../no-results/NoResults';
 import ProductCard from '../product-card/ProductCard'
 import './PageOfProducts.css';
 
@@ -75,7 +76,17 @@ const CategoriesById = () => {
     };
 
     if (isLoading) return <h2>Cargando productos...</h2>;
-    if (!data) return <h2>No se encontraron productos.</h2>;
+
+    if (!data || data.items?.length === 0) {
+        return <NoResults title="No hay publicaciones en esta categoría" />;
+    }
+
+    if (currentPage > data.amountOfPages) {
+        return <NoResults
+            title="No hay productos en esta página"
+            message={`Solo existen resultados hasta la página ${data.amountOfPages}.`}
+        />;
+    }
 
     return (
         <div className="page-container">

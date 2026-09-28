@@ -1,14 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { searchProducts } from '../../services/api/search.service';
-import ProductCard from '../product-card/ProductCard'
+import ProductCard from '../product-card/ProductCard';
+import NoResults from '../no-results/NoResults';
 import '../categories/PageOfProducts.css';
 
 const Search = () => {
-    /*
-        Implementaciones futuras:
-            - Implementar una página que diga "No se ha encontrado: ..." en caso de no encontrar lo que busca el cliente.
-    */
     const [searchParams, setSearchParams] = useSearchParams();
     const query = searchParams.get('q') || '';
     const currentPage = Number(searchParams.get('page')) || 1;
@@ -57,8 +54,19 @@ const Search = () => {
     };
 
     if (!query) return <h2>Por favor, ingresá un término de búsqueda.</h2>;
+
     if (isLoading) return <h2>Buscando resultados...</h2>;
-    if (!data || data.items?.length === 0) return <h2>No se encontraron resultados para "{query}".</h2>;
+
+    if (!data || data.items?.length === 0) {
+        return <NoResults title={`No hay publicaciones que coincidan con tu búsqueda`} />;
+    }
+
+    if (currentPage > data.amountOfPages) {
+        return <NoResults
+            title="No hay productos en esta página"
+            message={`Solo tenemos resultados hasta la página ${data.amountOfPages}.`}
+        />;
+    }
 
     return (
         <div className="page-container">
