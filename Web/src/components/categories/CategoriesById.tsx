@@ -5,12 +5,6 @@ import ProductCard from '../product-card/ProductCard'
 import './PageOfProducts.css';
 
 const CategoriesById = () => {
-    /*
-        Implementaciones futuras:
-            - Implementar la delegación a /product/[idProduct] al hacer click en un producto.
-            - ¿La categoría debería ser del estilo /categories/vehicle?
-            - Pensar si vale la pena modificar el title de la página con la categoría que se busca.
-    */
     const { id } = useParams<{ id: string }>();
     const [searchParams, setSearchParams] = useSearchParams();
     const currentPage = Number(searchParams.get('page')) || 1;
@@ -56,6 +50,17 @@ const CategoriesById = () => {
 
         fetchCategoryData();
     }, [id, currentPage]);
+
+    useEffect(() => {
+        if (categoryName !== "Categoría") {
+            const formattedName = categoryName.charAt(0).toUpperCase() + categoryName.slice(1);
+            document.title = `${formattedName} | MercadoLibre 📦`;
+        }
+
+        return () => {
+            document.title = "MercadoLibre 📦";
+        };
+    }, [categoryName]);
 
     const handlePrevPage = () => {
         if (currentPage > 1) {

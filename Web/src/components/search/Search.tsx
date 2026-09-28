@@ -7,11 +7,8 @@ import '../categories/PageOfProducts.css';
 const Search = () => {
     /*
         Implementaciones futuras:
-            - Implementar la delegación a /product/[idProduct] al hacer click en un producto.
-            - Implementar una página que diga "No se ha encontrado: ..." en caso de no encnontrar lo que busca el cliente.
-            - Pensar si vale la pena modificar el title de la página con la query que se busca.
+            - Implementar una página que diga "No se ha encontrado: ..." en caso de no encontrar lo que busca el cliente.
     */
-
     const [searchParams, setSearchParams] = useSearchParams();
     const query = searchParams.get('q') || '';
     const currentPage = Number(searchParams.get('page')) || 1;

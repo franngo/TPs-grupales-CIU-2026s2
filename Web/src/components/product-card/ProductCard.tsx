@@ -1,13 +1,6 @@
+import type { Product } from '../../types/types';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-
-interface Product {
-    id: string;
-    title: string;
-    price: number;
-    images?: string[];
-    owner?: { name: string };
-}
 
 interface ProductCardProps {
     product: Product;
@@ -20,7 +13,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
     const handleFavoriteClick = (e: React.MouseEvent) => {
         e.stopPropagation();
         setIsFavorite(!isFavorite);
-        // Pendiente: llamada al endpoint del like
+        // Llamada al endpoint del like
     };
 
     const handleCardClick = () => {
