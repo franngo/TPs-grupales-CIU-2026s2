@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 
 interface Product {
     id: string;
@@ -13,21 +14,25 @@ interface ProductCardProps {
 }
 
 const ProductCard = ({ product }: ProductCardProps) => {
-    /*
-        Implementaciones futuras:
-            - Revisar las dos interfaces (Product y ProductCardProps) y verificar que son las necesarias.
-    */
-
     const [isFavorite, setIsFavorite] = useState(false);
+    const navigate = useNavigate();
 
     const handleFavoriteClick = (e: React.MouseEvent) => {
         e.stopPropagation();
         setIsFavorite(!isFavorite);
-        // toggleFavoriteService(product.id, !isFavorite); A futuro: Llamada a la API para guardar el favorito
+        // Pendiente: llamada al endpoint del like
+    };
+
+    const handleCardClick = () => {
+        navigate(`/product/${product.id}`);
     };
 
     return (
-        <div className="product-card">
+        <div
+            className="product-card"
+            onClick={handleCardClick}
+            style={{ cursor: 'pointer' }}
+        >
             <span
                 className={`favorite-icon ${isFavorite ? 'active' : ''}`}
                 onClick={handleFavoriteClick}

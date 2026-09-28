@@ -8,7 +8,6 @@ const CategoriesById = () => {
     /*
         Implementaciones futuras:
             - Implementar la delegación a /product/[idProduct] al hacer click en un producto.
-            - Implementar la interacción del "Me gusta", separando en un componente el Product Card.
             - ¿La categoría debería ser del estilo /categories/vehicle?
             - Pensar si vale la pena modificar el title de la página con la categoría que se busca.
     */

@@ -8,8 +8,7 @@ const Search = () => {
     /*
         Implementaciones futuras:
             - Implementar la delegación a /product/[idProduct] al hacer click en un producto.
-            - Implementar la interacción del "Me gusta", separando en un componente el Product Card.
-            - Fijarse si es necesario fallar si se recibe una query vacía desde el Front.
+            - Implementar una página que diga "No se ha encontrado: ..." en caso de no encnontrar lo que busca el cliente.
             - Pensar si vale la pena modificar el title de la página con la query que se busca.
     */
 
