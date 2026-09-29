@@ -1,3 +1,4 @@
+export { default as Login } from './login/Login'
 export { default as Search } from './search/Search'
 export { default as CategoriesById } from './categories/CategoriesById'
 export { default as ProtectedRoute } from './protected-route/ProtectedRoute'

@@ -9,7 +9,7 @@ const EditProduct = ({ user }: EditProductProps) => {
 
     return (
         <div>
-            <h1>Editando producto del usuario: {user.id}</h1>
+            <h1>Está en construcción EditProduct</h1>
         </div>
     )
 }
