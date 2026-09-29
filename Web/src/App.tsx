@@ -1,6 +1,9 @@
 import type { Usuario } from './types/types';
 import { Routes, Route, Navigate } from 'react-router';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { ToastContainer } from 'react-toastify';
+import { getLoggedUser } from './services/api/user.service';
+import 'react-toastify/dist/ReactToastify.css';
 import {
     Login,
     Search,
@@ -11,22 +14,40 @@ import {
 } from './components';
 
 const App = () => {
-    const [user] = useState<Usuario | null>(null);
+    const [user, setUser] = useState<Usuario | null>(null);
+
+    useEffect(() => {
+        const fetchUser = async () => {
+            try {
+                const response = await getLoggedUser();
+                setUser(response.data);
+            } catch (error) {
+                console.error("No hay sesión activa");
+                setUser(null);
+            }
+        };
+
+        fetchUser();
+    }, []);
 
     return (
-        <Routes>
-            <Route path='/login' element={<Login />} />
-            <Route path='/search' element={<Search user={user} />} />
-            <Route path='/categories/:id' element={<CategoriesById user={user} />} />
-            <Route path='/product/:id' element={<ProductId />} />
+        <>
+            <Routes>
+                <Route path='/login' element={<Login />} />
+                <Route path='/search' element={<Search user={user} />} />
+                <Route path='/categories/:id' element={<CategoriesById user={user} />} />
+                <Route path='/product/:id' element={<ProductId />} />
 
-            <Route element={<ProtectedRoute user={user} />}>
-                <Route path='/editProduct/:productId' element={<EditProduct user={user} />} />
-            </Route>
+                <Route element={<ProtectedRoute user={user} />}>
+                    <Route path='/editProduct/:productId' element={<EditProduct user={user} />} />
+                </Route>
 
-            <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-    )
+                <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+
+            <ToastContainer position="bottom-right" autoClose={3000} hideProgressBar={false} newestOnTop={false} closeOnClick pauseOnHover theme="light" />
+        </>
+    );
 };
 
 export default App;

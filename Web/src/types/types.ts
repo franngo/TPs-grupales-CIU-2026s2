@@ -1,14 +1,43 @@
 export interface Usuario {
     id: string;
-    nombre: string;
+    name: string;
     email: string;
+    image?: string;
     likedProducts: Product[];
+    products?: Product[];
+    purchaseHistory?: any[];
+    salesHistory?: any[];
 }
 
 export interface Product {
     id: string;
     title: string;
+    description?: string;
     price: number;
     images?: string[];
-    owner?: { name: string };
+    category?: {
+        id: string;
+        name: string;
+    };
+    shipping?: {
+        price: number;
+    };
+    owner?: {
+        id: string;
+        name: string;
+        email: string;
+        image?: string;
+    };
+    questions?: any[];
+}
+
+export interface DraftProduct {
+    title: string;
+    description: string;
+    price: number;
+    images: string[];
+    stock: number;
+    characteristics: { name: string; value: string }[];
+    categoryId: string;
+    shipping: { price: number };
 }
