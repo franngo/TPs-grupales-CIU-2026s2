@@ -1,4 +1,4 @@
-const TOKEN_KEY = 'mercado-libre-token';
+const TOKEN_KEY = 'auth-token-ml';
 
 export const getToken = (): string | null => {
     return localStorage.getItem(TOKEN_KEY);

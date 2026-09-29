@@ -7,20 +7,17 @@ const App = () => {
     const [user] = useState<Usuario | null>(null);
 
     return (
-        <>
-            <Routes>
-                <Route path='/search' element={<Search />} />
-                <Route path='/categories/:id' element={<CategoriesById />} />
-                <Route path='/product/:id' element={<ProductId />} />
+        <Routes>
+            <Route path='/search' element={<Search user={user} />} />
+            <Route path='/categories/:id' element={<CategoriesById user={user} />} />
+            <Route path='/product/:id' element={<ProductId />} />
 
-                <Route element={<ProtectedRoute user={user} />}>
-                    <Route path='/editProduct/:productId' element={<EditProduct user={user as Usuario} />} />
-                </Route>
+            <Route element={<ProtectedRoute user={user} />}>
+                <Route path='/editProduct/:productId' element={<EditProduct user={user} />} />
+            </Route>
 
-                {/* Implementar la página de 404. */}
-                <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-        </>
+            <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
     )
 };
 

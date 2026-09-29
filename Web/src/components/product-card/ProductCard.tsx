@@ -1,19 +1,38 @@
-import type { Product } from '../../types/types';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
+import type { Product, Usuario } from '../../types/types';
+import { updateProductLike } from './../../services/api/product.service'
 
 interface ProductCardProps {
     product: Product;
+    user: Usuario | null;
 }
 
-const ProductCard = ({ product }: ProductCardProps) => {
-    const [isFavorite, setIsFavorite] = useState(false);
+const ProductCard = ({ user, product }: ProductCardProps) => {
     const navigate = useNavigate();
 
-    const handleFavoriteClick = (e: React.MouseEvent) => {
+    const [isFavorite, setIsFavorite] = useState(() => {
+        if (!user || !user.likedProducts) return false;
+        return user.likedProducts.some((favProduct: Product) => favProduct.id === product.id);
+    });
+
+    const handleFavoriteClick = async (e: React.MouseEvent) => {
         e.stopPropagation();
+
+        if (!user) {
+            navigate('/login');
+            return;
+        }
+
+        const previousState = isFavorite;
         setIsFavorite(!isFavorite);
-        // Llamada al endpoint del like
+
+        try {
+            await updateProductLike(product.id);
+        } catch (error) {
+            console.error("Error al actualizar el favorito:", error);
+            setIsFavorite(previousState);
+        }
     };
 
     const handleCardClick = () => {

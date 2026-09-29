@@ -1,11 +1,16 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
+import type { Usuario } from '../../types/types'
 import { searchProducts } from '../../services/api/search.service';
 import ProductCard from '../product-card/ProductCard';
 import NoResults from '../no-results/NoResults';
 import '../categories/PageOfProducts.css';
 
-const Search = () => {
+interface SearchProps {
+    user: Usuario | null;
+}
+
+const Search = ({ user }: SearchProps) => {
     const [searchParams, setSearchParams] = useSearchParams();
     const query = searchParams.get('q') || '';
     const currentPage = Number(searchParams.get('page')) || 1;
@@ -80,7 +85,7 @@ const Search = () => {
 
             <div className="products-grid">
                 {(data.items || []).map((product: any) => (
-                    <ProductCard key={product.id} product={product} />
+                    <ProductCard key={product.id} product={product} user={user} />
                 ))}
             </div>
 

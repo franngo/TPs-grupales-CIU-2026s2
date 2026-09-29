@@ -1,11 +1,16 @@
 import { useEffect, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router';
+import type { Usuario } from '../../types/types'
 import { getCategories, getCategoriesById } from '../../services/api/categories.service';
 import NoResults from '../no-results/NoResults';
 import ProductCard from '../product-card/ProductCard'
 import './PageOfProducts.css';
 
-const CategoriesById = () => {
+interface CategoriesByIdProps {
+    user: Usuario | null;
+}
+
+const CategoriesById = ({ user }: CategoriesByIdProps) => {
     const { id } = useParams<{ id: string }>();
     const [searchParams, setSearchParams] = useSearchParams();
     const currentPage = Number(searchParams.get('page')) || 1;
@@ -108,7 +113,7 @@ const CategoriesById = () => {
 
             <div className="products-grid">
                 {(data.items || []).map((product: any) => (
-                    <ProductCard key={product.id} product={product} />
+                    <ProductCard key={product.id} product={product} user={user} />
                 ))}
             </div>
 
