@@ -1,10 +1,11 @@
 import Axios from 'axios';
 import { getToken } from '../storage';
+import { API_URL } from '../config';
 
-const url = 'http://localhost:3000'
+const url = API_URL;
 
 export interface UpdateCartBody {
-    productId: string | number;
+    productId: string;
     amount: number;
 };
 
@@ -24,7 +25,7 @@ export const updateUserCart = (datos : UpdateCartBody) => {
     })
 };
 
-export const deleteProductUserCart = (productId : number) => {
+export const deleteProductUserCart = (productId : string) => {
     return Axios.delete(`${url}/cart/${productId}`, {
         headers: {
             Authorization: getToken()

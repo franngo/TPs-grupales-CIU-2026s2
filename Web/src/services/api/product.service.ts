@@ -1,8 +1,9 @@
 import Axios from 'axios';
 import { getToken } from '../storage'
+import { API_URL } from '../config';
 import type { DraftProduct } from '../../types/types'
 
-const url = 'http://localhost:3000'
+const url = API_URL;
 
 export const getProductById = (productId: string) => {
     return Axios.get(`${url}/products/${productId}`);

@@ -5,8 +5,8 @@ export interface Usuario {
     image?: string;
     likedProducts: Product[];
     products?: Product[];
-    purchaseHistory?: any[];
-    salesHistory?: any[];
+    purchaseHistory?: any[]; // Cambiar "any" al tipo correspondiente quien use realmente estos campos.
+    salesHistory?: any[];    // Cambiar "any" al tipo correspondiente quien use realmente estos campos.
 }
 
 export interface Product {
@@ -28,7 +28,7 @@ export interface Product {
         email: string;
         image?: string;
     };
-    questions?: any[];
+    questions?: any[]; // Cambiar "any" al tipo correspondiente quien use realmente estos campos.
 }
 
 export interface DraftProduct {
@@ -40,4 +40,9 @@ export interface DraftProduct {
     characteristics: { name: string; value: string }[];
     categoryId: string;
     shipping: { price: number };
+}
+
+export interface PaginatedResponse<T> {
+    items: T[];
+    amountOfPages: number;
 }

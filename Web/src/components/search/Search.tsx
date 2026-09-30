@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import type { Usuario } from '../../types/types'
+import type { Usuario, Product, PaginatedResponse } from '../../types/types'
 import { searchProducts } from '../../services/api/search.service';
 import ProductCard from '../product-card/ProductCard';
 import NoResults from '../no-results/NoResults';
@@ -16,7 +16,7 @@ const Search = ({ user }: SearchProps) => {
     const currentPage = Number(searchParams.get('page')) || 1;
 
     const [isLoading, setIsLoading] = useState(true);
-    const [data, setData] = useState<any | null>(null);
+    const [data, setData] = useState<PaginatedResponse<Product> | null>(null);
 
     useEffect(() => {
         if (!query) return;
@@ -84,7 +84,7 @@ const Search = ({ user }: SearchProps) => {
             </h2>
 
             <div className="products-grid">
-                {(data.items || []).map((product: any) => (
+                {(data.items || []).map((product: Product) => (
                     <ProductCard key={product.id} product={product} user={user} />
                 ))}
             </div>

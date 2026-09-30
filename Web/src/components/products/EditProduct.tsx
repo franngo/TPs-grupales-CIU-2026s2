@@ -42,6 +42,13 @@ const EditProduct = ({ user }: EditProductProps) => {
                 ]);
 
                 const p = productResponse.data;
+
+                if (p?.owner?.id !== user?.id) {
+                    toast.error("No tenés permisos para editar este producto.");
+                    navigate('/login');
+                    return;
+                }
+
                 setCategories(categoriesResponse.data);
 
                 setFormData({
@@ -61,9 +68,8 @@ const EditProduct = ({ user }: EditProductProps) => {
             }
         };
         fetchData();
-    }, [productId]);
+    }, [productId, user, navigate]);
 
-    if (!user) return null;
     if (isLoading) return <h2>Cargando editor...</h2>;
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {

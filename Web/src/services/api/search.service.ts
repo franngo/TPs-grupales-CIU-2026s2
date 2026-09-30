@@ -1,6 +1,7 @@
 import Axios from 'axios';
+import { API_URL } from '../config';
 
-const url = 'http://localhost:3000'
+const url = API_URL;
 
 export const searchProducts = (query : string, pageId : number) => {
     return Axios.get(`${url}/search`, {

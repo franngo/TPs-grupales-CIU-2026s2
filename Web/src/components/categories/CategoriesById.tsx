@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router';
-import type { Usuario } from '../../types/types'
+import { toast } from 'react-toastify';
+import type { Usuario, Product, PaginatedResponse } from '../../types/types'
 import { getCategories, getCategoriesById } from '../../services/api/categories.service';
 import NoResults from '../no-results/NoResults';
 import ProductCard from '../product-card/ProductCard'
@@ -16,7 +17,7 @@ const CategoriesById = ({ user }: CategoriesByIdProps) => {
     const currentPage = Number(searchParams.get('page')) || 1;
 
     const [isLoading, setIsLoading] = useState(true);
-    const [data, setData] = useState<any | null>(null);
+    const [data, setData] = useState<PaginatedResponse<Product> | null>(null);
     const [categoryName, setCategoryName] = useState<string>("Categoría");
 
     useEffect(() => {
@@ -112,7 +113,7 @@ const CategoriesById = ({ user }: CategoriesByIdProps) => {
             </h2>
 
             <div className="products-grid">
-                {(data.items || []).map((product: any) => (
+                {(data.items || []).map((product: Product) => (
                     <ProductCard key={product.id} product={product} user={user} />
                 ))}
             </div>
