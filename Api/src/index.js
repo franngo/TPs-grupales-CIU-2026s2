@@ -26,7 +26,6 @@ validateEnv(envSchema);
 
 const port = process.env.PORT;
 const app = express();
-
 const mercadolibreService = initSystem();
 
 const tokenController = new TokenController(mercadolibreService);

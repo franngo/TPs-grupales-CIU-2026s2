@@ -1,35 +1,36 @@
-import { Routes, Route } from 'react-router';
+import { Routes, Route, BrowserRouter } from 'react-router'
 import './App.css'
-import { Navbar, Home } from './componentes';
-/*import { useState } from 'react';*/
+
+
+import { useState } from 'react'
+
+import type { User } from './services/typesData/User'
+import { Home,Navbar } from './componentes'
+
 
 const App = () => {
+    const [user, setUser] = useState<User | null>(() => {
+    const userStorage = localStorage.getItem('user')
 
-    /*
-    const {user,setUser} = useState()
-      todo componente que requiera al usuario debera pasarse con user
-    */
-    return (
-        <>
-          {/*
-          / investigar esta parte
-            <ToastContainer
-                position="top-right"
-                autoClose={2000}
-                closeOnClick={true}
-                pauseOnHover={false}
-            />*/}          
-           <Routes>
+    return userStorage ? JSON.parse(userStorage) : null
+  })
 
-                <Route element={<Navbar user= "Matias" />}>
-                    {/* Agregar rutas protegidas */}
-                    <Route path="/" element={<Home />} />
-
-                </Route>
-            </Routes>
-        </>     
-    );
-};
-  
+ 
+  return (
+    <BrowserRouter>
+      <Navbar user={user} />    
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Home user={user} setUser={setUser} />
+            }
+          />
+        </Routes>
+ 
+    </BrowserRouter>
+  )
+    
+}
 
 export default App

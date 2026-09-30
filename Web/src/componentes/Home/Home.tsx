@@ -1,10 +1,16 @@
 
+import type { User } from '../../services/typesData/User'
 
-const Home = ()  => {
-
-    return <>
-    
-    </>
+type HomeProps = {
+  user: User | null
+  setUser: (user: User | null) => void
 }
 
-export default Home;
+const Home = ({ user, setUser }: HomeProps) => {
+  return <div>Hola soy la pagina home</div>
+}
+
+export default Home
+
+
+
