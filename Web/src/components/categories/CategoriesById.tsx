@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router';
-import { toast } from 'react-toastify';
 import type { Usuario, Product, PaginatedResponse } from '../../types/types'
 import { getCategories, getCategoriesById } from '../../services/api/categories.service';
 import NoResults from '../no-results/NoResults';
