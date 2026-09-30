@@ -52,7 +52,9 @@ const ProductCard = ({ user, product }: ProductCardProps) => {
             <span className={`favorite-icon ${isFavorite ? 'active' : ''}`} onClick={handleFavoriteClick}>
                 {isFavorite ? '★' : '☆'}
             </span>
+
             <img src={product.images?.[0] || 'https://placehold.co/150'} alt={product.title} className="product-image" />
+
             <div className="product-details">
                 <h3 className="product-title">{product.title}</h3>
                 <p className="product-owner">Por {product.owner?.name}</p>

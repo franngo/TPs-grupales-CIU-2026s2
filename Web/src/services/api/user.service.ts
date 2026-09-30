@@ -4,7 +4,7 @@ import { getToken } from '../storage';
 const url = 'http://localhost:3000';
 
 export const getLoggedUser = () => {
-    const token = getToken('auth-token-ml');
+    const token = getToken();
 
     return Axios.get(`${url}/users`, {
         headers: {

@@ -9,7 +9,7 @@ export const getProductById = (productId: string) => {
 };
 
 export const editProduct = (productId: string, productData: DraftProduct) => {
-    const token = getToken('auth-token-ml');
+    const token = getToken();
 
     return Axios.put(`${url}/products/${productId}`, productData, {
         headers: {
@@ -19,7 +19,7 @@ export const editProduct = (productId: string, productData: DraftProduct) => {
 };
 
 export const updateProductLike = (productId : string) => {
-    const token = getToken('auth-token-ml');
+    const token = getToken();
 
     return Axios.put(`${url}/products/${productId}/like`, {}, {
         headers: {

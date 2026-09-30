@@ -21,7 +21,7 @@ const App = () => {
             try {
                 const response = await getLoggedUser();
                 setUser(response.data);
-            } catch (error) {
+            } catch {
                 console.error("No hay sesión activa");
                 setUser(null);
             }
