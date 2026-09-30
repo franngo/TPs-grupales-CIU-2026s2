@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate } from 'react-router';
+import Register from './components/register/Register'
 import './App.css'
 
 const App = () => {
