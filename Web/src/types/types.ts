@@ -24,3 +24,10 @@ export interface PurchaseBody {
     cvv: string;
     expirationDate: string;
 }
+
+export interface RegisterBody {
+    name : string,
+    email : string,
+    password : string,
+    image : string
+}
