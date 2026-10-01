@@ -1,12 +1,11 @@
-
 import type { User } from '../../services/typesData/User'
 
-type HomeProps = {
+type Props = {
   user: User | null
   setUser: (user: User | null) => void
 }
 
-const Home = ({ user, setUser }: HomeProps) => {
+const Home = ({ user, setUser }: Props) => {
   return <div>Hola soy la pagina home</div>
 }
 

@@ -1,23 +1,30 @@
 import { Routes, Route, BrowserRouter } from 'react-router'
-import './App.css'
-
-
-import { useState } from 'react'
-
+import { getUser } from './services/api/user.service'
+import { useEffect, useState } from 'react'
 import type { User } from './services/typesData/User'
-import { Home,Navbar } from './componentes'
+import Navbar from './componentes/Navbar'
+import Home from './pages/home'
 
 
+
+const userTemp = {id:"12",name:"Matias",email:"asdas@dsa.com",image: "dasdsad"}
 const App = () => {
-    const [user, setUser] = useState<User | null>(() => {
-    const userStorage = localStorage.getItem('user')
+    const [user, setUser] = useState<User | null>(userTemp)
+    const tokenUser = localStorage.getItem('token')
+    const [error, setError] = useState(null)
+ 
+    useEffect((() => {
 
-    return userStorage ? JSON.parse(userStorage) : null
-  })
+      if(tokenUser){
+        getUser()
+        .then((user: User) => { setUser(user)})
+        .catch((e) => {setError(e)})
+      }}), [])
+
 
  
   return (
-    <BrowserRouter>
+    <BrowserRouter className= "fondo">
       <Navbar user={user} />    
         <Routes>
           <Route

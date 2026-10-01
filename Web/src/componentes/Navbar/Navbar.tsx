@@ -5,7 +5,7 @@ import icon_shopping_cart from '../../assets/shopping-cart.svg'
 import icon_line from '../../assets/line.svg'
 import type { User } from '../../services/typesData/User'
 
-/*
+
 type Props = {
   user: User | null
 }
@@ -95,13 +95,15 @@ const Navbar = ({ user }: Props) => {
 }
 
 export default Navbar
-*/
-const Navbar = (user: User) => {
+
+
+/*
+const Navbar = ({user}: Props) => {
+  const navigate = useNavigate()
   return (
     <nav style={{ background: 'red', height: '100px' }}>
       <h1>NAVBAR {user.name}</h1>
     </nav>
   )
 }
-
-export default Navbar
+*/
