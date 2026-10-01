@@ -1,4 +1,5 @@
 import initSystem from "@unq-ui/mercadolibre-model-js/dist/InitSystem.js";
+import cors from 'cors'
 import express from "express";
 import { validateEnv } from "./middlewares/validate.schema.js";
 import { envSchema } from "./schemas/env.schema.js";
