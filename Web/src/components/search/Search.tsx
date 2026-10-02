@@ -4,7 +4,7 @@ import type { Usuario, Product, PaginatedResponse } from '../../types/types'
 import { searchProducts } from '../../services/api/search.service';
 import NoResults from '../no-results/NoResults';
 import '../categories/PageOfProducts.css';
-import ProductGrid from '../products/ProductGrid';
+import ProductGrid from '../product-grid/ProductGrid';
 import Pagination from '../pagination/Pagination';
 
 interface SearchProps {
@@ -80,7 +80,7 @@ const Search = ({ user }: SearchProps) => {
 
     return (
         <div className="page-container">
-            <h2 className="main-title" style={{ textTransform: 'none' }}>
+            <h2 className="main-title">
                 Búsqueda: {query}
             </h2>
 

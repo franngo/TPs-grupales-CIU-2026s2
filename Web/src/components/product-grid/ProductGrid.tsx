@@ -1,5 +1,6 @@
 import type { Product, Usuario } from '../../types/types';
 import ProductCard from '../product-card/ProductCard';
+import './ProductGrid.css';
 
 interface ProductGridProps {
     products: Product[];

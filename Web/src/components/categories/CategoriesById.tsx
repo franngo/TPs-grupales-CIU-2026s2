@@ -5,8 +5,9 @@ import { getCategories, getCategoriesById } from '../../services/api/categories.
 import NoResults from '../no-results/NoResults';
 import ProductCard from '../product-card/ProductCard'
 import Pagination from '../pagination/Pagination';
-import ProductGrid from '../products/ProductGrid'
+import ProductGrid from '../product-grid/ProductGrid'
 import './PageOfProducts.css';
+import './CategoriesById.css';
 
 interface CategoriesByIdProps {
     user: Usuario | null;
@@ -101,15 +102,8 @@ const CategoriesById = ({ user }: CategoriesByIdProps) => {
 
     return (
         <div className="page-container">
-            <h2 className="main-title">
-                <img
-                    src={`/categories-icons/${id}.png`}
-                    alt={`Ícono de ${categoryName}`}
-                    className="category-icon"
-                    onError={(e) => {
-                        e.currentTarget.src = '/categories-icons/default.png';
-                    }}
-                />
+            <h2 className="main-title category-title">
+                <img src={`/categories-icons/${id}.png`} alt={`Ícono de ${categoryName}`} className="category-icon" />
                 {categoryName}
             </h2>
 
