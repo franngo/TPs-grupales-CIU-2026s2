@@ -8,6 +8,7 @@ import Home from './pages/home'
 
 
 const userTemp = {id:"12",name:"Matias",email:"asdas@dsa.com",image: "dasdsad"}
+
 const App = () => {
     const [user, setUser] = useState<User | null>(userTemp)
     const tokenUser = localStorage.getItem('token')
@@ -24,7 +25,7 @@ const App = () => {
 
  
   return (
-    <BrowserRouter className= "fondo">
+    <BrowserRouter>
       <Navbar user={user} />    
         <Routes>
           <Route

@@ -3,8 +3,10 @@ import { useNavigate } from 'react-router'
 import icon_logo from '../../assets/logo-mercado-libre.png'
 import icon_shopping_cart from '../../assets/shopping-cart.svg'
 import icon_line from '../../assets/line.svg'
+import icon_search from '../../assets/search.svg'
 import type { User } from '../../services/typesData/User'
-
+import TextButton from '../Button/Botton/TextBotton'
+import { useState } from 'react'
 
 type Props = {
   user: User | null
@@ -13,21 +15,68 @@ type Props = {
 const Navbar = ({ user }: Props) => {
   const navigate = useNavigate()
 
+  const [searchTerm, setSearchTerm] = useState('')
+
   const handleRedirect = (url: string) => {
     navigate(url)
+  }
+
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    setSearchTerm(e.target.value)
+  }
+
+  const handleSearchRedirect = () => {
+    if (searchTerm.trim() === '') return
+         
+    navigate(
+      `/search?q=${encodeURIComponent(searchTerm.trim())}&page=0`
+    )
+
+
+  }
+
+  const handleKeyDown = (
+    e: React.KeyboardEvent<HTMLInputElement>
+  ) => {
+    if (e.key === 'Enter') {
+      handleSearchRedirect()
+    }
   }
 
   return (
     <nav className="navbar-container">
 
       <div className="logo-search-wrapper">
-
+      
         <img
           className="logo"
           src={icon_logo}
           alt="Logo de Mercado Libre"
           onClick={() => handleRedirect('/')}
         />
+
+      
+        <div className="search-bar">
+
+          <input
+            className="search-bar__input"
+            type="text"
+            placeholder="Buscar productos, marcas y más..."
+            value={searchTerm}
+            onChange={handleInputChange}
+            onKeyDown={handleKeyDown}
+          />
+
+          <img
+            className="search-bar__icon"
+            src={icon_search}
+            alt="Buscar"
+            onClick={handleSearchRedirect}
+          />
+
+        </div>
 
       </div>
 
@@ -37,13 +86,11 @@ const Navbar = ({ user }: Props) => {
         }`}
       >
 
-        <button
-          className="text-button"
-          type="button"
+        <TextButton
           onClick={() => handleRedirect('/categories')}
         >
           Categorías
-        </button>
+        </TextButton>
 
         <img
           className="menu-line"
@@ -53,13 +100,11 @@ const Navbar = ({ user }: Props) => {
 
         {user ? (
           <>
-            <button
-              className="text-button user-button"
-              type="button"
+            <TextButton
               onClick={() => handleRedirect('/user')}
             >
               {user.name}
-            </button>
+            </TextButton>
 
             <img
               className="icon-shopping-cart"
@@ -69,22 +114,19 @@ const Navbar = ({ user }: Props) => {
             />
           </>
         ) : (
+          
           <>
-            <button
-              className="text-button user-button"
-              type="button"
+            <TextButton
               onClick={() => handleRedirect('/register')}
             >
               Crea tu Cuenta
-            </button>
+            </TextButton>
 
-            <button
-              className="text-button user-button"
-              type="button"
+            <TextButton
               onClick={() => handleRedirect('/login')}
             >
               Ingresa
-            </button>
+            </TextButton>
           </>
         )}
 
@@ -95,15 +137,3 @@ const Navbar = ({ user }: Props) => {
 }
 
 export default Navbar
-
-
-/*
-const Navbar = ({user}: Props) => {
-  const navigate = useNavigate()
-  return (
-    <nav style={{ background: 'red', height: '100px' }}>
-      <h1>NAVBAR {user.name}</h1>
-    </nav>
-  )
-}
-*/
