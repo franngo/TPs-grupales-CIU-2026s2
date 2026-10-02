@@ -16,11 +16,8 @@ const NoResults = ({
         <div className="no-results-wrapper">
             <div className="no-results-card">
                 <div className="no-results-icon">🔍</div>
-
                 <h2 className="no-results-title">{title}</h2>
-
                 <p className="no-results-message">{message}</p>
-
                 <button
                     className="no-results-btn"
                     onClick={() => navigate('/')}

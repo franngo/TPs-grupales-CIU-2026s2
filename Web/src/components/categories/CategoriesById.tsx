@@ -4,6 +4,8 @@ import type { Usuario, Product, PaginatedResponse } from '../../types/types'
 import { getCategories, getCategoriesById } from '../../services/api/categories.service';
 import NoResults from '../no-results/NoResults';
 import ProductCard from '../product-card/ProductCard'
+import Pagination from '../pagination/Pagination';
+import ProductGrid from '../products/ProductGrid'
 import './PageOfProducts.css';
 
 interface CategoriesByIdProps {
@@ -111,33 +113,14 @@ const CategoriesById = ({ user }: CategoriesByIdProps) => {
                 {categoryName}
             </h2>
 
-            <div className="products-grid">
-                {(data.items || []).map((product: Product) => (
-                    <ProductCard key={product.id} product={product} user={user} />
-                ))}
-            </div>
+            <ProductGrid products={data.items} user={user} />
 
-            <div className="pagination-container">
-                <button
-                    onClick={handlePrevPage}
-                    disabled={currentPage === 1}
-                    className="pagination-btn"
-                    title="Anterior"
-                >
-                    <span>&lt;</span> Anterior
-                </button>
-
-                <span className="page-info">{currentPage} de {data.amountOfPages}</span>
-
-                <button
-                    onClick={handleNextPage}
-                    disabled={currentPage === data.amountOfPages}
-                    className="pagination-btn"
-                    title="Siguiente"
-                >
-                    Siguiente <span>&gt;</span>
-                </button>
-            </div>
+            <Pagination
+                currentPage={currentPage}
+                totalPages={data.amountOfPages}
+                onPrevPage={handlePrevPage}
+                onNextPage={handleNextPage}
+            />
         </div>
     );
 };

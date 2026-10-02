@@ -43,6 +43,13 @@ const ProductCard = ({ user, product }: ProductCardProps) => {
         }
     };
 
+    const handleOwnerClick = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        if (product.owner?.id) {
+            navigate(`/users/${product.owner.id}`);
+        }
+    };
+
     const handleCardClick = () => {
         navigate(`/product/${product.id}`);
     };
@@ -57,7 +64,16 @@ const ProductCard = ({ user, product }: ProductCardProps) => {
 
             <div className="product-details">
                 <h3 className="product-title">{product.title}</h3>
-                <p className="product-owner">Por {product.owner?.name}</p>
+
+                <p className="product-owner">
+                    Por <span
+                    onClick={handleOwnerClick}
+                    className="owner-link"
+                    >
+                    {product.owner?.name}
+                    </span>
+                </p>
+
                 <p className="product-price">$ {product.price.toLocaleString('es-AR')}</p>
                 <p className="product-installments">
                     En 12 cuotas de $ {(product.price / 12).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}

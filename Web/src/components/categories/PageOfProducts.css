@@ -112,6 +112,18 @@
     margin: 0 0 15px 0;
 }
 
+.owner-link {
+    color: #3483fa;
+    cursor: pointer;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.owner-link:hover {
+    color: #2968c8;
+    text-decoration: underline;
+}
+
 .product-price {
     font-size: 24px;
     font-weight: 300;

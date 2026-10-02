@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { ToastContainer } from 'react-toastify';
 import { getLoggedUser } from './services/api/user.service';
 import 'react-toastify/dist/ReactToastify.css';
-import { Login, Search, CategoriesById, ProductId, ProtectedRoute, EditProduct } from './components';
+import { Login, Search, CategoriesById, ProductId, ProtectedRoute, EditProduct, UserById } from './components';
 
 const App = () => {
     const [user, setUser] = useState<Usuario | null>(null);
@@ -37,6 +37,7 @@ const App = () => {
                 <Route path='/search' element={<Search user={user} />} />
                 <Route path='/categories/:id' element={<CategoriesById user={user} />} />
                 <Route path='/product/:id' element={<ProductId />} />
+                <Route path='/users/:id' element={<UserById />} />
 
                 <Route element={<ProtectedRoute user={user} />}>
                     <Route path='/editProduct/:productId' element={<EditProduct user={user} />} />
