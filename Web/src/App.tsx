@@ -1,43 +1,44 @@
-import { Routes, Route, Navigate } from 'react-router';
-import './App.css'
+import { Routes, Route, BrowserRouter } from 'react-router'
+import { getUser } from './services/api/user.service'
+import { useEffect, useState } from 'react'
+import type { User } from './services/typesData/User'
+import Navbar from './componentes/Navbar'
+import Home from './pages/home'
+
+
+
+const userTemp = {id:"12",name:"Matias",email:"asdas@dsa.com",image: "dasdsad"}
 
 const App = () => {
-    return (
-        <>
-          {/*
-          / investigar esta parte
-            <ToastContainer
-                position="top-right"
-                autoClose={2000}
-                closeOnClick={true}
-                pauseOnHover={false}
-            />*/}
-           
-            <Routes>
+    const [user, setUser] = useState<User | null>(userTemp)
+    const tokenUser = localStorage.getItem('token')
+    const [error, setError] = useState(null)
+ 
+    useEffect((() => {
 
-                {/* Rutas no protegidas */}
-                <Route element={<Navbar />}>
+      if(tokenUser){
+        getUser()
+        .then((user: User) => { setUser(user)})
+        .catch((e) => {setError(e)})
+      }}), [])
 
-                    <Route path="/login" element={<Login />} />
-                    <Route path="/register" element={<Register />} />
 
-                </Route>
-
-                {/* Rutas protegidas */}
-                <Route element={<RutaProtegida />}>
-
-                    {/* Agregar rutas protegidas */}
-                    <Route path="/home" element={<Home />} />
-
-                </Route>
-
-                <Route path="*" element={<Navigate to="/" replace />} />
-
-            </Routes>
-        </>
-     
-    );
-};
-  
+ 
+  return (
+    <BrowserRouter>
+      <Navbar user={user} />    
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Home user={user} setUser={setUser} />
+            }
+          />
+        </Routes>
+ 
+    </BrowserRouter>
+  )
+    
+}
 
 export default App
