@@ -5,8 +5,6 @@ import type { User } from './services/typesData/User'
 import Navbar from './componentes/Navbar'
 import Home from './pages/home'
 
-
-
 const userTemp = {id:"12",name:"Matias",email:"asdas@dsa.com",image: "dasdsad"}
 
 const App = () => {
@@ -23,7 +21,6 @@ const App = () => {
       }}), [])
 
 
- 
   return (
     <BrowserRouter>
       <Navbar user={user} />    

@@ -1,0 +1,173 @@
+/* =========================================
+   VARIABLES Y CONTENEDOR PRINCIPAL
+   ========================================= */
+.home-main-container {
+  /* Mercado Libre usa este gris claro característico de fondo */
+  background-color: #ebebeb; 
+  min-height: 100vh;
+  padding-bottom: 60px;
+  font-family: 'Proxima Nova', -apple-system, 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif;
+}
+
+/* =========================================
+   CARRUSEL / HERO BANNER
+   ========================================= */
+.hero-section {
+  width: 100%;
+  height: 340px; /* Altura típica del banner principal */
+}
+
+.hero-placeholder {
+  width: 100%;
+  height: 100%;
+  /* Un degradado temporal simulando un banner promocional */
+  background: linear-gradient(to right, #ffe600, #ffb300); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================
+   WRAPPER CENTRAL (Limita el ancho en pantallas grandes)
+   ========================================= */
+.home-content-layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* =========================================
+   BARRA DE MEDIOS DE PAGO
+   ========================================= */
+.payment-section {
+  background-color: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px 0 rgba(0,0,0,.12); /* Sombra suave clásica de ML */
+  padding: 24px;
+  
+  /* Truco visual: Este margen negativo hace que la barra 
+     se solape (suba) por encima del Hero Banner */
+  margin-top: -40px; 
+  margin-bottom: 40px;
+  position: relative; /* Necesario para que el z-index actúe sobre el banner */
+  z-index: 2;
+}
+
+.payment-placeholder {
+  text-align: center;
+  color: #666;
+}
+
+/* =========================================
+   SECCIÓN DE PRODUCTOS (SLIDER HORIZONTAL)
+   ========================================= */
+.product-carousel-section {
+  margin-bottom: 40px;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  font-size: 24px;
+  color: #333333;
+  font-weight: 300; /* ML usa tipografías finas para los títulos */
+  margin: 0;
+}
+
+.see-more-link {
+  color: #3483fa; /* Azul característico de enlaces en ML */
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.see-more-link:hover {
+  color: #2968c8;
+}
+
+/* Contenedor Flex con scroll horizontal */
+.products-slider {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto; /* Habilita el scroll horizontal */
+  padding-bottom: 16px; /* Espacio para que la sombra inferior no se corte */
+  scroll-snap-type: x mandatory; /* Mejora la experiencia de scroll en móviles */
+}
+
+/* Ocultar la barra de scroll visualmente pero mantener la funcionalidad */
+.products-slider::-webkit-scrollbar {
+  display: none;
+}
+.products-slider {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Tarjeta individual de producto */
+.product-card-placeholder {
+  background-color: #ffffff;
+  min-width: 224px; /* Ancho fijo para que no se achiquen */
+  height: 350px;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px 0 rgba(0,0,0,.12);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #999;
+  scroll-snap-align: start;
+  transition: box-shadow 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+/* Efecto hover en los productos */
+.product-card-placeholder:hover {
+  box-shadow: 0 7px 16px 0 rgba(0,0,0,.1);
+}
+
+/* =========================================
+   SECCIÓN DE CATEGORÍAS (GRID)
+   ========================================= */
+.categories-section {
+  margin-bottom: 60px;
+}
+
+.categories-section h2 {
+  font-size: 24px;
+  color: #333333;
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+
+.categories-grid {
+  display: grid;
+  /* Crea columnas auto-adaptables de mínimo 250px */
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.category-card-placeholder {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px 0 rgba(0,0,0,.12);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #3483fa;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.category-card-placeholder:hover {
+  background-color: #3483fa;
+  color: #ffffff;
+}
