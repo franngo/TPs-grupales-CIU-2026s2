@@ -8,7 +8,6 @@ import { getProducts } from '../../services/api/product.service.tsx'
 import ProductCard from '../../componentes/product-card/ProductCard'
 import Pagination from '../../componentes/Pagination/Pagination'
 import Loading from '../../componentes/Loading/Loading'
-import './Home.css'
 
 type Props = {
   user: User | null
@@ -23,13 +22,15 @@ const Home = ({ user }: Props) => {
   const [isLoading, setIsLoading] = useState<boolean>(true)
 
 
- useEffect(() => {
+useEffect(() => {
     setIsLoading(true)
 
     getProducts(currentPage)
-      .then((data) => {
-        setProducts(data.products)
-        setAmountOfPages(data.amountOfPages) // Solo guardamos esto
+      .then((response) => {
+        // Si tu servicio devuelve la respuesta de Axios, usa response.data.products
+        // Si tu servicio ya hace un "return response.data", usa response.products
+        setProducts(response.data.products || [])
+        setAmountOfPages(response.data.amountOfPages || 1) 
       })
       .catch((e: any) => {
         setError(e.name || 'Error al obtener productos')
@@ -37,7 +38,7 @@ const Home = ({ user }: Props) => {
       .finally(() => {
         setIsLoading(false)
       })
-  }, [currentPage]) // Solo reacciona cuando el usuario cambia de página
+  }, [currentPage])
 
   const handleNextPage = () => {
     if (currentPage < amountOfPages) {

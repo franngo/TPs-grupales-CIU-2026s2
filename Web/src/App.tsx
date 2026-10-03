@@ -5,7 +5,10 @@ import type { User } from './services/typesData/types'
 import Navbar from './componentes/Navbar'
 import Home from './pages/home'
 
-const userTemp = {id:"12",name:"Matias",email:"asdas@dsa.com",image: "dasdsad"}
+const userTemp = {id: "u_1"
+    ,name: "Emily",
+    email: "emily.johnson@gmail.com",
+    image: "https://dummyjson.com/icon/emilys/128",}
 
 const App = () => {
     const [user, setUser] = useState<User | null>(userTemp)

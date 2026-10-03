@@ -1,8 +1,8 @@
 import Axios from 'axios';
 import type { ProductBody } from '../typesData/types';
-
+import { getToken } from '../storage';
 const url = 'http://localhost:3000/products';
-
+import type { DraftProduct } from '../typesData/types';
 
 /*
 export const getProducts = (page: number) => {
@@ -17,7 +17,7 @@ export const getProducts = async (page: number) => {
 
 export const createProduct = (product: ProductBody ) => {
     return Axios.post(`${url}`, product,
-        { headers: { Authorization: localStorage.getItem('token') } } /* de momento temporal */
+        { headers: { Authorization: getToken() } } 
     );
 };
 
@@ -27,6 +27,26 @@ export const getProductById = (productId: string) =>  {
 
 export const updateProduct = (productId: string, product: ProductBody) => {
     return Axios.put(`${url}/${productId}`, product, 
-        { headers: { Authorization: localStorage.getItem('token') }} /* de momento temporal */
+        { headers: { Authorization: getToken() }} 
     );
+};
+
+export const editProduct = (productId: string, productData: DraftProduct) => {
+    const token = getToken();
+
+    return Axios.put(`${url}/products/${productId}`, productData, {
+        headers: {
+            Authorization: token
+        }
+    });
+};
+
+export const updateProductLike = (productId : string) => {
+    const token = getToken();
+
+    return Axios.put(`${url}/products/${productId}/like`, {}, {
+        headers: {
+            Authorization: token
+        }
+    });
 };
