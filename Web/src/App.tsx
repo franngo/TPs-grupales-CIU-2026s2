@@ -1,7 +1,7 @@
 import { Routes, Route, BrowserRouter } from 'react-router'
 import { getUser } from './services/api/user.service'
 import { useEffect, useState } from 'react'
-import type { User } from './services/typesData/User'
+import type { User } from './services/typesData/types'
 import Navbar from './componentes/Navbar'
 import Home from './pages/home'
 

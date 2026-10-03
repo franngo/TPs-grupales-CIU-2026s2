@@ -4,7 +4,7 @@ import icon_logo from '../../assets/logo-mercado-libre.png'
 import icon_shopping_cart from '../../assets/shopping-cart.svg'
 import icon_line from '../../assets/line.svg'
 import icon_search from '../../assets/search.svg'
-import type { User } from '../../services/typesData/User'
+import type { User } from '../../services/typesData/types'
 import TextButton from '../Button/Botton/TextBotton'
 import { useState } from 'react'
 

@@ -1,13 +1,13 @@
-import type { User } from '../../services/typesData/User'
+import type { User } from '../../services/typesData/types.tsx'
 
 import './HomePage.css'
-
+import type { Product } from '../../services/typesData/types.tsx' /* preguntar... */
 import { useEffect, useState } from 'react'
-import type { User } from '../../services/typesData/User'
-import type { Product } from '../../types/types'
-import { getProducts } from '../../services/api/product.service'
-
+import Error from '../../componentes/Error/Error'
+import { getProducts } from '../../services/api/product.service.tsx'
+import ProductCard from '../../componentes/product-card/ProductCard'
 import Pagination from '../../componentes/Pagination/Pagination'
+import Loading from '../../componentes/Loading/Loading'
 import './Home.css'
 
 type Props = {
@@ -22,22 +22,34 @@ const Home = ({ user }: Props) => {
   const [amountOfPages, setAmountOfPages] = useState<number>(1)
   const [isLoading, setIsLoading] = useState<boolean>(true)
 
+
   useEffect(() => {
     setIsLoading(true)
-    // Llamada a tu servicio real pasando la página actual
     getProducts(currentPage)
-      .then((productosML) => {
-        setProducts(productosML.products)
-        setCurrentPage(productosML.currentPage)
-        setAmountOfPages(productosML.amountOfPages)
+      .then((data) => {
+        setProducts(data.products)
+        setCurrentPage(data.currentPage)
+        setAmountOfPages(data.amountOfPages)
       })
-      .catch((e: Error) => {
-        setError(e.name || 'Error al obtener productos')
+      .catch((error: any) => {
+        setError(error.name || 'Error al obtener productos')
       })
       .finally(() => {
         setIsLoading(false)
       })
   }, [currentPage])
+
+  const handleNextPage = () => {
+    if (currentPage < amountOfPages) {
+      setCurrentPage((prev) => prev + 1)
+    }
+  }
+
+  const handlePrevPage = () => {
+    if (currentPage > 1) {
+      setCurrentPage((prev) => prev - 1)
+    }
+  }
 
   if (error) {
     return (
@@ -49,52 +61,32 @@ const Home = ({ user }: Props) => {
 
   return (
     <main className="home-main-container">
-      
-      {/* 1. Carrusel de Promociones (Hero) */}
-      <section className="hero-section">
-        <div className="hero-placeholder">
-          Banner Promocional
-        </div>
-      </section>
-
-      {/* Wrapper para centrar y limitar el ancho del contenido */}
-      <div className="home-content-layout">
+      <div className="home-content-wrapper">
         
-        {/* 2. Barra de Pagos */}
-        <section className="payment-section">
-          <div className="payment-placeholder">
-            Medios de pago y promociones bancarias
-          </div>
-        </section>
+        {isLoading ? (
+          <Loading />
+        ) : (
+          <>
+           
+            <div className="products-grid">
+              {products.map((product) => (
+                <ProductCard 
+                  key={product.id} 
+                  product={product} 
+                  user={user as User} /* se supone que es el logueado */
+                />
+              ))}
+            </div>
 
-        {/* 3. Sección de Productos con Paginación */}
-        <section className="product-carousel-section">
-          <div className="section-header">
-            <h2>{user ? `Basado en tu última visita, ${user.name}` : 'Descubrí nuestras ofertas'}</h2>
-          </div>
-
-          {isLoading ? (
-            <Loading />
-          ) : (
-            <Pagination
-              products={products}
-              user={user} 
+           
+            <Pagination 
               currentPage={currentPage}
-              amountOfPages={amountOfPages}
-              setCurrentPage={setCurrentPage}
+              totalPages={amountOfPages}
+              onPrevPage={handlePrevPage}
+              onNextPage={handleNextPage}
             />
-          )}
-        </section>
-
-        {/* 4. Categorías */}
-        <section className="categories-section">
-          <h2>Te puede interesar</h2>
-          <div className="categories-grid">
-            <div className="category-card-placeholder">Tecnología</div>
-            <div className="category-card-placeholder">Hogar</div>
-            <div className="category-card-placeholder">Deportes</div>
-          </div>
-        </section>
+          </>
+        )}
 
       </div>
     </main>
@@ -102,5 +94,4 @@ const Home = ({ user }: Props) => {
 }
 
 export default Home
-
 
