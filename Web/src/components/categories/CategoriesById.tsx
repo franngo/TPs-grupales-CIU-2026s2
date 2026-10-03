@@ -103,7 +103,7 @@ const CategoriesById = ({ user }: CategoriesByIdProps) => {
     return (
         <div className="page-container">
             <h2 className="main-title category-title">
-                <img src={`/categories-icons/${id}.png`} alt={`Ícono de ${categoryName}`} className="category-icon" />
+                <img src={`/categories-icons/${id}.svg`} alt={`Ícono de ${categoryName}`} className="category-icon" />
                 {categoryName}
             </h2>
 
