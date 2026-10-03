@@ -23,21 +23,21 @@ const Home = ({ user }: Props) => {
   const [isLoading, setIsLoading] = useState<boolean>(true)
 
 
-  useEffect(() => {
+ useEffect(() => {
     setIsLoading(true)
+
     getProducts(currentPage)
       .then((data) => {
         setProducts(data.products)
-        setCurrentPage(data.currentPage)
-        setAmountOfPages(data.amountOfPages)
+        setAmountOfPages(data.amountOfPages) // Solo guardamos esto
       })
-      .catch((error: any) => {
-        setError(error.name || 'Error al obtener productos')
+      .catch((e: any) => {
+        setError(e.name || 'Error al obtener productos')
       })
       .finally(() => {
         setIsLoading(false)
       })
-  }, [currentPage])
+  }, [currentPage]) // Solo reacciona cuando el usuario cambia de página
 
   const handleNextPage = () => {
     if (currentPage < amountOfPages) {
