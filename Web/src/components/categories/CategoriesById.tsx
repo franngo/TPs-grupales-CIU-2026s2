@@ -3,7 +3,6 @@ import { useParams, useSearchParams } from 'react-router';
 import type { Usuario, Product, PaginatedResponse } from '../../types/types'
 import { getCategories, getCategoriesById } from '../../services/api/categories.service';
 import NoResults from '../no-results/NoResults';
-import ProductCard from '../product-card/ProductCard'
 import Pagination from '../pagination/Pagination';
 import ProductGrid from '../product-grid/ProductGrid'
 import './PageOfProducts.css';

@@ -3,9 +3,9 @@ import { useSearchParams } from 'react-router';
 import type { Usuario, Product, PaginatedResponse } from '../../types/types'
 import { searchProducts } from '../../services/api/search.service';
 import NoResults from '../no-results/NoResults';
-import '../categories/PageOfProducts.css';
 import ProductGrid from '../product-grid/ProductGrid';
 import Pagination from '../pagination/Pagination';
+import '../categories/PageOfProducts.css';
 
 interface SearchProps {
     user: Usuario | null;
