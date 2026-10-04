@@ -2,10 +2,8 @@ import { useState } from 'react';
 import { register } from '../../services/api/register.service';
 import { useNavigate } from 'react-router';
 
-const native = useNavigate();
-
 const Register = () => {
-    
+    const native = useNavigate(); 
     const [name,setName] = useState('');
     const [email,setEmail] = useState('');
     const [password,setPassword] = useState('');
