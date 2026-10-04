@@ -34,11 +34,6 @@ const Cart = () => {
 
     const disminuirAmount = async(productId: string, amount:number) => {
         try {
-            if (amount === 1) {
-                const response = await deleteProductUserCart(productId);
-                setCart(response.data);
-                return; // lo elimina
-            }
             const response = await updateUserCart({
                 productId: productId,
                 amount: amount -1
@@ -68,6 +63,7 @@ const Cart = () => {
                             <h2>{item.product.title}</h2>
                             <p>Precio: {item.product.price}</p>
                             <button
+                                disabled={item.amount === 1}
                                 onClick={() => 
                                     disminuirAmount(
                                         item.product.id,
