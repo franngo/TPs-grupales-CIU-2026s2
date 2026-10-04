@@ -1,43 +1,33 @@
-import { Routes, Route, Navigate } from 'react-router';
-import './App.css'
+import { Routes, Route } from 'react-router'
+import { getUser } from './services/api/user.service'
+import { useEffect, useState } from 'react'
+import type { User } from './services/typesData/User'
+import Navbar from './componentes/Navbar'
+import Home from './pages/home'
+
+const userTemp = {id:"12",name:"Matias",email:"asdas@dsa.com",image: "dasdsad"}
 
 const App = () => {
-    return (
-        <>
-          {/*
-          / investigar esta parte
-            <ToastContainer
-                position="top-right"
-                autoClose={2000}
-                closeOnClick={true}
-                pauseOnHover={false}
-            />*/}
+    const [user, setUser] = useState<User | null>(userTemp)
+    const tokenUser = localStorage.getItem('token')
+    const [error, setError] = useState(null)
+ 
+    useEffect((() => {
 
-            <Routes>
-
-                {/* Rutas no protegidas */}
-                <Route element={<Navbar />}>
-
-                    <Route path="/login" element={<Login />} />
-                    <Route path="/register" element={<Register />} />
-
+      if(tokenUser){
+        getUser()
+        .then((user: User) => { setUser(user)})
+        .catch((e) => {setError(e)})
+      }}), [])
+  return ( 
+        <Routes>
+              <Route path="/home" element={<Home />} />
+                  <Route path="/newProduct" element={<NewProduct />} />
+                  <Route path="/cart" element={<Cart />} />
                 </Route>
-
-                {/* Rutas protegidas */}
-                <Route element={<RutaProtegida />}>
-
-                    {/* Agregar rutas protegidas */}
-                    <Route path="/home" element={<Home />} />
-                    <Route path="/newProduct" element={<NewProduct />} />
-                     <Route path="/cart" element={<Cart />} />
-                </Route>
-
                 <Route path="*" element={<Navigate to="/" replace />} />
-
-            </Routes>
-        </>
-    );
-};
-  
+        </Routes>
+  )
+}
 
 export default App
