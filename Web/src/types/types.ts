@@ -31,3 +31,13 @@ export interface RegisterBody {
     password : string,
     image : string
 }
+
+export interface CartItem {
+    product : Product,
+    amount : number,
+}
+
+export interface CartResponse {
+    user : Usuario,
+    items : CartItem[]
+}
