@@ -52,62 +52,93 @@ const Cart = () => {
             console.error("No se pudo elimianr el producto",error)
         }
     }
-
+    
     if(!cart) {
         return <p>Cargando carrito</p>
     }
 
+    const priceTotal = cart.items.reduce(
+        (total,item) =>
+            total + item.product.price*item.amount,0
+    )
+
+    const shippingTotal = cart.items.reduce(
+        (total, item) =>
+            total + (item.product.shipping?.price ?? 0),0
+    )
+
+    const total = priceTotal + shippingTotal;
+
     return (
         <div>
-            <h1>Productos</h1>
-            {cart.items.map((item) => (
-                        <div key={item.product.id}> 
-                            <div> 
-                                <img src={item.product.images?.[0]} alt={item.product.title} />
+            <div>
+                <h1>Productos</h1>
+                {cart.items.map((item) => (
+                            <div key={item.product.id}> 
+                                <div> 
+                                    <img src={item.product.images?.[0]} alt={item.product.title} />
+                                </div>
+                                <div>
+                                    <h3>{item.product.title}</h3>
+                                    <p>Por: {item.product.owner?.name}</p>
+                                    <button onClick={() => deleteProduct(item.product.id)}>
+                                        Eliminar
+                                    </button>
+                                </div>
+                                <div>
+                                    <button
+                                        disabled={item.amount === 1}
+                                        onClick={() => 
+                                            disminuirAmount(
+                                                item.product.id,
+                                                item.amount
+                                            )
+                                        }
+                                    >
+                                        -
+                                    </button>
+                                    <span>{item.amount}</span>
+                                    <button 
+                                        onClick={() => 
+                                            incrementarAmount(
+                                                item.product.id,
+                                                item.amount
+                                            )
+                                        }
+                                    >
+                                        +
+                                    </button>
+                                </div>
+                                <div>
+                                    <p> ${item.product.price.toLocaleString()} </p>
+                                </div>
+                                <div>
+                                    <span>Envioo</span>
+                                    <span>${(item.product.shipping?.price ?? 0).toLocaleString()}</span>
+                                </div>
                             </div>
-                            <div>
-                                <h3>{item.product.title}</h3>
-                                <p>Por: {item.product.owner?.name}</p>
-                                <button onClick={() => deleteProduct(item.product.id)}>
-                                    Eliminar
-                                </button>
-                            </div>
-                            <div>
-                                <button
-                                    disabled={item.amount === 1}
-                                    onClick={() => 
-                                        disminuirAmount(
-                                            item.product.id,
-                                            item.amount
-                                        )
-                                    }
-                                >
-                                    -
-                                </button>
-                                <span>{item.amount}</span>
-                                <button 
-                                    onClick={() => 
-                                        incrementarAmount(
-                                            item.product.id,
-                                            item.amount
-                                        )
-                                    }
-                                >
-                                    +
-                                </button>
-                            </div>
-                            <div>
-                                <p>
-                                    ${item.product.price}
-                                </p>
-                            </div>
-                            <div>
-                                <span>Envioo</span>
-                                <span>${item.product.shipping?.price}</span>
-                            </div>
-                        </div>
-            ))}
-         </div>
+                ))}
+            </div>
+            <div>
+                <h3>Resumen de compra</h3>
+                <div>
+                    <span> Productos ({cart.items.length}) </span>
+                    <span> ${priceTotal?.toLocaleString()} </span>
+                </div>
+                <div>
+                    <span> Envios ({cart.items.length}) </span>
+                    <span> ${shippingTotal?.toLocaleString()} </span>
+                </div>
+                <div>
+                    <span>Total</span>
+                    <span>${total.toLocaleString()}</span>
+                </div>
+                <button className="buy-button">
+                    Comprar
+                </button>
+            </div>
+        </div>
+
     )
 }
 
