@@ -6,7 +6,7 @@ import { getUserCart,
  } from "../../services/api/cart.service";
 
 const Cart = () => {
-    const [cart, setCart] = useState<CartResponse |null>(null); // es null al principio
+    const [cart, setCart] = useState<CartResponse|null>(null); // es null al principio
 
     useEffect(() => {
         const loadCart = async () => {
@@ -55,6 +55,7 @@ const Cart = () => {
     
     if(!cart) {
         return <p>Cargando carrito</p>
+         {/* redirigir a /login??*/}
     }
 
     const priceTotal = cart.items.reduce(
@@ -133,12 +134,11 @@ const Cart = () => {
                     <span>Total</span>
                     <span>${total.toLocaleString()}</span>
                 </div>
-                <button className="buy-button">
+                <button > {/* dar funcionalidad */}
                     Comprar
                 </button>
             </div>
         </div>
-
     )
 }
 
