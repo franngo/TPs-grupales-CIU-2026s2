@@ -1,11 +1,9 @@
-import { Routes, Route, BrowserRouter } from 'react-router'
+import { Routes, Route } from 'react-router'
 import { getUser } from './services/api/user.service'
 import { useEffect, useState } from 'react'
 import type { User } from './services/typesData/User'
 import Navbar from './componentes/Navbar'
 import Home from './pages/home'
-
-
 
 const userTemp = {id:"12",name:"Matias",email:"asdas@dsa.com",image: "dasdsad"}
 
@@ -21,24 +19,15 @@ const App = () => {
         .then((user: User) => { setUser(user)})
         .catch((e) => {setError(e)})
       }}), [])
-
-
- 
-  return (
-    <BrowserRouter>
-      <Navbar user={user} />    
+  return ( 
         <Routes>
-          <Route
-            path="/"
-            element={
-              <Home user={user} setUser={setUser} />
-            }
-          />
+              <Route path="/home" element={<Home />} />
+                  <Route path="/newProduct" element={<NewProduct />} />
+                  <Route path="/cart" element={<Cart />} />
+                </Route>
+                <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
- 
-    </BrowserRouter>
   )
-    
 }
 
 export default App
