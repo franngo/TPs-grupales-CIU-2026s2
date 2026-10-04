@@ -53,51 +53,61 @@ const Cart = () => {
         }
     }
 
+    if(!cart) {
+        return <p>Cargando carrito</p>
+    }
+
     return (
         <div>
-            <h1>Mi carrito</h1>
-            {cart && (
-                <div>
-                    {cart.items.map((item) => (
+            <h1>Productos</h1>
+            {cart.items.map((item) => (
                         <div key={item.product.id}> 
-                            <h2>{item.product.title}</h2>
-                            <p>Precio: {item.product.price}</p>
-                            <button
-                                disabled={item.amount === 1}
-                                onClick={() => 
-                                    disminuirAmount(
-                                        item.product.id,
-                                        item.amount
-                                    )
-                                }
-                            >
-                                -
-                            </button>
-                            <span>{item.amount}</span>
-                            <button 
-                                onClick={() => 
-                                    incrementarAmount(
-                                        item.product.id,
-                                        item.amount
-                                    )
-                                }
-                            >
-                                +
-                            </button>
-                            <button 
-                                onClick={() =>
-                                    deleteProduct(
-                                        item.product.id
-                                    )
-                                }
-                            >
-                                Eliminar
-                            </button>
+                            <div> 
+                                <img src={item.product.images?.[0]} alt={item.product.title} />
+                            </div>
+                            <div>
+                                <h3>{item.product.title}</h3>
+                                <p>Por: {item.product.owner?.name}</p>
+                                <button onClick={() => deleteProduct(item.product.id)}>
+                                    Eliminar
+                                </button>
+                            </div>
+                            <div>
+                                <button
+                                    disabled={item.amount === 1}
+                                    onClick={() => 
+                                        disminuirAmount(
+                                            item.product.id,
+                                            item.amount
+                                        )
+                                    }
+                                >
+                                    -
+                                </button>
+                                <span>{item.amount}</span>
+                                <button 
+                                    onClick={() => 
+                                        incrementarAmount(
+                                            item.product.id,
+                                            item.amount
+                                        )
+                                    }
+                                >
+                                    +
+                                </button>
+                            </div>
+                            <div>
+                                <p>
+                                    ${item.product.price}
+                                </p>
+                            </div>
+                            <div>
+                                <span>Envioo</span>
+                                <span>${item.product.shipping?.price}</span>
+                            </div>
                         </div>
-                    ))}
-                </div>
-            )}
-        </div>
+            ))}
+         </div>
     )
 }
 
