@@ -1,10 +1,10 @@
 import type { Usuario } from './types/types';
-import { Routes, Route, Navigate } from 'react-router';
+import { Routes, Route } from 'react-router';
 import { useState, useEffect } from 'react';
 import { ToastContainer } from 'react-toastify';
 import { getLoggedUser } from './services/api/user.service';
 import 'react-toastify/dist/ReactToastify.css';
-import { Login, Search, CategoriesById, ProductId, ProtectedRoute, EditProduct, UserById } from './components';
+import { Login, Search, CategoriesById, NoResults, ProductId, ProtectedRoute, EditProduct, UserById } from './components';
 
 const App = () => {
     const [user, setUser] = useState<Usuario | null>(null);
@@ -43,7 +43,7 @@ const App = () => {
                     <Route path='/editProduct/:productId' element={<EditProduct user={user} />} />
                 </Route>
 
-                <Route path="*" element={<Navigate to="/" replace />} />
+                <Route path="*" element={<NoResults />} />
             </Routes>
 
             <ToastContainer position="bottom-right" autoClose={3000} hideProgressBar={false} newestOnTop={false} closeOnClick pauseOnHover theme="light" />

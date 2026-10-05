@@ -1,0 +1,21 @@
+.styled-button {
+  height: 34px;
+  border-radius: 8px;
+  background: #3483fa;
+  border: none;
+  color: white;
+  cursor: pointer;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.styled-button:hover {
+  background: #2968c8;
+  font-weight: 500;
+}
+
+.styled-button:disabled {
+  cursor: default;
+}
