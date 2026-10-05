@@ -1,44 +1,54 @@
-import { Routes, Route, Navigate } from 'react-router';
-import Register from './components/register/Register'
-import './App.css'
+import type { Usuario } from './types/types';
+import { Routes, Route } from 'react-router';
+import { useState, useEffect } from 'react';
+import { ToastContainer } from 'react-toastify';
+import { getLoggedUser } from './services/api/user.service';
+import 'react-toastify/dist/ReactToastify.css';
+import { Login, Search, CategoriesById, NoResults, ProductId, ProtectedRoute, EditProduct, UserById } from './components';
 
 const App = () => {
+    const [user, setUser] = useState<Usuario | null>(null);
+    const [isInitializing, setIsInitializing] = useState(true);
+
+    useEffect(() => {
+        const fetchUser = async () => {
+            try {
+                const response = await getLoggedUser();
+                setUser(response.data);
+            } catch {
+                console.error("No hay sesión activa");
+                setUser(null);
+            } finally {
+                setIsInitializing(false);
+            }
+        };
+
+        fetchUser();
+    }, []);
+
+    if (isInitializing) {
+        return <h2>Cargando sesión...</h2>;
+    }
+
     return (
         <>
-          {/*
-          / investigar esta parte
-            <ToastContainer
-                position="top-right"
-                autoClose={2000}
-                closeOnClick={true}
-                pauseOnHover={false}
-            />*/}
-
             <Routes>
+                <Route path='/login' element={<Login />} />
+                <Route path='/search' element={<Search user={user} />} />
+                <Route path='/categories/:id' element={<CategoriesById user={user} />} />
+                <Route path='/product/:id' element={<ProductId />} />
+                <Route path='/users/:id' element={<UserById />} />
 
-                {/* Rutas no protegidas */}
-                <Route element={<Navbar />}>
-
-                    <Route path="/login" element={<Login />} />
-                    <Route path="/register" element={<Register />} />
-
+                <Route element={<ProtectedRoute user={user} />}>
+                    <Route path='/editProduct/:productId' element={<EditProduct user={user} />} />
                 </Route>
 
-                {/* Rutas protegidas */}
-                <Route element={<RutaProtegida />}>
-
-                    {/* Agregar rutas protegidas */}
-                    <Route path="/home" element={<Home />} />
-                    <Route path="/newProduct" element={<NewProduct />} />
-                     <Route path="/cart" element={<Cart />} />
-                </Route>
-
-                <Route path="*" element={<Navigate to="/" replace />} />
-
+                <Route path="*" element={<NoResults />} />
             </Routes>
+
+            <ToastContainer position="bottom-right" autoClose={3000} hideProgressBar={false} newestOnTop={false} closeOnClick pauseOnHover theme="light" />
         </>
     );
 };
-  
 
-export default App
+export default App;
