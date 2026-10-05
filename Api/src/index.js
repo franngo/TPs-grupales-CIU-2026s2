@@ -1,5 +1,7 @@
+import 'dotenv/config';
 import initSystem from "@unq-ui/mercadolibre-model-js/dist/InitSystem.js";
 import express from "express";
+import cors from "cors";
 import { validateEnv } from "./middlewares/validate.schema.js";
 import { envSchema } from "./schemas/env.schema.js";
 import {

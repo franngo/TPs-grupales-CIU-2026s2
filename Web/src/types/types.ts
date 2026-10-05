@@ -1,9 +1,56 @@
+<<<<<<< HEAD
+export interface Usuario {
+    id: string;
+    name: string;
+    email: string;
+    image?: string;
+    likedProducts: Product[];
+    products?: Product[];
+    purchaseHistory?: any[]; // Cambiar "any" al tipo correspondiente quien use realmente estos campos.
+    salesHistory?: any[];    // Cambiar "any" al tipo correspondiente quien use realmente estos campos.
+}
+
+export interface Product {
+    id: string;
+    title: string;
+    description?: string;
+    price: number;
+    images?: string[];
+    category?: {
+        id: string;
+        name: string;
+    };
+    shipping?: {
+        price: number;
+    };
+    owner?: {
+        id: string;
+        name: string;
+        email: string;
+        image?: string;
+    };
+    questions?: any[]; // Cambiar "any" al tipo correspondiente quien use realmente estos campos.
+}
+
+export interface DraftProduct {
+=======
 export interface ProductBody {
+>>>>>>> develop
     title: string;
     description: string;
     price: number;
     images: string[];
     stock: number;
+<<<<<<< HEAD
+    characteristics: { name: string; value: string }[];
+    categoryId: string;
+    shipping: { price: number };
+}
+
+export interface PaginatedResponse<T> {
+    items: T[];
+    amountOfPages: number;
+=======
     characteristics: Characteristic[];
     categoryId: string;
     shipping: Shipping;
@@ -23,4 +70,5 @@ export interface PurchaseBody {
     name: string;
     cvv: string;
     expirationDate: string;
+>>>>>>> develop
 }
