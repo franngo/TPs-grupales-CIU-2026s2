@@ -17,7 +17,7 @@ export class TokenController {
             const token = authHeader && authHeader.split(' ')[1];
 
             if (!token) {
-                errorSimple(res, 401, "Unauthorized.");
+                return errorSimple(res, 401, "Unauthorized.");
             }
 
             try {
