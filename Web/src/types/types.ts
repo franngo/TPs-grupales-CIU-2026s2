@@ -32,9 +32,6 @@ export interface Product {
 }
 
 export interface DraftProduct {
-
-export interface ProductBody {
-
     title: string;
     description: string;
     price: number;
@@ -45,12 +42,20 @@ export interface ProductBody {
     shipping: { price: number };
 }
 
-export interface PaginatedResponse<T> {
-    items: T[];
-    amountOfPages: number;
+export interface ProductBody {
+    title: string;
+    description: string;
+    price: number;
+    images: string[];
+    stock: number;
     characteristics: Characteristic[];
     categoryId: string;
     shipping: Shipping;
+}
+
+export interface PaginatedResponse<T> {
+    items: T[];
+    amountOfPages: number;
 }
 
 export interface Characteristic {
