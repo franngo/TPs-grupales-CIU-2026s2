@@ -4,7 +4,7 @@ import axiosInstance from './axios'
 
 export const getUser = async () => {
   try {
-    const response = await axiosInstance.get('user')
+    const response = await axiosInstance.get('users')
     return response.data
   } catch (error) {
     if (error instanceof AxiosError) {
@@ -19,7 +19,7 @@ export const getUser = async () => {
 
 export const getUserById = async (userId: string) => {
   try {
-    const response = await axiosInstance.get(`user/${userId}`)
+    const response = await axiosInstance.get(`users/${userId}`)
     return response.data
   } catch (error) {
     if (error instanceof AxiosError) {
@@ -39,7 +39,7 @@ export const getUserProducts = async (
 ) => {
   try {
     const response = await axiosInstance.get(
-      `user/${userId}/products?page=${currentPage}`
+      `users/${userId}/products?page=${currentPage}`
     )
 
     return response.data
