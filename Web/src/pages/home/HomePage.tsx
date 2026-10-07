@@ -1,5 +1,4 @@
 import type { User } from '../../services/typesData/types.tsx'
-
 import './HomePage.css'
 import type { Product } from '../../services/typesData/types.tsx' /* preguntar... */
 import { useEffect, useState } from 'react'
@@ -19,16 +18,15 @@ const Home = ({ user }: Props) => {
   const [error, setError] = useState<string | null>(null)
   const [currentPage, setCurrentPage] = useState<number>(1)
   const [amountOfPages, setAmountOfPages] = useState<number>(1)
-  const [isLoading, setIsLoading] = useState<boolean>(true)
+  const [isLoading, setIsLoading] = useState<boolean>(false)
 
 
 useEffect(() => {
     setIsLoading(true)
-
+ 
     getProducts(currentPage)
       .then((response) => {
-        // Si tu servicio devuelve la respuesta de Axios, usa response.data.products
-        // Si tu servicio ya hace un "return response.data", usa response.products
+        console.log(response.data.products,"prodads")
         setProducts(response.data.products || [])
         setAmountOfPages(response.data.amountOfPages || 1) 
       })
@@ -74,7 +72,7 @@ useEffect(() => {
                 <ProductCard 
                   key={product.id} 
                   product={product} 
-                  user={user as User} /* se supone que es el logueado */
+                  user={user} 
                 />
               ))}
             </div>

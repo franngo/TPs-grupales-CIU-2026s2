@@ -12,7 +12,7 @@ export const getProducts = (page: number) => {
 
 export const getProducts = async (page: number) => {
     const response = await Axios.get(`${url}`, { params: { page } });
-    return response.data; // <--- Retornamos únicamente la data
+    return response.data; 
 };
 
 export const createProduct = (product: ProductBody ) => {

@@ -14,7 +14,8 @@ const App = () => {
     const [user, setUser] = useState<User | null>(userTemp)
     const tokenUser = localStorage.getItem('token')
     const [error, setError] = useState(null)
- 
+    
+    /*
     useEffect((() => {
 
       if(tokenUser){
@@ -23,7 +24,7 @@ const App = () => {
         .catch((e) => {setError(e)})
       }}), [])
 
-
+   */
   return (
     <BrowserRouter>
       <Navbar user={user} />    
