@@ -2,9 +2,28 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: inter; 
+}
+
+:root {
+  --ml-bg: #EBEBEB;
+  --ml-text: #333333;
+  --ml-blue: #3483fa;
+  --ml-green: #00a650;
 }
 
 body {
-  background-color: red;
+  /* margin: 0;
+     padding: 0; */
+  font-family: 'Proxima Nova', -apple-system, 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif;
+  background-color: var(--ml-bg);
+  /* background-color: red; */
+  color: var(--ml-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+width: 100%;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
 }
