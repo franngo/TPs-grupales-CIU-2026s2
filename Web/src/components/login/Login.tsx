@@ -47,7 +47,7 @@ const Login = ({ user, setUser }: Props) => {
     const { token, user: loggedUser } = response;
 
       // 2. Guardamos el nuevo token en el almacenamiento local
-      localStorage.setItem('token', token);
+      localStorage.setItem('auth-token-ml', token);
       
       // Opcional: guardar el usuario también para persistirlo al recargar
       localStorage.setItem('user', JSON.stringify(loggedUser));
