@@ -97,3 +97,4 @@ export interface Characteristic {
 export interface Shipping {
     price: number;
 }
+

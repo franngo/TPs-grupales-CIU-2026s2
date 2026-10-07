@@ -32,14 +32,14 @@ const App = () => {
         <>
         <Navbar user={user} /> 
             <Routes>
-                <Route path='/login' element={<Login />} />
+                <Route path="/login" element={<Login user={user} setUser={setUser} />} />
                 <Route path='/search' element={<Search user={user} />} />
                 <Route path='/categories/:id' element={<CategoriesById user={user} />} />
                 <Route path='/product/:id' element={<ProductId />} />
                 <Route path='/users/:id' element={<UserById />} />
                 <Route path="/" element={<Home loggedUser={user}  />} />
                 <Route element={<ProtectedRoute user={user} />}>
-                    <Route path='/editProduct/:productId' element={<EditProduct user={user} />} />
+                <Route path='/editProduct/:productId' element={<EditProduct user={user} />} />
                 </Route>
 
                 <Route path="*" element={<NoResults />} />
