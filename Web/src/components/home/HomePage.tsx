@@ -3,10 +3,10 @@ import './HomePage.css'
 import type { Product } from '../../services/typesData/types.tsx' /* preguntar... */
 import { useEffect, useState } from 'react'
 import Error from '../Error/Error.tsx'
-import { getProducts } from '../../services/api/product.service.tsx'
-import ProductCard from '../product-card/ProductCard.tsx'
+import { getProducts } from '../../services/api/product.service.ts'
 import Pagination from '../pagination/Pagination.tsx'
 import Loading from '../Loading/Loading.tsx'
+import ProductGrid from '../product-grid/ProductGrid.tsx'
 
 type Props = {
   loggedUser: Usuario | null
@@ -22,8 +22,8 @@ const Home = ({ loggedUser }: Props) => {
   useEffect(() => {
     getProducts(currentPage)
       .then((response) => {
-        setProducts(response.data.products || [])
-        setAmountOfPages(response.data.amountOfPages || 1) 
+        setProducts(response.items || [])      
+        setAmountOfPages(response.amountOfPages || 1) 
       })
       .catch((e: any) => {
         setError(e.name || 'Error al obtener productos')
@@ -32,6 +32,8 @@ const Home = ({ loggedUser }: Props) => {
         setIsLoading(false)
       })
   }, [currentPage])
+  
+  console.log("guarde todo",products);
 
   const handleNextPage = () => {
     if (currentPage < amountOfPages) {
@@ -63,16 +65,8 @@ const Home = ({ loggedUser }: Props) => {
           <Loading />
         ) : (
           <>
-            <div className="products-grid">
-              {products.map((product) => (
-                <ProductCard 
-                  key={product.id} 
-                  product={product} 
-                  user={loggedUser} /* <--- Usamos loggedUser aquí */
-                />
-              ))}
-            </div>
-
+            
+            <ProductGrid products={products} user={loggedUser} />
             <Pagination 
             
               currentPage={currentPage}

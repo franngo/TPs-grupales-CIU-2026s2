@@ -2,36 +2,31 @@ import type { Usuario } from './types/types';
 import { Routes, Route } from 'react-router';
 import { useState, useEffect } from 'react';
 import { ToastContainer } from 'react-toastify';
-import { getLoggedUser } from './services/api/user.service';
 import 'react-toastify/dist/ReactToastify.css';
 import { Login, Search, CategoriesById, NoResults, ProductId, ProtectedRoute, EditProduct, UserById} from './components';
 import Home from './components/home/HomePage';
 import Navbar from './components/navbar/Navbar';
+import { getToken } from './services/storage';
+import { getUser } from './services/api/user.service';
 
 const App = () => {
     const [user, setUser] = useState<Usuario | null>(null);
-    const [isInitializing, setIsInitializing] = useState(true);
-    const tokenUser = localStorage.getItem('token')
-    useEffect(() => {
-        const fetchUser = async () => {
-            try {
-                const response = await getLoggedUser();
-                setUser(response.data);
-            } catch {
-                console.error("No hay sesión activa");
-                setUser(null);
-            } finally {
-                setIsInitializing(false);
-            }
-        };
+    const tokenUser = getToken()
+    const [error,setError] = useState<string | null>(null);
 
 
-        fetchUser();
-    }, []);
-
-    if (isInitializing) {
-        return <h2>Cargando sesión...</h2>;
+      useEffect(() => {
+    if (tokenUser) {
+      getUser()
+        .then((user) => {
+          setUser(user)
+        })
+        .catch((e) => {
+          setError(e)
+        })
     }
+  }, [])
+   
 
     return (
         <>

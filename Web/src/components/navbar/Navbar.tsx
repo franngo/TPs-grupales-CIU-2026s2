@@ -1,10 +1,6 @@
 import './Navbar.css'
 import { useNavigate } from 'react-router'
-import icon_logo from '../../assets/logo-mercado-libre.png'
-import icon_shopping_cart from '../../assets/shopping-cart.svg'
-import icon_line from '../../assets/line.svg'
-import icon_search from '../../assets/search.svg'
-import type {  Usuario } from '../../services/typesData/types'
+import type { Usuario } from '../../services/typesData/types'
 import TextButton from '../button/TextButton'
 import { useState } from 'react'
 
@@ -33,8 +29,6 @@ const Navbar = ({ user }: Props) => {
     navigate(
       `/search?q=${encodeURIComponent(searchTerm.trim())}&page=0`
     )
-
-
   }
 
   const handleKeyDown = (
@@ -52,11 +46,10 @@ const Navbar = ({ user }: Props) => {
       
         <img
           className="logo"
-          src={icon_logo}
+          src="/assets/logo-mercado-libre.png"
           alt="Logo de Mercado Libre"
           onClick={() => handleRedirect('/')}
         />
-
       
         <div className="search-bar">
 
@@ -71,7 +64,7 @@ const Navbar = ({ user }: Props) => {
 
           <img
             className="search-bar__icon"
-            src={icon_search}
+            src="/assets/search.svg"
             alt="Buscar"
             onClick={handleSearchRedirect}
           />
@@ -94,7 +87,7 @@ const Navbar = ({ user }: Props) => {
 
         <img
           className="menu-line"
-          src={icon_line}
+          src="/assets/line.svg"
           alt=""
         />
 
@@ -109,12 +102,11 @@ const Navbar = ({ user }: Props) => {
             <img
               className="icon-shopping-cart"
               onClick={() => handleRedirect('/cart')}
-              src={icon_shopping_cart}
+              src="/assets/shopping-cart.svg"
               alt="Carrito"
             />
           </>
         ) : (
-          
           <>
             <TextButton
               onClick={() => handleRedirect('/register')}
