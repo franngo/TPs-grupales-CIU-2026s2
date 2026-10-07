@@ -1,0 +1,25 @@
+.error-image-container {
+  display: flex;
+  text-align: center;
+  height: 50vh;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+}
+
+.error-image {
+  width: 70%;
+  height: 100%;
+  margin-top: 30vh;
+  margin-bottom: 5px;
+  opacity: 0.5;
+  object-fit: contain;
+}
+
+.error-message {
+  font-family: Inter, sans-serif;
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 16px;
+  width: 100%;
+}

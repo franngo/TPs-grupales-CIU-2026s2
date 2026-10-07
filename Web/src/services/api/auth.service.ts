@@ -1,7 +1,7 @@
 import { AxiosError } from 'axios'
 import { ConnectionError } from '../errores/error'
 import axiosInstance from './axios'
-import type { LoginData, RegisterData } from '../typesData/User'
+import type { LoginData, RegisterData } from '../typesData/types'
 
 export const register = async (registerData: RegisterData) => {
   try {

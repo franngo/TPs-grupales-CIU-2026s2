@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
-import type { Product, Usuario } from '../../types/types';
-import { updateProductLike } from './../../services/api/product.service';
+import type { Product,Usuario } from '../../services/typesData/types.tsx';
+import { updateProductLike } from '../../services/api/product.service.ts';
 import './ProductCard.css';
 
 interface ProductCardProps {
@@ -17,13 +17,13 @@ const ProductCard = ({ user, product }: ProductCardProps) => {
         return user.likedProducts.some((favProduct: Product) => favProduct.id === product.id);
     });
 
-    const [prevUserId, setPrevUserId] = useState(user?.id);
-
-    if (user?.id !== prevUserId) {
-        setPrevUserId(user?.id);
-        const isFav = user?.likedProducts?.some((favProduct: Product) => favProduct.id === product.id) ?? false;
-        setIsFavorite(isFav);
-    }
+    useEffect(() => {
+        if (user && user.likedProducts) {
+            setIsFavorite(user.likedProducts.some((favProduct: Product) => favProduct.id === product.id));
+        } else {
+            setIsFavorite(false);
+        }
+    }, [user, product.id]);
 
     const handleFavoriteClick = async (e: React.MouseEvent) => {
         e.stopPropagation();
