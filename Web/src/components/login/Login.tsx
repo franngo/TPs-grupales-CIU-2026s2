@@ -6,6 +6,7 @@ import type { Usuario } from '../../services/typesData/types'; // Asegúrate de 
 import './Login.css';
 import { login } from '../../services/api/auth.service';
 import { getUser } from '../../services/api/user.service';
+import { toast } from 'react-toastify';
 
 type Props = {
   user: Usuario | null;
@@ -62,7 +63,7 @@ const Login = ({ user, setUser }: Props) => {
 
     } catch (error) {
       console.error('Error al iniciar sesión:', error);
-      alert('Credenciales inválidas o error en el servidor');
+      toast.error('Credenciales inválidas, verificá tus datos.');
     }
   };
 

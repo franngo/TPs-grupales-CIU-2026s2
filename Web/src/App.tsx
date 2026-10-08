@@ -11,7 +11,6 @@ import { getUser } from './services/api/user.service';
 
 const App = () => {
     const [user, setUser] = useState<Usuario | null>(null);
-   
     const tokenUser = getToken()
     const [error,setError] = useState<string | null>(null);
 
