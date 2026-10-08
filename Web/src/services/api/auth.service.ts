@@ -2,6 +2,7 @@ import { AxiosError } from 'axios'
 import { ConnectionError } from '../errores/error'
 import axiosInstance from './axios'
 import type { LoginData, RegisterData } from '../typesData/types'
+import { setToken } from '../storage'
 
 export const register = async (registerData: RegisterData) => {
   try {
@@ -21,11 +22,9 @@ export const register = async (registerData: RegisterData) => {
 export const login = async (loginData: LoginData) => {
   try {
     const response = await axiosInstance.post('login', loginData)
-
-    localStorage.setItem(
-      'token',
-      response.headers['authorization']
-    )
+     
+   setToken(response.headers['authorization'])
+    
 
     return response.data
   } catch (error) {

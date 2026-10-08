@@ -4,7 +4,7 @@ import type { Product } from '../../services/typesData/types.tsx' /* preguntar..
 import { useEffect, useState } from 'react'
 import Error from '../Error/Error.tsx'
 import { getProducts } from '../../services/api/product.service.ts'
-import Pagination from '../pagination/Pagination.tsx'
+import Pagination from '../Pagination/Pagination.tsx'
 import Loading from '../Loading/Loading.tsx'
 import ProductGrid from '../product-grid/ProductGrid.tsx'
 

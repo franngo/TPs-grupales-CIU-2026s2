@@ -5,6 +5,7 @@ import axiosInstance from './axios'
 
 export const getUser = async () => {
   try {
+    // Hace la petición a la ruta que confirmaste
     const response = await axiosInstance.get('users')
     return response.data
   } catch (error) {
@@ -13,7 +14,6 @@ export const getUser = async () => {
         throw new ConnectionError()
       }
     }
-
     throw error
   }
 }

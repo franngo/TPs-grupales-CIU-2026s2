@@ -7,8 +7,6 @@ import './Login.css';
 import { login } from '../../services/api/auth.service';
 import { getUser } from '../../services/api/user.service';
 
-
-
 type Props = {
   user: Usuario | null;
   setUser: (user: Usuario | null) => void; // <--- Recibimos la función por props
@@ -52,7 +50,8 @@ const Login = ({ user, setUser }: Props) => {
 
     try {
      
-    await login(result.data)
+    const response = await login(result.data)
+    console.log("me loguie",response)
     
     const userLogueado = await getUser()
       // 3. Actualizamos el estado global en App.tsx
