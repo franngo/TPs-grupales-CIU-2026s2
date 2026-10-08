@@ -1,4 +1,4 @@
-import type { Usuario } from './types/types';
+import type { Usuario } from './services/typesData/types';
 import { Routes, Route } from 'react-router';
 import { useState, useEffect } from 'react';
 import { ToastContainer } from 'react-toastify';
@@ -11,6 +11,7 @@ import { getUser } from './services/api/user.service';
 
 const App = () => {
     const [user, setUser] = useState<Usuario | null>(null);
+   
     const tokenUser = getToken()
     const [error,setError] = useState<string | null>(null);
 
@@ -30,7 +31,7 @@ const App = () => {
 
     return (
         <>
-        <Navbar user={user} /> 
+        <Navbar user={user} setUser={setUser} /> 
             <Routes>
                 <Route path="/login" element={<Login user={user} setUser={setUser} />} />
                 <Route path='/search' element={<Search user={user} />} />

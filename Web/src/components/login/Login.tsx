@@ -5,6 +5,8 @@ import type { LoginFormValues } from '../../form/login.schema';
 import type { Usuario } from '../../services/typesData/types'; // Asegúrate de tener tu tipo de usuario
 import './Login.css';
 import { login } from '../../services/api/auth.service';
+import { getUser } from '../../services/api/user.service';
+
 
 
 type Props = {
@@ -29,32 +31,33 @@ const Login = ({ user, setUser }: Props) => {
     e.preventDefault();
 
     const result = loginSchema.safeParse({ email, password });
+    
+    /*REVISAR */
 
     if (!result.success) {
-      const formattedErrors = result.error.flatten().fieldErrors;
-      setErrors({
-        email: formattedErrors.email?.[0],
-        password: formattedErrors.password?.[0],
-      });
-      return;
+      // Transformamos el array de errores en un objeto limpio en una sola operación
+      const newErrors = result.error.issues.reduce((acc, issue) => {
+        const key = issue.path[0] as keyof LoginFormValues;
+        
+        // El operador ??= solo asigna el mensaje si ese campo aún no tiene un error guardado
+        acc[key] ??= issue.message; 
+        
+        return acc;
+      }, {} as Partial<LoginFormValues>);
+
+      return setErrors(newErrors);
     }
 
     setErrors({});
 
     try {
      
-    const response = await login(result.data)
-    const { token, user: loggedUser } = response;
-
-      // 2. Guardamos el nuevo token en el almacenamiento local
-      localStorage.setItem('auth-token-ml', token);
-      
-      // Opcional: guardar el usuario también para persistirlo al recargar
-      localStorage.setItem('user', JSON.stringify(loggedUser));
-
+    await login(result.data)
+    
+    const userLogueado = await getUser()
       // 3. Actualizamos el estado global en App.tsx
-      setUser(loggedUser);
-
+      setUser(userLogueado);
+      
       // 4. Redirigimos al Home
       navigate('/');
 

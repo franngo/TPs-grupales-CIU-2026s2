@@ -4,7 +4,7 @@ import type { Usuario, Product, PaginatedResponse } from '../../types/types'
 import { searchProducts } from '../../services/api/search.service';
 import NoResults from '../no-results/NoResults';
 import ProductGrid from '../product-grid/ProductGrid';
-import Pagination from '../pagination/Pagination';
+import Pagination from '../Pagination/Pagination';
 import '../categories/PageOfProducts.css';
 
 interface SearchProps {
