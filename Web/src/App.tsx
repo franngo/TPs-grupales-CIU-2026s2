@@ -15,19 +15,18 @@ const App = () => {
     const [error,setError] = useState<string | null>(null);
 
 
-      useEffect(() => {
-    if (tokenUser) {
-      getUser()
+    useEffect(() => {
+        if (tokenUser) {
+            getUser()
         .then((user) => {
-          setUser(user)
+            setUser(user)
         })
         .catch((e) => {
-          setError(e)
+            setError(e)
         })
     }
   }, [])
    
-
     return (
         <>
         <Navbar user={user} setUser={setUser} /> 
@@ -41,7 +40,7 @@ const App = () => {
                 <Route element={<ProtectedRoute user={user} />}>
                 <Route path='/editProduct/:productId' element={<EditProduct user={user} />} />
                 </Route>
-
+              
                 <Route path="*" element={<NoResults />} />
             </Routes>
 
