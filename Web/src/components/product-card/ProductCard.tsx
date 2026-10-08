@@ -1,87 +1,107 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router';
-import type { Product,Usuario } from '../../services/typesData/types.tsx';
-import { updateProductLike } from '../../services/api/product.service.ts';
-import './ProductCard.css';
+import { useState } from "react";
+import { useNavigate } from "react-router";
+import { updateProductLike } from "../../services/api/product.service.ts";
+import type { Product, Usuario } from "../../services/typesData/types.tsx";
+import "./ProductCard.css";
 
 interface ProductCardProps {
-    product: Product;
-    user: Usuario | null;
+	product: Product;
+	user: Usuario | null;
 }
 
 const ProductCard = ({ user, product }: ProductCardProps) => {
-    const navigate = useNavigate();
+	const navigate = useNavigate();
 
-    const [isFavorite, setIsFavorite] = useState(() => {
-        if (!user || !user.likedProducts) return false;
-        return user.likedProducts.some((favProduct: Product) => favProduct.id === product.id);
-    });
+	const [isFavorite, setIsFavorite] = useState(() => {
+		if (!user || !user.likedProducts) return false;
+		return user.likedProducts.some(
+			(favProduct: Product) => favProduct.id === product.id,
+		);
+	});
 
-    useEffect(() => {
-        if (user && user.likedProducts) {
-            setIsFavorite(user.likedProducts.some((favProduct: Product) => favProduct.id === product.id));
-        } else {
-            setIsFavorite(false);
-        }
-    }, [user, product.id]);
+	const [prevUserId, setPrevUserId] = useState(user?.id);
 
-    const handleFavoriteClick = async (e: React.MouseEvent) => {
-        e.stopPropagation();
+	if (user?.id !== prevUserId) {
+		setPrevUserId(user?.id);
+		const isFav =
+			user?.likedProducts?.some(
+				(favProduct: Product) => favProduct.id === product.id,
+			) ?? false;
+		setIsFavorite(isFav);
+	}
 
-        if (!user) {
-            navigate('/login');
-            return;
-        }
+	const handleFavoriteClick = async (e: React.MouseEvent) => {
+		e.stopPropagation();
 
-        const previousState = isFavorite;
-        setIsFavorite(!isFavorite);
+		if (!user) {
+			navigate("/login");
+			return;
+		}
 
-        try {
-            await updateProductLike(product.id);
-        } catch (error) {
-            console.error("Error al actualizar el favorito:", error);
-            setIsFavorite(previousState);
-        }
-    };
+		const previousState = isFavorite;
+		setIsFavorite(!isFavorite);
 
-    const handleOwnerClick = (e: React.MouseEvent) => {
-        e.stopPropagation();
-        if (product.owner?.id) {
-            navigate(`/users/${product.owner.id}`);
-        }
-    };
+		try {
+			await updateProductLike(product.id);
+		} catch (error) {
+			console.error("Error al actualizar el favorito:", error);
+			setIsFavorite(previousState);
+		}
+	};
 
-    const handleCardClick = () => {
-        navigate(`/product/${product.id}`);
-    };
+	const handleOwnerClick = (e: React.MouseEvent) => {
+		e.stopPropagation();
+		if (product.owner?.id) {
+			navigate(`/users/${product.owner.id}`);
+		}
+	};
 
-    return (
-        <div className="product-card" onClick={handleCardClick} style={{ cursor: 'pointer' }}>
-            <span className={`favorite-icon ${isFavorite ? 'active' : ''}`} onClick={handleFavoriteClick}>
-                {isFavorite ? '★' : '☆'}
-            </span>
+	const handleCardClick = () => {
+		navigate(`/product/${product.id}`);
+	};
 
-            <img src={product.images?.[0] || 'https://placehold.co/150'} alt={product.title} className="product-image" />
+	return (
+		<div
+			className="product-card"
+			onClick={handleCardClick}
+			style={{ cursor: "pointer" }}
+		>
+			<span
+				className={`favorite-icon ${isFavorite ? "active" : ""}`}
+				onClick={handleFavoriteClick}
+			>
+				{isFavorite ? "★" : "☆"}
+			</span>
 
-            <div className="product-details">
-                <h3 className="product-title">{product.title}</h3>
+			<img
+				src={product.images?.[0] || "https://placehold.co/150"}
+				alt={product.title}
+				className="product-image"
+			/>
 
-                <p className="product-owner">
-                    Por <span
-                    onClick={handleOwnerClick}
-                    className="owner-link"
-                    >
-                    {product.owner?.name}
-                    </span>
-                </p>
+			<div className="product-details">
+				<h3 className="product-title">{product.title}</h3>
 
-                <p className="product-price">$ {product.price.toLocaleString('es-AR')}</p>
-                <p className="product-installments">
-                    En 12 cuotas de $ {(product.price / 12).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                </p>
-            </div>
-        </div>
-    );
+				<p className="product-owner">
+					Por{" "}
+					<span onClick={handleOwnerClick} className="owner-link">
+						{product.owner?.name}
+					</span>
+				</p>
+
+				<p className="product-price">
+					$ {product.price.toLocaleString("es-AR")}
+				</p>
+				<p className="product-installments">
+					En 12 cuotas de ${" "}
+					{(product.price / 12).toLocaleString("es-AR", {
+						minimumFractionDigits: 2,
+						maximumFractionDigits: 2,
+					})}
+				</p>
+			</div>
+		</div>
+	);
 };
 
 export default ProductCard;
