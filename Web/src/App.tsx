@@ -4,12 +4,14 @@ import { ToastContainer } from "react-toastify";
 import type { Usuario } from "./services/typesData/types";
 import "react-toastify/dist/ReactToastify.css";
 import {
+  Categories,
 	CategoriesById,
 	EditProduct,
 	Login,
 	NoResults,
 	ProductId,
 	ProtectedRoute,
+  Purchase,
 	Search,
 	UserById,
 } from "./components";
@@ -39,23 +41,31 @@ const App = () => {
 		<>
 			<Navbar user={user} setUser={setUser} />
 			<Routes>
-				<Route
-					path="/login"
-					element={<Login user={user} setUser={setUser} />}
-				/>
+        <Route path="/" element={<Home loggedUser={user} />} />
+
+				<Route path="/login" element={<Login user={user} setUser={setUser} />} />
+        {/* /register */}
+
+        <Route path="/users/:id" element={<UserById />} /> {/*¿Se podrá usar el mismo UserProfile para ambos casos o dos separados?*/}
+
+        <Route path="/product/:id" element={<ProductId />} /> {/* como NO dueño del producto */}
+        {/* /product/:id pero como dueño del producto */}
+        {/* /newProduct */}
+
+        {/* /cart */}
+
 				<Route path="/search" element={<Search user={user} />} />
-				<Route
-					path="/categories/:id"
-					element={<CategoriesById user={user} />}
-				/>
-				<Route path="/product/:id" element={<ProductId />} />
-				<Route path="/users/:id" element={<UserById />} />
-				<Route path="/" element={<Home loggedUser={user} />} />
-				<Route element={<ProtectedRoute user={user} />}>
-					<Route
-						path="/editProduct/:productId"
-						element={<EditProduct user={user} />}
-					/>
+
+        <Route path="/categories" element={<Categories />} />
+				<Route path="/categories/:id" element={<CategoriesById user={user} />} />
+
+        {/*Rutas protegidas*/}
+        <Route element={<ProtectedRoute user={user} />}>
+					<Route path="/editProduct/:productId" element={<EditProduct user={user} />} />
+
+          <Route path="/purchase" element={<Purchase />} /> {/*en el figma no sale "requiere un usuario", pero el método de la API sí requiere de autenticación*/}
+
+          <Route path="/user" element={<UserById />} /> {/*¿Se podrá usar el mismo UserProfile para ambos casos o dos separados?*/}
 				</Route>
 
 				<Route path="*" element={<NoResults />} />

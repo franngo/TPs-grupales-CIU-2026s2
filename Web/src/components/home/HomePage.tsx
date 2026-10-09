@@ -5,7 +5,7 @@ import { getProducts } from "../../services/api/product.service.ts";
 import type { Product } from "../../services/typesData/types.tsx"; /* preguntar... */
 import Error from "../Error/Error.tsx";
 import Loading from "../Loading/Loading.tsx";
-import Pagination from "../Pagination/Pagination.tsx";
+import Pagination from "../pagination/Pagination.tsx";
 import ProductGrid from "../product-grid/ProductGrid.tsx";
 
 type Props = {
