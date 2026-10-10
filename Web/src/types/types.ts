@@ -1,3 +1,41 @@
+//cart
+
+export interface Category {
+	id: string;
+	name: string;
+}
+
+export interface Characteristic {
+	name: string;
+	value: string;
+}
+
+//item
+
+//payment
+
+export interface Product {
+	id: string;
+	title: string;
+	description?: string;
+	price: number;
+	images?: string[];
+	category?: Category;
+	shipping?: Shipping;
+	owner?: SimpleUser;
+	questions?: any[]; // Cambiar "any" al tipo correspondiente quien use realmente estos campos.
+}
+
+//PurchaseHistory
+
+//Question
+
+export interface Shipping {
+	price: number;
+}
+
+//SaleHistory
+
 export interface Usuario {
 	id: string;
 	name: string;
@@ -9,27 +47,14 @@ export interface Usuario {
 	salesHistory?: any[]; // Cambiar "any" al tipo correspondiente quien use realmente estos campos.
 }
 
-export interface Product {
+export interface SimpleUser {
 	id: string;
-	title: string;
-	description?: string;
-	price: number;
-	images?: string[];
-	category?: {
-		id: string;
-		name: string;
-	};
-	shipping?: {
-		price: number;
-	};
-	owner?: {
-		id: string;
-		name: string;
-		email: string;
-		image?: string;
-	};
-	questions?: any[]; // Cambiar "any" al tipo correspondiente quien use realmente estos campos.
+	name: string;
+	email: string;
+	image?: string;
 }
+
+
 
 export interface DraftProduct {
 	title: string;
@@ -37,7 +62,7 @@ export interface DraftProduct {
 	price: number;
 	images: string[];
 	stock: number;
-	characteristics: { name: string; value: string }[];
+	characteristics: Characteristic[];
 	categoryId: string;
 	shipping: { price: number };
 }
@@ -58,14 +83,9 @@ export interface PaginatedResponse<T> {
 	amountOfPages: number;
 }
 
-export interface Characteristic {
-	name: string;
-	value: string;
-}
 
-export interface Shipping {
-	price: number;
-}
+
+
 
 export interface PurchaseBody {
 	cardNumber: string;

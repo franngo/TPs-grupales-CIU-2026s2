@@ -13,7 +13,7 @@ import {
 	ProtectedRoute,
   Purchase,
 	Search,
-	UserById,
+	UserProfile,
 } from "./components";
 import Home from "./components/home/HomePage";
 import Navbar from "./components/navbar/Navbar";
@@ -46,7 +46,7 @@ const App = () => {
 				<Route path="/login" element={<Login user={user} setUser={setUser} />} />
         {/* /register */}
 
-        <Route path="/users/:id" element={<UserById />} /> {/*¿Se podrá usar el mismo UserProfile para ambos casos o dos separados?*/}
+        <Route path="/users/:id" element={<UserProfile />} /> {/*¿Se podrá usar el mismo UserProfile para ambos casos o dos separados?*/}
 
         <Route path="/product/:id" element={<ProductId />} /> {/* como NO dueño del producto */}
         {/* /product/:id pero como dueño del producto */}
@@ -56,16 +56,16 @@ const App = () => {
 
 				<Route path="/search" element={<Search user={user} />} />
 
-        <Route path="/categories" element={<Categories />} />
+        <Route path="/categories" element={<Categories />} /> {/*De Franco*/}
 				<Route path="/categories/:id" element={<CategoriesById user={user} />} />
 
         {/*Rutas protegidas*/}
         <Route element={<ProtectedRoute user={user} />}>
 					<Route path="/editProduct/:productId" element={<EditProduct user={user} />} />
 
-          <Route path="/purchase" element={<Purchase />} /> {/*en el figma no sale "requiere un usuario", pero el método de la API sí requiere de autenticación*/}
+          <Route path="/purchase" element={<Purchase />} />{/*De Franco*/} {/*en el figma no sale "requiere un usuario", pero el método de la API sí requiere de autenticación*/}
 
-          <Route path="/user" element={<UserById />} /> {/*¿Se podrá usar el mismo UserProfile para ambos casos o dos separados?*/}
+          <Route path="/user" element={<UserProfile />} /> {/*¿Se podrá usar el mismo UserProfile para ambos casos o dos separados?*/}
 				</Route>
 
 				<Route path="*" element={<NoResults />} />
