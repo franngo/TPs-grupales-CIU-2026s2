@@ -54,10 +54,9 @@ const Login = ({ user, setUser }: Props) => {
 
 		try {
 			const response = await login(result.data);
-			console.log("me loguie", response);
-
+			
 			const userLogueado = await getUser();
-			// 3. Actualizamos el estado global en App.tsx
+		
 			setUser(userLogueado);
 
 			// 4. Redirigimos al Home

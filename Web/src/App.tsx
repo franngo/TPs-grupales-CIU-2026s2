@@ -22,7 +22,8 @@ const App = () => {
 	const [user, setUser] = useState<Usuario | null>(null);
 	const tokenUser = getToken();
 	const [error, setError] = useState<string | null>(null);
-
+    const [isLoadingSession, setIsLoadingSession] = useState(true); 
+	
 	useEffect(() => {
 		if (tokenUser) {
 			getUser()
@@ -31,9 +32,22 @@ const App = () => {
 				})
 				.catch((e) => {
 					setError(e);
-				});
-		}
+				})
+        .finally(() => {
+          setIsLoadingSession(false);
+        });
+		} else {
+      setIsLoadingSession(false);
+    }
 	}, []);
+
+  if (isLoadingSession) {
+    return (
+      <div className="flex h-screen items-center justify-center">
+        <p>Verificando sesión...</p>
+      </div>
+    );
+  }
 
 	return (
 		<>
@@ -51,11 +65,9 @@ const App = () => {
 				<Route path="/product/:id" element={<ProductId />} />
 				<Route path="/users/:id" element={<UserById />} />
 				<Route path="/" element={<Home loggedUser={user} />} />
+				
 				<Route element={<ProtectedRoute user={user} />}>
-					<Route
-						path="/editProduct/:productId"
-						element={<EditProduct user={user} />}
-					/>
+					<Route path="/editProduct/:productId" element={<EditProduct user={user} />} />
 				</Route>
 
 				<Route path="*" element={<NoResults />} />
