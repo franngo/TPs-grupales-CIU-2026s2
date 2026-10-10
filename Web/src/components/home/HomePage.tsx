@@ -1,10 +1,14 @@
+{/*
 import type { Usuario } from "../../services/typesData/types.tsx";
+import type { Product } from "../../services/typesData/types.tsx";
+*/}
+import type { Usuario } from "../../types/types";
+import type { Product } from "../../types/types";
 import "./HomePage.css";
 import { useEffect, useState } from "react";
 import { getProducts } from "../../services/api/product.service.ts";
-import type { Product } from "../../services/typesData/types.tsx"; /* preguntar... */
 import Error from "../Error/Error.tsx";
-import Loading from "../Loading/Loading.tsx";
+import Loading from "../loading/Loading.tsx";
 import Pagination from "../pagination/Pagination.tsx";
 import ProductGrid from "../product-grid/ProductGrid.tsx";
 
