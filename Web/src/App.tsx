@@ -20,6 +20,7 @@ import Home from "./components/home/HomePage";
 import Navbar from "./components/navbar/Navbar";
 import { getUser } from "./services/api/user.service";
 import { getToken } from "./services/storage";
+import Loading from "./components/loading/Loading";
 
 const App = () => {
 	const [user, setUser] = useState<Usuario | null>(null);
@@ -46,9 +47,7 @@ const App = () => {
 
   if (isLoadingSession) {
     return (
-      <div className="flex h-screen items-center justify-center">
-        <p>Verificando sesión...</p>
-      </div>
+      <Loading/> 
     );
   }
 

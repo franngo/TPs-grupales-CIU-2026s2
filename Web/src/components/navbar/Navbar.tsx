@@ -24,7 +24,7 @@ const Navbar = ({ user, setUser }: Props) => {
 
 	const handleSearchRedirect = () => {
 		if (searchTerm.trim() === "") return;
-		navigate(`/search?q=${encodeURIComponent(searchTerm.trim())}&page=0`);
+		navigate(`/search?q=${encodeURIComponent(searchTerm.trim())}`);
 	};
 
 	const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {

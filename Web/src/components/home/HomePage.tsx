@@ -8,7 +8,7 @@ import "./HomePage.css";
 import { useEffect, useState } from "react";
 import { getProducts } from "../../services/api/product.service.ts";
 import Error from "../Error/Error.tsx";
-import Loading from "../Loading/Loading.tsx";
+import Loading from "../loading/Loading.tsx";
 import Pagination from "../pagination/Pagination.tsx";
 import ProductGrid from "../product-grid/ProductGrid.tsx";
 
