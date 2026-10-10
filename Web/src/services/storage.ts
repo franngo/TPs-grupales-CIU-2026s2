@@ -1,13 +1,13 @@
-const TOKEN_KEY = 'auth-token-ml';
+export const TOKEN_KEY = "auth-token-ml";
 
 export const getToken = (): string | null => {
-    return localStorage.getItem(TOKEN_KEY);
+	return localStorage.getItem(TOKEN_KEY);
 };
 
 export const setToken = (token: string): void => {
-    localStorage.setItem(TOKEN_KEY, token);
+	localStorage.setItem(TOKEN_KEY, token);
 };
 
 export const removeToken = (): void => {
-    localStorage.removeItem(TOKEN_KEY);
+	localStorage.removeItem(TOKEN_KEY);
 };
