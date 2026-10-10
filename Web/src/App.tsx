@@ -26,8 +26,8 @@ const App = () => {
 	const [user, setUser] = useState<Usuario | null>(null);
 	const tokenUser = getToken();
 	const [error, setError] = useState<string | null>(null);
-  const [isLoadingSession, setIsLoadingSession] = useState(true); //para que no revise primero si sos apto para rutas protegidas ANTES de hacer getUser
-
+    const [isLoadingSession, setIsLoadingSession] = useState(true); 
+	
 	useEffect(() => {
 		if (tokenUser) {
 			getUser()

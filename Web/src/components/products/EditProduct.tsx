@@ -46,8 +46,8 @@ const EditProduct = ({ user }: EditProductProps) => {
 					getCategories(),
 				]);
 
-				const p = productResponse.data;
-
+			    const p = productResponse.data;
+				
 				if (p?.owner?.id !== user?.id) {
 					toast.error("No tenés permisos para editar este producto.");
 					navigate("/login");

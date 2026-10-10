@@ -30,7 +30,7 @@ const Login = ({ user, setUser }: Props) => {
 	const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
 		e.preventDefault();
 
-		const result = loginSchema.safeParse({ email, password });
+	 	const result = loginSchema.safeParse({ email, password });
 
 		/*REVISAR */
 
@@ -55,10 +55,9 @@ const Login = ({ user, setUser }: Props) => {
 
 		try {
 			const response = await login(result.data);
-		
-
+			
 			const userLogueado = await getUser();
-			// 3. Actualizamos el estado global en App.tsx
+		
 			setUser(userLogueado);
 
 			// 4. Redirigimos al Home

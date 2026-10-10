@@ -37,7 +37,7 @@ const Home = ({ loggedUser }: Props) => {
 			});
 	}, [currentPage]);
 
-	console.log("guarde todo", products);
+	
 
 	const handleNextPage = () => {
 		if (currentPage < amountOfPages) {
