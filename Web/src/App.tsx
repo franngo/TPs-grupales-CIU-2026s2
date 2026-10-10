@@ -47,7 +47,7 @@ const App = () => {
 				<Route path="/login" element={<Login user={user} setUser={setUser} />} />
         {/* /register */}
 
-        <Route path="/users/:id" element={<UserProfile />} /> {/*¿Se podrá usar el mismo UserProfile para ambos casos o dos separados?*/}
+        <Route path="/users/:id" element={<UserProfile user={user} />} /> {/*¿Se podrá usar el mismo UserProfile para ambos casos o dos separados?*/}
 
         <Route path="/product/:id" element={<ProductId />} /> {/* como NO dueño del producto */}
         {/* /product/:id pero como dueño del producto */}
@@ -66,7 +66,7 @@ const App = () => {
 
           <Route path="/purchase" element={<Purchase />} />{/*De Franco*/} {/*en el figma no sale "requiere un usuario", pero el método de la API sí requiere de autenticación*/}
 
-          <Route path="/user" element={<UserProfile />} /> {/*¿Se podrá usar el mismo UserProfile para ambos casos o dos separados?*/}
+          <Route path="/user" element={<UserProfile user={user} />} /> {/*¿Se podrá usar el mismo UserProfile para ambos casos o dos separados?*/}
 				</Route>
 
 				<Route path="*" element={<NoResults />} />
