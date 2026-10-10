@@ -79,7 +79,7 @@ const Navbar = ({ user, setUser }: Props) => {
 
 				{user ? (
 					<>
-						<TextButton onClick={() => handleRedirect("/users")}>
+						<TextButton onClick={() => handleRedirect("/user")}>
 							{user.name}
 						</TextButton>
 

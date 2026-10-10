@@ -63,6 +63,7 @@ const Login = ({ user, setUser }: Props) => {
 
 			// 4. Redirigimos al Home
 			navigate("/");
+			
 		} catch (error) {
 			console.error("Error al iniciar sesión:", error);
 			toast.error("Credenciales inválidas, verificá tus datos.");

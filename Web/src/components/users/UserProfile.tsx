@@ -23,24 +23,16 @@ const UserProfile = ({user} : UserProfileProps) => {
             try {
                 setIsLoading(true);
 
-                const perfilRecuperado = esPerfilPropio ? getUser() : getUserById(id!);
+                const perfilRecuperado = await (esPerfilPropio ? getUser() : getUserById(id!));
 
-                perfilRecuperado
-                    .then((usuario : Usuario) => {setProfile(usuario)})
-                    .catch((err) => setError(err.message));
-
-                
-                
-            } catch (e) {
-                setError(e);
+                setProfile(perfilRecuperado);                
+            } catch (err) {
+                setError(err.message);
             } finally {
                 setIsLoading(false);
             }
         }
 
-        //fetch
-        //cuando se obtienen los datos, se hace uso del setter, setDatos, lo que va a causar que se re-renderize el componente
-        //se setea cargando en false con setCargando
         fetchUser();
     }, [id, esPerfilPropio]); //para cubrir el caso de que estoy en un perfil de usuario y le doy a "mi perfil" en el navbar, lo cual hace que id y esPerfilPropio cambien, por lo que deberíamos volver a ejecutar el efecto.
 
@@ -50,7 +42,7 @@ const UserProfile = ({user} : UserProfileProps) => {
   //renderizado principal cuando los datos estén listos.
 
 
-	return <h1>Está en construcción el perfil del usuario</h1>;
+  return <h1>Está en construcción el perfil del usuario</h1>;
 };
 
 export default UserProfile;

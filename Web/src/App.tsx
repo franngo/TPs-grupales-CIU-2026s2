@@ -25,6 +25,7 @@ const App = () => {
 	const [user, setUser] = useState<Usuario | null>(null);
 	const tokenUser = getToken();
 	const [error, setError] = useState<string | null>(null);
+  const [isLoadingSession, setIsLoadingSession] = useState(true); //para que no revise primero si sos apto para rutas protegidas ANTES de hacer getUser
 
 	useEffect(() => {
 		if (tokenUser) {
@@ -34,9 +35,20 @@ const App = () => {
 				})
 				.catch((e) => {
 					setError(e);
-				});
+				})
+        .finally(() => {
+          setIsLoadingSession(false);
+        });
 		}
 	}, []);
+
+  if (isLoadingSession) {
+    return (
+      <div className="flex h-screen items-center justify-center">
+        <p>Verificando sesión...</p>
+      </div>
+    );
+  }
 
 	return (
 		<>
