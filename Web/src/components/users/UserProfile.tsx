@@ -19,9 +19,29 @@ const UserProfile = ({user} : UserProfileProps) => {
     const [profile, setProfile] = useState<Usuario | null>(null);
 
     useEffect(() => {
+        const fetchUser = async () => {
+            try {
+                setIsLoading(true);
+
+                const perfilRecuperado = esPerfilPropio ? getUser() : getUserById(id!);
+
+                perfilRecuperado
+                    .then((usuario : Usuario) => {setProfile(usuario)})
+                    .catch((err) => setError(err.message));
+
+                
+                
+            } catch (e) {
+                setError(e);
+            } finally {
+                setIsLoading(false);
+            }
+        }
+
         //fetch
         //cuando se obtienen los datos, se hace uso del setter, setDatos, lo que va a causar que se re-renderize el componente
         //se setea cargando en false con setCargando
+        fetchUser();
     }, [id, esPerfilPropio]); //para cubrir el caso de que estoy en un perfil de usuario y le doy a "mi perfil" en el navbar, lo cual hace que id y esPerfilPropio cambien, por lo que deberíamos volver a ejecutar el efecto.
 
   if (isLoading) return <p>Cargando usuarios...</p>;
