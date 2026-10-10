@@ -12,6 +12,9 @@ import {
 	ProtectedRoute,
 	Search,
 	UserById,
+	Register,
+	Cart,
+	NewProduct
 } from "./components";
 import Home from "./components/home/HomePage";
 import Navbar from "./components/navbar/Navbar";
@@ -43,6 +46,7 @@ const App = () => {
 					path="/login"
 					element={<Login user={user} setUser={setUser} />}
 				/>
+				<Route path= "register" element={<Register />} />
 				<Route path="/search" element={<Search user={user} />} />
 				<Route
 					path="/categories/:id"
@@ -51,11 +55,13 @@ const App = () => {
 				<Route path="/product/:id" element={<ProductId />} />
 				<Route path="/users/:id" element={<UserById />} />
 				<Route path="/" element={<Home loggedUser={user} />} />
+				<Route path="/cart" element= {<Cart /> } />
 				<Route element={<ProtectedRoute user={user} />}>
 					<Route
 						path="/editProduct/:productId"
 						element={<EditProduct user={user} />}
 					/>
+					<Route path="/newProduct" element={<NewProduct />}/>
 				</Route>
 
 				<Route path="*" element={<NoResults />} />

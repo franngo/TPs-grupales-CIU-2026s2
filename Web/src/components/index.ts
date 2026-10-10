@@ -6,3 +6,6 @@ export { default as ProductId } from "./products/ProductId";
 export { default as ProtectedRoute } from "./protected-route/ProtectedRoute";
 export { default as Search } from "./search/Search";
 export { default as UserById } from "./users/UserById";
+export { default as Register } from "./register/Register";
+export { default as Cart } from "./cart/Cart";
+export { default as NewProduct } from "./products/NewProduct";
