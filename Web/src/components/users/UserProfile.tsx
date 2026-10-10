@@ -14,6 +14,11 @@ const UserProfile = ({user} : UserProfileProps) => {
     {/*También chequeamos el caso borde de si se accedió mediante la otra url pero al perfil del propio usuario loggeado.*/}
     const esPerfilPropio = !id || id===user.id;
 
+    const [isLoading, setIsLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
+
+    
+
 	return <h1>Está en construcción el perfil del usuario</h1>;
 };
 
