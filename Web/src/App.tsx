@@ -39,7 +39,9 @@ const App = () => {
         .finally(() => {
           setIsLoadingSession(false);
         });
-		}
+		} else {
+      setIsLoadingSession(false);
+    }
 	}, []);
 
   if (isLoadingSession) {

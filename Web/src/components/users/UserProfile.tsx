@@ -38,11 +38,8 @@ const UserProfile = ({user} : UserProfileProps) => {
 
   if (isLoading) return <p>Cargando usuarios...</p>;
   if (error) return <p>Error: {error}</p>;
-  
-  //renderizado principal cuando los datos estén listos.
 
-
-  return <h1>Está en construcción el perfil del usuario</h1>;
+  return <h1>{profile.name}</h1>;
 };
 
 export default UserProfile;
