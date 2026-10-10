@@ -55,8 +55,8 @@ const App = () => {
 	return (
     <BrowserRouter>
 		<>
-			<Navbar user={user} setUser={setUser} />
-			<Routes>
+		<Navbar user={user} setUser={setUser} />
+		<Routes>
         <Route path="/" element={<Home loggedUser={user} />} />
 
 				<Route path="/login" element={<Login user={user} setUser={setUser} />} />
@@ -70,32 +70,32 @@ const App = () => {
 
         {/* /cart */}
 
-				<Route path="/search" element={<Search user={user} />} />
+		<Route path="/search" element={<Search user={user} />} />
 
         <Route path="/categories" element={<Categories />} /> {/*De Franco*/}
-				<Route path="/categories/:id" element={<CategoriesById user={user} />} />
+		<Route path="/categories/:id" element={<CategoriesById user={user} />} />
 
         {/*Rutas protegidas*/}
         <Route element={<ProtectedRoute user={user} />}>
-					<Route path="/editProduct/:productId" element={<EditProduct user={user} />} />
+			<Route path="/editProduct/:productId" element={<EditProduct user={user} />} />
 
-          <Route path="/purchase" element={<Purchase />} />{/*De Franco*/} {/*en el figma no sale "requiere un usuario", pero el método de la API sí requiere de autenticación*/}
+			<Route path="/purchase" element={<Purchase />} />{/*De Franco*/} {/*en el figma no sale "requiere un usuario", pero el método de la API sí requiere de autenticación*/}
 
-          <Route path="/user" element={<UserProfile user={user} />} /> {/*¿Se podrá usar el mismo UserProfile para ambos casos o dos separados?*/}
-				</Route>
+			<Route path="/user" element={<UserProfile user={user} />} /> {/*¿Se podrá usar el mismo UserProfile para ambos casos o dos separados?*/}
+		</Route>
 
-				<Route path="*" element={<NoResults />} />
-			</Routes>
+		<Route path="*" element={<NoResults />} />
+		</Routes>
 
-			<ToastContainer
-				position="bottom-right"
-				autoClose={3000}
-				hideProgressBar={false}
-				newestOnTop={false}
-				closeOnClick
-				pauseOnHover
-				theme="light"
-			/>
+		<ToastContainer
+			position="bottom-right"
+			autoClose={3000}
+			hideProgressBar={false}
+			newestOnTop={false}
+			closeOnClick
+			pauseOnHover
+			theme="light"
+		/>
 		</>
     </BrowserRouter>
 	);
