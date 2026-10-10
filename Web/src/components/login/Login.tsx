@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import type { LoginFormValues } from "../../form/login.schema";
 import { loginSchema } from "../../form/login.schema";
-import type { Usuario } from "../../services/typesData/types"; // Asegúrate de tener tu tipo de usuario
+{/* import type { Usuario } from "../../services/typesData/types"; */}
+import type { Usuario } from "../../types/types";
 import "./Login.css";
 import { toast } from "react-toastify";
 import { login } from "../../services/api/auth.service";
