@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import type { Usuario, SimpleUser } from "../../types/types";
+import { useEffect, useState } from 'react';
+import { useParams, Link } from 'react-router-dom';
+import type { Usuario, SimpleUser, SimpleProduct } from "../../types/types";
 import { getUser, getUserById } from '../../services/api/user.service';
+import ProductGrid from '../product-grid/ProductGrid';
 
 interface UserProfileProps {
   user: Usuario | null;
