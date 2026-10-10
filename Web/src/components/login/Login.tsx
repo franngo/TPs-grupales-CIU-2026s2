@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate } from "react-router-dom";
 import type { LoginFormValues } from "../../form/login.schema";
 import { loginSchema } from "../../form/login.schema";
 {/* import type { Usuario } from "../../services/typesData/types"; */}
@@ -63,7 +63,7 @@ const Login = ({ user, setUser }: Props) => {
 
 			// 4. Redirigimos al Home
 			navigate("/");
-			
+
 		} catch (error) {
 			console.error("Error al iniciar sesión:", error);
 			toast.error("Credenciales inválidas, verificá tus datos.");

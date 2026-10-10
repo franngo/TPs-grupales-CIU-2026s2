@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Route, Routes } from "react-router";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 {/* import type { Usuario } from "./services/typesData/types"; */}
 import type { Usuario } from "./types/types";
@@ -53,6 +53,7 @@ const App = () => {
   }
 
 	return (
+    <BrowserRouter>
 		<>
 			<Navbar user={user} setUser={setUser} />
 			<Routes>
@@ -96,6 +97,7 @@ const App = () => {
 				theme="light"
 			/>
 		</>
+    </BrowserRouter>
 	);
 };
 

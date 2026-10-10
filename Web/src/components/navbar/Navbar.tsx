@@ -1,6 +1,6 @@
 import "./Navbar.css";
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate } from "react-router-dom";
 {/* import type { Usuario } from "../../services/typesData/types"; */}
 import type { Usuario } from "../../types/types";
 import TextButton from "../button/TextButton";
