@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, useSearchParams } from "react-router";
+import { useParams, useSearchParams } from "react-router-dom";
 import {
 	getCategories,
 	getCategoriesById,
@@ -43,11 +43,12 @@ const CategoriesById = ({ user }: CategoriesByIdProps) => {
 
 		fetchCategoryName();
 	}, [id]);
-
+    
 	useEffect(() => {
 		if (!id) return;
-
+         
 		const fetchCategoryData = async () => {
+	
 			setIsLoading(true);
 			try {
 				const response = await getCategoriesById(id, currentPage);

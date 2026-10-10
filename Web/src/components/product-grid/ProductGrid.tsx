@@ -1,9 +1,9 @@
-import type { Product, Usuario } from "../../types/types";
+import type { Product, SimpleProduct, Usuario } from "../../types/types";
 import ProductCard from "../product-card/ProductCard";
 import "./ProductGrid.css";
 
 interface ProductGridProps {
-	products: Product[];
+	products: Product[] | SimpleProduct[];
 	user: Usuario | null;
 }
 

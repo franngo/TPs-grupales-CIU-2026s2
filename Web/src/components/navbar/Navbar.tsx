@@ -1,7 +1,8 @@
 import "./Navbar.css";
 import { useState } from "react";
-import { useNavigate } from "react-router";
-import type { Usuario } from "../../services/typesData/types";
+import { useNavigate } from "react-router-dom";
+{/* import type { Usuario } from "../../services/typesData/types"; */}
+import type { Usuario } from "../../types/types";
 import TextButton from "../button/TextButton";
 
 type Props = {
@@ -23,7 +24,7 @@ const Navbar = ({ user, setUser }: Props) => {
 
 	const handleSearchRedirect = () => {
 		if (searchTerm.trim() === "") return;
-		navigate(`/search?q=${encodeURIComponent(searchTerm.trim())}&page=0`);
+		navigate(`/search?q=${encodeURIComponent(searchTerm.trim())}`);
 	};
 
 	const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -78,7 +79,7 @@ const Navbar = ({ user, setUser }: Props) => {
 
 				{user ? (
 					<>
-						<TextButton onClick={() => handleRedirect("/users")}>
+						<TextButton onClick={() => handleRedirect("/user")}>
 							{user.name}
 						</TextButton>
 

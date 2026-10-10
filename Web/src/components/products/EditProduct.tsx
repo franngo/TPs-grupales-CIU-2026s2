@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router";
+import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import { getCategories } from "../../services/api/categories.service";
 import {
@@ -46,8 +46,8 @@ const EditProduct = ({ user }: EditProductProps) => {
 					getCategories(),
 				]);
 
-				const p = productResponse.data;
-
+			    const p = productResponse.data;
+				
 				if (p?.owner?.id !== user?.id) {
 					toast.error("No tenés permisos para editar este producto.");
 					navigate("/login");
