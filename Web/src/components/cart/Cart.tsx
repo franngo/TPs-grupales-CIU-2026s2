@@ -1,12 +1,15 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import type { CartResponse  } from "../../types/types"
 import { getUserCart,
          updateUserCart,
          deleteProductUserCart
  } from "../../services/api/cart.service";
 
+
 const Cart = () => {
     const [cart, setCart] = useState<CartResponse|null>(null); // es null al principio
+    const navigate = useNavigate();
 
     useEffect(() => {
         const loadCart = async () => {
@@ -53,9 +56,9 @@ const Cart = () => {
         }
     }
     
-    if(!cart) {
-        return <p>Cargando carrito</p>
-         {/* redirigir a /login??*/}
+    if(!cart) {        
+     navigate("/login")
+     return;        
     }
 
     const priceTotal = cart.items.reduce(
