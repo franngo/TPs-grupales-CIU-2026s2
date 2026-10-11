@@ -73,9 +73,12 @@ export interface RegisterBody {
     password : string;
     image : string;
 }
-
+export interface UpdateCartBody {
+	productId: string;
+	amount: number;
+}
 export interface CartItem {
-    product : Product;
+    product : Product ;
     amount : number;
 }
 

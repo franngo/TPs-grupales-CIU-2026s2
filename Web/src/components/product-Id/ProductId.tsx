@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { toast } from "react-toastify";
-import type { Product, Usuario, SimpleProduct } from "../../types/types";
+import type { Product, Usuario, SimpleProduct, UpdateCartBody } from "../../types/types";
 import { getProductById, updateProductLike, getRelatedProducts } from "../../services/api/product.service";
 import ProductGrid from "../product-grid/ProductGrid";
 import Loading from "../loading/Loading";
 import ProductQuestions from "./ProductQuestions";
 import "./ProductId.css";
+import { updateUserCart } from "../../services/api/cart.service";
 
 interface ProductIdProps {
 	user: Usuario | null;
@@ -22,6 +23,7 @@ const ProductId = ({ user }: ProductIdProps) => {
 	const [selectedImage, setSelectedImage] = useState<string>("");
 	const [quantity, setQuantity] = useState<number>(1);
 	const [isFavorite, setIsFavorite] = useState(false);
+    
 
 	useEffect(() => {
 		if (!id) return;
@@ -78,7 +80,26 @@ const ProductId = ({ user }: ProductIdProps) => {
 			navigate("/login");
 			return;
 		}
-		toast.success("Producto agregado al carrito");
+
+       
+        try {
+			// 1. Armamos tu objeto respetando estrictamente la interfaz CartItem
+			const nuevoCarrito: UpdateCartBody = {
+				productId: product.id,
+				amount: quantity
+			};
+
+			// Si tienes que pasar este 'nuevoCarrito' a un Contexto (estado global) 
+			// o alguna otra función del frontend, lo usas aquí.
+            
+			// 2. Ejecutamos el servicio adaptando los datos a lo que pide tu API (UpdateCartBody)
+			await updateUserCart(
+				nuevoCarrito
+			);
+
+			toast.success("Producto agregado al carrito");
+		} catch (error) {
+			console.error("Error al agregar al carrito", error);
 	};
 
 	if (isLoading) return <Loading />;
