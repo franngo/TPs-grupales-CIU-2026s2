@@ -93,14 +93,15 @@ const ProductId = ({ user }: ProductIdProps) => {
 			// o alguna otra función del frontend, lo usas aquí.
             
 			// 2. Ejecutamos el servicio adaptando los datos a lo que pide tu API (UpdateCartBody)
-			await updateUserCart(
+		   updateUserCart(
 				nuevoCarrito
 			);
 
 			toast.success("Producto agregado al carrito");
 		} catch (error) {
 			console.error("Error al agregar al carrito", error);
-	};
+	    };
+    }
 
 	if (isLoading) return <Loading />;
 	if (!product) return <h2>Producto no encontrado</h2>;
