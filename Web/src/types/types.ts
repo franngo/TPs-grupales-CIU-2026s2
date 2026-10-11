@@ -66,6 +66,22 @@ export interface PurchaseBody {
 	expirationDate: string;
 }
 
+export interface RegisterBody {
+    name : string;
+    email : string;
+    password : string;
+    image : string;
+}
+
+export interface CartItem {
+    product : Product;
+    amount : number;
+}
+
+export interface CartResponse {
+    user : Usuario;
+    items : CartItem[];
+}
 export interface PurchaseHistory {
 	items: Item[];
 	payment: Payment;

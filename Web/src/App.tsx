@@ -14,7 +14,14 @@ import {
 	ProtectedRoute,
   Purchase,
 	Search,
+<<<<<<< HEAD
+	UserById,
+	Register,
+	Cart,
+	NewProduct
+=======
 	UserProfile,
+>>>>>>> e9e1654cd357c8ea5b21446c01abf2b9961f050e
 } from "./components";
 import Home from "./components/home/HomePage";
 import Navbar from "./components/navbar/Navbar";
@@ -54,9 +61,35 @@ const App = () => {
 	return (
     <BrowserRouter>
 		<>
+<<<<<<< HEAD
+			<Navbar user={user} setUser={setUser} />
+			<Routes>
+				<Route
+					path="/login"
+					element={<Login user={user} setUser={setUser} />}
+				/>
+				<Route path= "register" element={<Register />} />
+				<Route path="/search" element={<Search user={user} />} />
+				<Route
+					path="/categories/:id"
+					element={<CategoriesById user={user} />}
+				/>
+				<Route path="/product/:id" element={<ProductId />} />
+				<Route path="/users/:id" element={<UserById />} />
+				<Route path="/" element={<Home loggedUser={user} />} />
+				<Route path="/cart" element= {<Cart /> } />
+				<Route element={<ProtectedRoute user={user} />}>
+					<Route
+						path="/editProduct/:productId"
+						element={<EditProduct user={user} />}
+					/>
+					<Route path="/newProduct" element={<NewProduct />}/>
+				</Route>
+=======
 		<Navbar user={user} setUser={setUser} />
 		<Routes>
         <Route path="/" element={<Home loggedUser={user} />} />
+>>>>>>> e9e1654cd357c8ea5b21446c01abf2b9961f050e
 
 				<Route path="/login" element={<Login user={user} setUser={setUser} />} />
         {/* /register */}

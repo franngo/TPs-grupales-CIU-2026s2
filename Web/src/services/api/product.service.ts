@@ -6,8 +6,26 @@ import { getToken } from "../storage";
 
 const url = API_URL;
 
+export const getProducts = async (page: number) => {
+	const response = await Axios.get(`${url}/products`, { params: { page } });
+	console.log("response", response.data);
+	return response.data;
+};
+
+export const createProduct = (product: ProductBody) => {
+	return Axios.post(`${url}/products`, product, {
+		headers: { Authorization: getToken() },
+	});
+};
+
 export const getProductById = (productId: string) => {
 	return Axios.get(`${url}/products/${productId}`);
+};
+
+export const updateProduct = (productId: string, product: ProductBody) => {
+	return Axios.put(`${url}/products/${productId}`, product, {
+		headers: { Authorization: getToken() },
+	});
 };
 
 export const editProduct = (productId: string, productData: DraftProduct) => {
@@ -34,26 +52,3 @@ export const updateProductLike = (productId: string) => {
 	);
 };
 
-export const createProduct = (product: ProductBody) => {
-	return Axios.post(`${url}`, product, {
-		headers: { Authorization: getToken() },
-	});
-};
-
-export const updateProduct = (productId: string, product: ProductBody) => {
-	return Axios.put(`${url}/${productId}`, product, {
-		headers: { Authorization: getToken() },
-	});
-};
-
-export const getProducts = async (page: number) => {
-	const response = await Axios.get(`${url}/products`, { params: { page } });
-	console.log("response", response.data);
-	return response.data;
-};
-
-/*
-export const getProducts = (page: number) => {
-    // const pageI = page ? page : 1;
-    return Axios.get(`${url}`, { params: { page} });
-};*/
