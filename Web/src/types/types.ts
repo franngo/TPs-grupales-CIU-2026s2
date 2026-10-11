@@ -36,16 +36,17 @@ export interface Payment {
 	cardNumber: string;
 }
 
-export interface Product { //listo
-	id: string;
-	title: string;
-	description?: string;
-	price: number;
-	images?: string[];
-	category?: Category;
-	shipping?: Shipping;
-	owner?: SimpleUser;
-	questions?: Question[];
+export interface Product {
+    id: string;
+    title: string;
+    description?: string;
+    price: number;
+    images?: string[];
+    category?: Category;
+    shipping?: Shipping;
+    owner?: SimpleUser;
+    questions?: Question[];
+    characteristics?: Characteristic[]; 
 }
 
 export interface ProductBody {
