@@ -18,7 +18,6 @@ const ProductQuestions = ({ productId, user, isOwner, initialQuestions = [] }: P
 	const [newQuestion, setNewQuestion] = useState("");
 	const [replyText, setReplyText] = useState<{ [key: string]: string }>({});
 
-	// Si las preguntas iniciales cambian (ej. se recarga el producto), actualizamos el estado
 	useEffect(() => {
 		setQuestions(initialQuestions);
 	}, [initialQuestions]);
@@ -31,10 +30,9 @@ const ProductQuestions = ({ productId, user, isOwner, initialQuestions = [] }: P
 		if (!newQuestion.trim()) return;
 
 		try {
-			const response = await askQuestion(productId, newQuestion);
-			// Como el backend devuelve el ProductDTO actualizado, extraemos las preguntas de ahí
-			if (response.data && response.data.questions) {
-				setQuestions(response.data.questions);
+			const res = await askQuestion(productId, newQuestion);
+			if (res.data && res.data.questions) {
+				setQuestions(res.data.questions);
 			}
 			toast.success("Pregunta enviada exitosamente");
 			setNewQuestion("");
@@ -45,16 +43,23 @@ const ProductQuestions = ({ productId, user, isOwner, initialQuestions = [] }: P
 	};
 
 	const handleReply = async (questionId: string) => {
-		const answer = replyText[questionId];
-		if (!answer || !answer.trim()) return;
+		const textResponse = replyText[questionId];
+		if (!textResponse || !textResponse.trim()) return;
 
 		try {
-			const response = await answerQuestion(productId, questionId, answer);
-			// Actualizamos la lista con el ProductDTO devuelto
-			if (response.data && response.data.questions) {
-				setQuestions(response.data.questions);
-			}
+			// Enviamos la petición al backend
+			await answerQuestion(productId, questionId, textResponse);
+			
+			// Forzamos la actualización manual del estado para que React redibuje la vista al instante
+			setQuestions((prevQuestions) =>
+				prevQuestions.map((q) =>
+					q.id === questionId ? { ...q, response: textResponse } : q
+				)
+			);
+
 			toast.success("Respuesta enviada");
+			
+			// Limpiamos el input de respuesta
 			setReplyText((prev) => ({ ...prev, [questionId]: "" }));
 		} catch (error) {
 			console.error(error);
@@ -89,9 +94,10 @@ const ProductQuestions = ({ productId, user, isOwner, initialQuestions = [] }: P
 						<div key={q.id} className="question-item">
 							<p className="q-text">{q.text}</p>
 							
-							{q.answer ? (
+							{/* Verificamos de forma estricta que haya un texto real en la respuesta */}
+							{q.response && q.response.trim() !== "" ? (
 								<div className="a-text">
-									<span className="reply-icon">↳</span> {q.answer}
+									<span className="reply-icon">↳</span> {q.response}
 								</div>
 							) : (
 								isOwner && (
