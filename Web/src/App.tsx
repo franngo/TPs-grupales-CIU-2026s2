@@ -66,17 +66,18 @@ const App = () => {
                 <Route path="/search" element={<Search user={user} />} />
                 <Route path="/categories" element={<Categories />} />
                 <Route path="/categories/:id" element={<CategoriesById user={user} />} />
-                <Route path="/product/:id" element={<ProductId />} />
+                {/*<Route path="/product/:id" element={<ProductId user={user}/>} />*/}
                 <Route path="/users/:id" element={<UserProfile user={user} />} />
-                <Route path="/cart" element={<Cart />} />
-                <Route path="*" element={<NoResults />} />
+                
 
                 <Route element={<ProtectedRoute user={user} />}>
                     <Route path="/editProduct/:productId" element={<EditProduct user={user} />} />
                     <Route path="/newProduct" element={<NewProduct />} />
                     <Route path="/purchase" element={<Purchase />} />
                     <Route path="/user" element={<UserProfile user={user} />} />
+					<Route path="/cart" element={<Cart />} />
                 </Route>               
+            <Route path="*" element={<NoResults />} />
             </Routes>
 
             <ToastContainer
