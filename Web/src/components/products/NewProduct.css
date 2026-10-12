@@ -1,0 +1,214 @@
+/* Contenedor general de la página */
+.new-product-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 90vh;
+    background-color: #ededed;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+
+/* Tarjeta principal estilo panel */
+.new-product-container > form {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 860px;
+    box-sizing: border-box;
+}
+
+/* Título principal */
+.new-product-container h1 {
+    font-size: 26px;
+    font-weight: 500;
+    color: #333333;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+/* Grilla de 2 columnas para los inputs principales */
+.new-product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 30px;
+}
+
+.new-product-grid > div {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Etiquetas generales */
+label {
+    font-size: 14px;
+    color: #333333;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+/* Inputs, textareas y selects */
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    padding: 11px 14px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #333333;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background-color: #fff;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 42px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #3483fa;
+    box-shadow: 0 0 0 2px rgba(52, 131, 250, 0.2);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #aaaaaa;
+}
+
+/* Select específico */
+select {
+    cursor: pointer;
+}
+
+/* Líneas divisorias */
+.new-product-container hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 30px 0;
+}
+
+/* Secciones de Imágenes y Características */
+section {
+    display: flex;
+    flex-direction: column;
+}
+
+section > div {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 6px;
+}
+
+/* Mensajes de estado (cuando no hay elementos) */
+section > p {
+    color: #777777;
+    font-size: 14px;
+    text-align: center;
+    margin: 15px 0 5px 0;
+}
+
+/* Listas de imágenes o características añadidas */
+section > ul {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+section > ul > li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f9f9f9;
+    padding: 10px 15px;
+    border-radius: 4px;
+    border: 1px solid #e8e8e8;
+    font-size: 14px;
+    color: #333;
+}
+
+section > ul > li img {
+    border-radius: 4px;
+    object-fit: cover;
+    max-height: 50px;
+}
+
+/* Botones secundarios (Agregar Imagen / Agregar Característica / Eliminar) */
+section button[type="button"],
+section li button {
+    background-color: #3483fa;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+}
+
+section button[type="button"]:hover,
+section li button:hover {
+    background-color: #2968c8;
+}
+
+/* Botón de eliminar en listas (color rojo sutil o secundario) */
+section li button {
+    background-color: #d93838;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+section li button:hover {
+    background-color: #b52e2e;
+}
+
+/* Botón final "Create" */
+form > button[type="submit"] {
+    display: block;
+    margin-left: auto;
+    margin-right: 0;
+    background-color: #3483fa;
+    color: #ffffff;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+form > button[type="submit"]:hover {
+    background-color: #2968c8;
+}
+
+form > button[type="submit"]:active {
+    background-color: #1f53a0;
+}
+
+/* Responsive para pantallas chicas */
+@media (max-width: 768px) {
+    .new-product-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    section > div {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
