@@ -63,7 +63,7 @@ const Home = ({ loggedUser }: Props) => {
 
 	return (
 		<main className="home-main-container">
-			<div className="home-content-wrapper">
+			<div className="home-content-layout">
 				{isLoading ? (
 					<Loading />
 				) : (
