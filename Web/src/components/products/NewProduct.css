@@ -1,4 +1,4 @@
-/* Contenedor general de la página */
+
 .new-product-container {
     display: flex;
     flex-direction: column;
@@ -10,7 +10,6 @@
     box-sizing: border-box;
 }
 
-/* Tarjeta principal estilo panel */
 .new-product-container > form {
     background: #ffffff;
     padding: 40px;
@@ -21,7 +20,6 @@
     box-sizing: border-box;
 }
 
-/* Título principal */
 .new-product-container h1 {
     font-size: 26px;
     font-weight: 500;
@@ -31,7 +29,6 @@
     margin-bottom: 25px;
 }
 
-/* Grilla de 2 columnas para los inputs principales */
 .new-product-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -43,7 +40,6 @@
     flex-direction: column;
 }
 
-/* Etiquetas generales */
 label {
     font-size: 14px;
     color: #333333;
@@ -51,10 +47,10 @@ label {
     font-weight: 500;
 }
 
-/* Inputs, textareas y selects */
-input[type="text"],
-input[type="number"],
-textarea,
+.new-product-container input[type="text"],
+.new-product-container input[type="number"],
+.new-product-container textarea,
+.new-product-container select,
 select {
     padding: 11px 14px;
     border: 1px solid #cccccc;
@@ -85,19 +81,16 @@ textarea::placeholder {
     color: #aaaaaa;
 }
 
-/* Select específico */
 select {
     cursor: pointer;
 }
 
-/* Líneas divisorias */
 .new-product-container hr {
     border: none;
     border-top: 1px solid #e0e0e0;
     margin: 30px 0;
 }
 
-/* Secciones de Imágenes y Características */
 section {
     display: flex;
     flex-direction: column;
@@ -110,7 +103,6 @@ section > div {
     margin-top: 6px;
 }
 
-/* Mensajes de estado (cuando no hay elementos) */
 section > p {
     color: #777777;
     font-size: 14px;
@@ -118,7 +110,6 @@ section > p {
     margin: 15px 0 5px 0;
 }
 
-/* Listas de imágenes o características añadidas */
 section > ul {
     list-style: none;
     padding: 0;
@@ -146,7 +137,6 @@ section > ul > li img {
     max-height: 50px;
 }
 
-/* Botones secundarios (Agregar Imagen / Agregar Característica / Eliminar) */
 section button[type="button"],
 section li button {
     background-color: #3483fa;
@@ -166,7 +156,6 @@ section li button:hover {
     background-color: #2968c8;
 }
 
-/* Botón de eliminar en listas (color rojo sutil o secundario) */
 section li button {
     background-color: #d93838;
     padding: 6px 12px;
@@ -177,7 +166,6 @@ section li button:hover {
     background-color: #b52e2e;
 }
 
-/* Botón final "Create" */
 form > button[type="submit"] {
     display: block;
     margin-left: auto;
@@ -201,7 +189,6 @@ form > button[type="submit"]:active {
     background-color: #1f53a0;
 }
 
-/* Responsive para pantallas chicas */
 @media (max-width: 768px) {
     .new-product-grid {
         grid-template-columns: 1fr;
