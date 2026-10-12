@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { register } from '../../services/api/register.service';
-import { useNavigate } from 'react-router';
+import { useNavigate } from 'react-router-dom';
+import './Register.css'; 
 
 const Register = () => {
     const native = useNavigate(); 
@@ -8,12 +9,11 @@ const Register = () => {
     const [email,setEmail] = useState('');
     const [password,setPassword] = useState('');
     const [image,setImage] = useState('');
-    const [error,setError] = useState(''); // se puede devolver el mismo error que la api?
+    const [error,setError] = useState('');
 
     const  handleRegister = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-
-        setError('') //
+        setError('')
         try {
             const response = await register({
                 name: name,
@@ -23,8 +23,7 @@ const Register = () => {
             })
 
             console.log('Registro exitoso:', response.data); // para probar si se registro 
-            
-            native('/login') // redireccionar a login?
+            native('/login')
 
         } catch (error) {
             console.error('Error al registrarse:', error);
@@ -33,40 +32,56 @@ const Register = () => {
     };
     
     return (
-        <div className="register">
-            <h1>Register</h1>
-            <form onSubmit={handleRegister}>
-                <label> Name </label>
-                <input 
-                    value = {name}
-                    onChange = {(event) => setName(event.target.value)}
-                />
-
-                <label> Email </label>
-                <input 
-                    value = {email}
-                    onChange = {(event) => setEmail(event.target.value)}
-                />
-
-                <label> Password </label>
-                <input 
-                    type='password'
-                    value = {password}
-                    onChange = {(event) => setPassword(event.target.value)}
-                /> 
-
-                <label> Image </label>
-                <input 
-                    value = {image}
-                    onChange={(event) => setImage(event.target.value)}
-                /> 
-
-                {error && <p>{error}</p>}
-                
-                <button type='submit'>
-                    Create account
-                </button>
-            </form>
+        <div className="register-container">
+            <div className="register-card">
+                <h1>Register</h1>
+                <form onSubmit={handleRegister}>
+                    <div className="input-group">
+                        <label> Name </label>
+                        <input 
+                            type="text"
+                            placeholder="Ej. Juan Pérez"
+                            value = {name}
+                            onChange = {(event) => setName(event.target.value)}
+                            required
+                        />
+                    </div>
+                    <div className="input-group">
+                        <label> Email </label>
+                        <input 
+                            type="email"
+                            placeholder="correo@example.com"
+                            value={email}
+                            onChange = {(event) => setEmail(event.target.value)}
+                            required
+                        />
+                    </div>
+                    <div className="input-group">
+                        <label> Password </label>
+                        <input 
+                            type='password'
+                            placeholder="••••••••"
+                            value = {password}
+                            onChange = {(event) => setPassword(event.target.value)}
+                            required
+                        /> 
+                    </div>
+                    <div className="input-group">
+                        <label> Image </label>
+                        <input 
+                            type="text"
+                            placeholder="https://image.com/juanperez.jpg"
+                            value = {image}
+                            onChange={(event) => setImage(event.target.value)}
+                        /> 
+                    </div>
+                    {error && <p>{error}</p>}
+            
+                    <button type="submit" className="submit-btn">
+                        Create account
+                    </button>
+                </form>
+            </div>
         </div>
     )
 }
