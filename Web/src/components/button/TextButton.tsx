@@ -1,3 +1,5 @@
+import "./TextButton.css"
+
 type Props = {
 	children: React.ReactNode;
 	onClick: () => void;
