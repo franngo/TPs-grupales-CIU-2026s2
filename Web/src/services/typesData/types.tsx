@@ -1,3 +1,5 @@
+//en casi todos los componentes estamos usando el archivo src/types/types.ts ¿Este habría que volarlo?
+
 export type LoginData = {
 	email: string;
 	password: string;
