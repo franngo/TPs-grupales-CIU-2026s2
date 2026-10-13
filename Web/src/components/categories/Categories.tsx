@@ -36,8 +36,9 @@ const Categories = ({user} : CategoriesProps) => {
     
     return (
 		<div className="">
+            <h1>Categories</h1>
 			{categories.map((category) => (
-				<h1>{category.name}</h1>
+				<h1 key={category.id}>{category.name}</h1>
 			))}
 		</div>
     )
