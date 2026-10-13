@@ -1,16 +1,14 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import type { Category, Usuario } from "../../types/types";
 import { getCategories } from "../../services/api/categories.service";
-import Loading from "../loading/Loading";
+import "./Categories.css";
 
 interface CategoriesProps {
 	user: Usuario | null;
 }
 
 const Categories = ({user} : CategoriesProps) => {
-    const navigate = useNavigate();
-
     const [categories, setCategories] = useState<[Category] | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -33,13 +31,25 @@ const Categories = ({user} : CategoriesProps) => {
 
     if (isLoading) return <p>Cargando usuarios...</p>;
     if (error) return <p>Error: {error}</p>;
+
+    // Función auxiliar para transformar el nombre de la categoría al nombre del archivo en assets
+    // Ej: "Home Decoration" -> "home-decoration"
+    const getAssetImagePath = (categoryName: string) => {
+        return `../../../public/categories-icons/${categoryName}.svg`; 
+    };
+
+
     
     return (
-		<div className="">
-            <h1>Categories</h1>
-			{categories.map((category) => (
-				<h1 key={category.id}>{category.name}</h1>
-			))}
+		<div className="categories-container">
+            <h1 className="categories-title">Categories</h1>
+
+            <div className="categories-grid">
+                {categories.map((category) => (
+				    <h1 key={category.id}>{category.name}</h1>
+			    ))}
+            </div>
+			
 		</div>
     )
 };
