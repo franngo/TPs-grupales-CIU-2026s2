@@ -82,7 +82,7 @@ const ProductId = ({ user }: ProductIdProps) => {
 		}
 
 		if(user.id==product.owner.id) {
-			toast.error("El dueño del producto no puede comprar su propio producto.");
+			toast.error("No podés comprar tu propio producto.");
 			return;
 		}
        

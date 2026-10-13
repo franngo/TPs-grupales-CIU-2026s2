@@ -238,7 +238,7 @@ const EditProduct = ({ user }: EditProductProps) => {
 							<input
 								value={newImage}
 								onChange={(e) => setNewImage(e.target.value)}
-								placeholder="Placeholder..."
+								placeholder="Agregá acá la url de tu imagen."
 								className="edit-input"
 							/>
 							<button
