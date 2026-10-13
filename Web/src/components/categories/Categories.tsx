@@ -38,7 +38,36 @@ const Categories = ({user} : CategoriesProps) => {
         return `../../../public/categories-icons/${categoryName}.svg`; 
     };
 
-
+    {/*
+    return (
+        <div className="categories-container">
+            <h1 className="categories-title">Categories</h1>
+            
+            <div className="categories-grid">
+                {categories?.map((category) => (
+                    <Link 
+                        key={category.id} 
+                        to={`/categories/${category.id}`} 
+                        className="category-card"
+                    >
+                        <div className="category-icon-wrapper">
+                            <img 
+                                src={getAssetImagePath(category.name)} 
+                                alt={category.name} 
+                                className="category-icon"
+                                onError={(e) => {
+                                    // Imagen de respaldo por si falla alguna ruta de asset
+                                    (e.target as HTMLElement).style.display = 'none';
+                                }}
+                            />
+                        </div>
+                        <h2 className="category-name">{category.name}</h2>
+                    </Link>
+                ))}
+            </div>
+        </div>
+    );
+        */}
     
     return (
 		<div className="categories-container">
@@ -46,7 +75,12 @@ const Categories = ({user} : CategoriesProps) => {
 
             <div className="categories-grid">
                 {categories.map((category) => (
-				    <h1 key={category.id}>{category.name}</h1>
+                    <Link key={category.id} to={`http://localhost:5173/categories/${category.id}`} className="category-card">
+                        <div className="category-icon-wrapper">
+                            <img  src={getAssetImagePath(category.id)} alt={category.name} className="category-icon" onError={(e) => {(e.target as HTMLElement).style.display = 'none';}}/>
+                        </div>
+                        <h2 className="category-name">{category.name}</h2>
+                    </Link>
 			    ))}
             </div>
 			
