@@ -1,14 +1,23 @@
-import Axios from "axios";
-import { API_URL } from "../config";
+import { AxiosError } from "axios";
+import { ConnectionError } from "../errores/error";
+import axiosInstance from "./axios";
 
-const url = API_URL;
-
-export const getCategories = () => {
-	return Axios.get(`${url}/categories`);
-};
+export const getCategories = async () => {
+	try {
+		const response = await axiosInstance.get("/categories");
+		return response.data;
+	} catch (error) {
+		if (error instanceof AxiosError) {
+			if (["ERR_NETWORK", "ERR_BAD_REQUEST"].includes(error.code ?? "")) {
+				throw new ConnectionError();
+			}
+		}
+		throw error;
+	}
+}
 
 export const getCategoriesById = (categoryId: string, pageId?: number) => {
-	return Axios.get(`${url}/categories/${categoryId}`, {
+	return axiosInstance.get(`/categories/${categoryId}`, {
 		params: {
 			page: pageId,
 		},
