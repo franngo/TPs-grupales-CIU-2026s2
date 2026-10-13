@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
-{/* import type { Usuario } from "./services/typesData/types"; */}
 import type { Usuario } from "./types/types";
 import "react-toastify/dist/ReactToastify.css";
 import {

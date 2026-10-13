@@ -4,11 +4,7 @@ import type { Category, Usuario } from "../../types/types";
 import { getCategories } from "../../services/api/categories.service";
 import "./Categories.css";
 
-interface CategoriesProps {
-	user: Usuario | null;
-}
-
-const Categories = ({user} : CategoriesProps) => {
+const Categories = () => {
     const [categories, setCategories] = useState<[Category] | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -46,7 +42,7 @@ const Categories = ({user} : CategoriesProps) => {
                         <div className="category-icon-wrapper">
                             <img  src={getAssetImagePath(category.id)} alt={category.name} className="category-icon" onError={(e) => {(e.target as HTMLElement).style.display = 'none';}}/>
                         </div>
-                        <h2 className="category-name">{category.name}</h2>
+                        <h2 className="category-name">{category.name.charAt(0).toUpperCase() + category.name.slice(1)}</h2>
                     </Link>
 			    ))}
             </div>
