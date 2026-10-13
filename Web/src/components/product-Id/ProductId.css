@@ -2,7 +2,7 @@
 	max-width: 1200px;
 	margin: 0 auto;
 	padding: 20px;
-	background-color: #f5f5f5; /* Fondo general grisáceo tipo ML */
+	background-color: #f5f5f5;
 	min-height: 100vh;
 }
 
@@ -139,7 +139,7 @@
 
 .installments {
 	font-size: 14px;
-	color: #00a650; /* Color verde típico */
+	color: #00a650; 
 }
 
 .shipping-info, .stock-info {

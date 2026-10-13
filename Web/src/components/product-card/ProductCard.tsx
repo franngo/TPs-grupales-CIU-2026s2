@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { updateProductLike } from "../../services/api/product.service.ts";
-import type { Product, Usuario } from "../../services/typesData/types.tsx";
+import type { Product, Usuario } from "../../types/types";
 import "./ProductCard.css";
 
 interface ProductCardProps {

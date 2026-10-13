@@ -24,7 +24,7 @@ const ProductQuestions = ({ productId, user, isOwner, initialQuestions = [] }: P
 
 	const handleAskQuestion = async () => {
 		if (!user) {
-			toast.info("Debes iniciar sesión para preguntar.");
+			toast.info("Tenés que iniciar sesión para preguntar.");
 			return;
 		}
 		if (!newQuestion.trim()) return;
@@ -47,10 +47,8 @@ const ProductQuestions = ({ productId, user, isOwner, initialQuestions = [] }: P
 		if (!textResponse || !textResponse.trim()) return;
 
 		try {
-			// Enviamos la petición al backend
 			await answerQuestion(productId, questionId, textResponse);
 			
-			// Forzamos la actualización manual del estado para que React redibuje la vista al instante
 			setQuestions((prevQuestions) =>
 				prevQuestions.map((q) =>
 					q.id === questionId ? { ...q, response: textResponse } : q
@@ -59,7 +57,6 @@ const ProductQuestions = ({ productId, user, isOwner, initialQuestions = [] }: P
 
 			toast.success("Respuesta enviada");
 			
-			// Limpiamos el input de respuesta
 			setReplyText((prev) => ({ ...prev, [questionId]: "" }));
 		} catch (error) {
 			console.error(error);
@@ -73,7 +70,7 @@ const ProductQuestions = ({ productId, user, isOwner, initialQuestions = [] }: P
 
 			<div className="ask-box">
 				<textarea
-					placeholder="Escribe tu pregunta..."
+					placeholder="Escribí tu pregunta..."
 					value={newQuestion}
 					onChange={(e) => setNewQuestion(e.target.value)}
 					disabled={!user || isOwner}
@@ -94,7 +91,6 @@ const ProductQuestions = ({ productId, user, isOwner, initialQuestions = [] }: P
 						<div key={q.id} className="question-item">
 							<p className="q-text">{q.text}</p>
 							
-							{/* Verificamos de forma estricta que haya un texto real en la respuesta */}
 							{q.response && q.response.trim() !== "" ? (
 								<div className="a-text">
 									<span className="reply-icon">↳</span> {q.response}

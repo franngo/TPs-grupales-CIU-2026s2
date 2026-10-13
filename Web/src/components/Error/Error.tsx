@@ -3,7 +3,6 @@ import "./Error.css";
 const Error = () => {
 	return (
 		<div className="error-image-container">
-			{/* Apuntas directamente a la ruta absoluta desde la raíz pública */}
 			<img
 				src="/assets/mantenimiento.jpg"
 				alt="Mantenimiento"

@@ -81,18 +81,17 @@ const ProductId = ({ user }: ProductIdProps) => {
 			return;
 		}
 
+		if(user.id==product.owner.id) {
+			toast.error("El dueño del producto no puede comprar su propio producto.");
+			return;
+		}
        
         try {
-			// 1. Armamos tu objeto respetando estrictamente la interfaz CartItem
 			const nuevoCarrito: UpdateCartBody = {
 				productId: product.id,
 				amount: quantity
 			};
 
-			// Si tienes que pasar este 'nuevoCarrito' a un Contexto (estado global) 
-			// o alguna otra función del frontend, lo usas aquí.
-            
-			// 2. Ejecutamos el servicio adaptando los datos a lo que pide tu API (UpdateCartBody)
 		   updateUserCart(
 				nuevoCarrito
 			);
@@ -108,10 +107,8 @@ const ProductId = ({ user }: ProductIdProps) => {
 
 	const isOwner = user?.id === product.owner?.id;
 	
-	// El backend aún no manda el stock en el DTO que me pasaste, así que asumo 1 temporalmente.
 	const productStock = (product as any).stock ?? 1; 
 	
-	// Ahora usamos la propiedad tipada nativamente
 	const productCharacteristics = product.characteristics || [];
 
 	return (
@@ -187,7 +184,6 @@ const ProductId = ({ user }: ProductIdProps) => {
 				</div>
 			</div>
 
-			{/* Renderizado de características directo y tipado */}
 			{productCharacteristics.length > 0 && (
 				<div className="product-section card-box">
 					<h2>Características del producto</h2>

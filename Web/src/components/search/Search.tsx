@@ -39,7 +39,7 @@ const Search = ({ user }: SearchProps) => {
 
 	useEffect(() => {
 		if (query) {
-			document.title = `${query} | MercadoLibre 📦`;
+			document.title = `${query} | MercadoLibre`;
 		}
 
 		return () => {

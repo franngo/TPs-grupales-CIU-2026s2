@@ -1,13 +1,12 @@
 import "./Navbar.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-{/* import type { Usuario } from "../../services/typesData/types"; */}
 import type { Usuario } from "../../types/types";
 import TextButton from "../button/TextButton";
 
 type Props = {
 	user: Usuario | null;
-	setUser: (user: Usuario | null) => void; // Agregamos la función para actualizar el estado global
+	setUser: (user: Usuario | null) => void; // Esta función la usamos para actualizar el estado global
 };
 
 const Navbar = ({ user, setUser }: Props) => {
@@ -33,7 +32,6 @@ const Navbar = ({ user, setUser }: Props) => {
 		}
 	};
 
-	// Nueva función para manejar el cierre de sesión
 	const handleLogout = () => {
 		localStorage.removeItem("auth-token-ml");
 		localStorage.removeItem("user");
@@ -90,7 +88,6 @@ const Navbar = ({ user, setUser }: Props) => {
 							alt="Carrito"
 						/>
 
-						{/* Agregamos el botón de cerrar sesión reutilizando tu componente TextButton */}
 						<TextButton onClick={handleLogout}>Salir</TextButton>
 					</>
 				) : (
