@@ -23,7 +23,7 @@ const Register = () => {
             })
 
             console.log('Registro exitoso:', response.data); // para probar si se registro 
-            native('/login')
+            native('/')
 
         } catch (error) {
             console.error('Error al registrarse:', error);
