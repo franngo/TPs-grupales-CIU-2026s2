@@ -11,9 +11,9 @@
   margin-bottom: 24px;
 }
 
-.categories-grid {
+.categories-container .categories-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -51,7 +51,6 @@
   height: 100%;
   object-fit: contain;
   /* Filtro para hacer las categorías azules??? o con las imágenes negras ya estamos bien*/
-  filter: blue;
 }
 
 .category-name {

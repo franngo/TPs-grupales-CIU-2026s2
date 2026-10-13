@@ -32,8 +32,6 @@ const Categories = ({user} : CategoriesProps) => {
     if (isLoading) return <p>Cargando usuarios...</p>;
     if (error) return <p>Error: {error}</p>;
 
-    // Función auxiliar para transformar el nombre de la categoría al nombre del archivo en assets
-    // Ej: "Home Decoration" -> "home-decoration"
     const getAssetImagePath = (categoryName: string) => {
         return `../../../public/categories-icons/${categoryName}.svg`; 
     };
