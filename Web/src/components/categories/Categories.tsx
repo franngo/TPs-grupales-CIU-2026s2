@@ -37,37 +37,6 @@ const Categories = ({user} : CategoriesProps) => {
     const getAssetImagePath = (categoryName: string) => {
         return `../../../public/categories-icons/${categoryName}.svg`; 
     };
-
-    {/*
-    return (
-        <div className="categories-container">
-            <h1 className="categories-title">Categories</h1>
-            
-            <div className="categories-grid">
-                {categories?.map((category) => (
-                    <Link 
-                        key={category.id} 
-                        to={`/categories/${category.id}`} 
-                        className="category-card"
-                    >
-                        <div className="category-icon-wrapper">
-                            <img 
-                                src={getAssetImagePath(category.name)} 
-                                alt={category.name} 
-                                className="category-icon"
-                                onError={(e) => {
-                                    // Imagen de respaldo por si falla alguna ruta de asset
-                                    (e.target as HTMLElement).style.display = 'none';
-                                }}
-                            />
-                        </div>
-                        <h2 className="category-name">{category.name}</h2>
-                    </Link>
-                ))}
-            </div>
-        </div>
-    );
-        */}
     
     return (
 		<div className="categories-container">

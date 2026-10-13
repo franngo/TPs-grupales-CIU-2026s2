@@ -51,6 +51,7 @@
   height: 100%;
   object-fit: contain;
   /* Filtro para hacer las categorías azules??? o con las imágenes negras ya estamos bien*/
+  filter: blue;
 }
 
 .category-name {
