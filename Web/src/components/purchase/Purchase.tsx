@@ -4,19 +4,36 @@ import { toast } from "react-toastify";
 import { purchase } from "../../services/api/purchase.service";
 import type { PurchaseFormValues } from "../../form/purchase.schema";
 import { purchaseSchema } from "../../form/purchase.schema";
+import CartSummary from "../cart/CartSummary";
+import type { CartResponse } from "../../types/types";
+import { getUserCart } from "../../services/api/cart.service";
 
 const Purchase = () => {
     const navigate = useNavigate();
-
-	useEffect(() => {
-
-	}, []);
+    const [isLoading, setIsLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
 
 	const [cardNumber, setCardNumber] = useState("");
 	const [name, setName] = useState("");
     const [cvv, setCvv] = useState("");
     const [expirationDate, setExpirationDate] = useState("");
 	const [errors, setErrors] = useState<Partial<PurchaseFormValues>>({});
+
+    const [cart, setCart] = useState<CartResponse | null>(null);
+
+    useEffect(() => {
+        const loadCart = async () => {
+            try {
+                const response = await getUserCart();
+                setCart(response.data);
+            } catch (error) {
+                console.error("Error al obtener el carrito", error);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+        loadCart();
+    }, []);
 
 	const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
 		e.preventDefault();
@@ -54,60 +71,84 @@ const Purchase = () => {
 		}
 	};
 
+    if (isLoading) return <p>Cargando usuarios...</p>;
+    if (error) return <p>Error: {error}</p>;
+    if (!cart) return <div className="cart-loading">Error al cargar el carrito.</div>;
+
+    const isEmpty = cart.items.length === 0;
+    const priceTotal = cart.items.reduce((total, item) => total + item.product.price * item.amount, 0);
+    const shippingTotal = cart.items.reduce((total, item) => total + (item.product.shipping?.price ?? 0), 0);
+    const total = priceTotal + shippingTotal;
+
     return (
-		<div className="login-container">
-			<h3>Elegí cómo pagar</h3>
+        <div>
 
-			<form onSubmit={handleSubmit} className="login-form">
-				<div className="form-group">
-					<label>Número de tarjeta</label>
-					<input
-						type="cardNumber"
-						placeholder="Escriba su número de tarjeta"
-						value={cardNumber}
-						onChange={(e) => setCardNumber(e.target.value)}
-					/>
-					{errors.cardNumber && <span className="error-text">{errors.cardNumber}</span>}
-				</div>
+            <div className="login-container">
+                <h3>Elegí cómo pagar</h3>
 
-                <div className="form-group">
-					<label>Nombre</label>
-					<input
-						type="name"
-						placeholder="Escriba su nombre"
-						value={name}
-						onChange={(e) => setName(e.target.value)}
-					/>
-					{errors.name && <span className="error-text">{errors.name}</span>}
-				</div>
+                <form onSubmit={handleSubmit} className="login-form">
+                    <div className="form-group">
+                        <label>Número de tarjeta</label>
+                        <input
+                            type="cardNumber"
+                            placeholder="Escriba su número de tarjeta"
+                            value={cardNumber}
+                            onChange={(e) => setCardNumber(e.target.value)}
+                        />
+                        {errors.cardNumber && <span className="error-text">{errors.cardNumber}</span>}
+                    </div>
 
-                <div className="form-group">
-					<label>CVV de la tarjeta</label>
-					<input
-						type="cvv"
-						placeholder="Escriba el CVV de su tarjeta"
-						value={cvv}
-						onChange={(e) => setCvv(e.target.value)}
-					/>
-					{errors.cvv && <span className="error-text">{errors.cvv}</span>}
-				</div>
+                    <div className="form-group">
+                        <label>Nombre</label>
+                        <input
+                            type="name"
+                            placeholder="Escriba su nombre"
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                        />
+                        {errors.name && <span className="error-text">{errors.name}</span>}
+                    </div>
 
-                <div className="form-group">
-					<label>Fecha de expiración de la tarjeta</label>
-					<input
-						type="expirationDate"
-						placeholder="Escriba la fecha de expiración de su tarjeta"
-						value={expirationDate}
-						onChange={(e) => setExpirationDate(e.target.value)}
-					/>
-					{errors.expirationDate && <span className="error-text">{errors.expirationDate}</span>}
-				</div>
+                    <div className="form-group">
+                        <label>CVV de la tarjeta</label>
+                        <input
+                            type="cvv"
+                            placeholder="Escriba el CVV de su tarjeta"
+                            value={cvv}
+                            onChange={(e) => setCvv(e.target.value)}
+                        />
+                        {errors.cvv && <span className="error-text">{errors.cvv}</span>}
+                    </div>
 
-				<button type="submit" className="login-button">
-					Comprar
-				</button>
-			</form>
-		</div>
+                    <div className="form-group">
+                        <label>Fecha de expiración de la tarjeta</label>
+                        <input
+                            type="expirationDate"
+                            placeholder="Escriba la fecha de expiración de su tarjeta"
+                            value={expirationDate}
+                            onChange={(e) => setExpirationDate(e.target.value)}
+                        />
+                        {errors.expirationDate && <span className="error-text">{errors.expirationDate}</span>}
+                    </div>
+
+                    <button type="submit" className="login-button">
+                        Comprar
+                    </button>
+                </form>
+            </div>
+
+            <div className="cart-summary-col">
+                        <CartSummary 
+                            itemsCount={cart.items.length}
+                            priceTotal={priceTotal}
+                            shippingTotal={shippingTotal}
+                            total={total}
+                            isEmpty={isEmpty}
+                            actionButton={null}
+                        />
+            </div>
+
+        </div>
 	);
 };
 
