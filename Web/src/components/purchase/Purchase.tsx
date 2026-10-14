@@ -65,9 +65,20 @@ const Purchase = () => {
 			navigate("/");
 
 		} catch (error) {
-            //ver esto
-			console.error("Error al comprar:", error);
-			toast.error("Los datos son inválidos.");
+            if("PurchaseException" === error.name) {
+                toast.error("No se pudo realizar la compra porque el carrito esta vacío o alguno de los productos no tiene stock suficiente.");
+                return;
+            }
+
+            //nunca se tendría que llegar a ver esta, ya que la pantalla requiere un usuario loggeado (y, por tanto, existente)
+            if("UserException" === error.name) {
+                toast.error("No existe el usuario.");
+                return;
+            }
+
+            //default:
+			console.error("Hubo un error al comprar:", error);
+			toast.error("Hubo un error al comprar.");
 		}
 	};
 
