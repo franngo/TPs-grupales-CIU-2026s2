@@ -11,7 +11,7 @@ export const purchase = async (data: PurchaseBody) => {
 		return response.data;
 	} catch (error) {
 		if (error instanceof AxiosError) {
-			if (["ERR_NETWORK", "ERR_BAD_REQUEST"].includes(error.code ?? "")) {
+			if (["ERR_NETWORK"].includes(error.code ?? "")) {
 				throw new ConnectionError();
 			}
 		}

@@ -58,22 +58,23 @@ const Purchase = () => {
 		setErrors({});
 
 		try {
-			const response = await purchase(result.data);
+			await purchase(result.data);
 			
 			toast.success("La compra se ha realizado con éxito");
 
 			navigate("/");
 
 		} catch (error) {
-            //necesaria porque puedo entrar directamente por la url a la pantalla de purchase teniendo el carrito vacío
-            if("PurchaseException" === error.name) {
-                toast.error("No se pudo realizar la compra porque el carrito esta vacío o alguno de los productos no tiene stock suficiente.");
-                return;
-            }
+            const errorData = error.response;
 
-            //nunca se tendría que llegar a ver esta, ya que la pantalla requiere un usuario loggeado (y, por tanto, existente)
-            if("UserException" === error.name) {
-                toast.error("No existe el usuario.");
+            console.log("pruebaaaaa");
+            console.log(errorData.name);
+            console.log(errorData);
+
+            //si el error es de conexión, por ejemplo, y no un error controlado dado por la API, no habrá error.response
+            if (error.response) {
+                const errorMessage = error.response.data.error;
+                toast.error(errorMessage);
                 return;
             }
 
