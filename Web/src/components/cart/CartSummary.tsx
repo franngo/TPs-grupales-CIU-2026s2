@@ -26,7 +26,6 @@ const CartSummary = ({ itemsCount, priceTotal, shippingTotal, total, isEmpty, ac
                         <span>Envíos ({itemsCount})</span>
                         <span>$ {shippingTotal.toLocaleString("es-AR")}</span>
                     </div>
-                    <hr />
                     <div className="summary-row total-row">
                         <span>Total</span>
                         <span>$ {total.toLocaleString("es-AR")}</span>
