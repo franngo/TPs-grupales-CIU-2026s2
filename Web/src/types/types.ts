@@ -1,4 +1,12 @@
-//cart
+export interface CartItem {
+    product : Product ;
+    amount : number;
+}
+
+export interface CartResponse {
+    user : Usuario;
+    items : CartItem[];
+}
 
 export interface Category {
 	id: string;
@@ -47,6 +55,7 @@ export interface Product {
     owner?: SimpleUser;
     questions?: Question[];
     characteristics?: Characteristic[]; 
+	stock: number;
 }
 
 export interface ProductBody {
@@ -73,19 +82,12 @@ export interface RegisterBody {
     password : string;
     image : string;
 }
+
 export interface UpdateCartBody {
 	productId: string;
 	amount: number;
 }
-export interface CartItem {
-    product : Product ;
-    amount : number;
-}
 
-export interface CartResponse {
-    user : Usuario;
-    items : CartItem[];
-}
 export interface PurchaseHistory {
 	items: Item[];
 	payment: Payment;
@@ -112,7 +114,7 @@ export interface Shipping {
 	price: number;
 }
 
-export interface SimpleProduct { //listo
+export interface SimpleProduct {
 	id: string;
 	title: string;
 	description?: string;
@@ -123,14 +125,14 @@ export interface SimpleProduct { //listo
 	owner?: SimpleUser;
 }
 
-export interface SimpleUser { //listo
+export interface SimpleUser {
 	id: string;
 	name: string;
 	email: string;
 	image?: string;
 }
 
-export interface Usuario { //listo
+export interface Usuario {
 	id: string;
 	name: string;
 	email: string;
