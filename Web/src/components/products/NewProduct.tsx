@@ -30,9 +30,10 @@ const NewProduct = () => {
         const loadCategories = async () => {
             try {
                 const response = await getCategories();
-                setCategories(response.data);
+                setCategories(response);
             } catch (error) {
                 console.error("Error al cargar las categorias", error);
+                toast.error("No se pudieron cargar las categorías, intentelo mas tarde.");
             }
         };
         loadCategories();
@@ -66,12 +67,12 @@ const NewProduct = () => {
     const handleAddImage = () => {
         const image = newImage.trim();
         if (!image) return;
-        setFormData((prev) => ({ ...prev, images: [...prev.images, image] }));
+        setFormData((prev) => ({ ...prev, images: [...(prev.images || []), image] }));
         setNewImage("");
     };
 
     const handleRemoveImage = (indexToRemove: number) => {
-        setFormData((prev) => ({ ...prev, images: prev.images.filter(
+        setFormData((prev) => ({ ...prev, images: (prev.images || []).filter(
                 (_, index) => index !== indexToRemove
             )
         }));
@@ -86,7 +87,7 @@ const NewProduct = () => {
         setFormData((prev) => ({
             ...prev,
             characteristics: [
-                ...prev.characteristics,
+                ...(prev.characteristics || []),
                 { name, value }
             ]
         }));
@@ -98,7 +99,7 @@ const NewProduct = () => {
     const handleRemoveCharacteristic = (indexToRemove: number) => {
         setFormData((prev) => ({
             ...prev,
-            characteristics: prev.characteristics.filter(
+            characteristics: (prev.characteristics || []).filter(
                 (_, index) => index !== indexToRemove
             )
         }));
@@ -109,7 +110,7 @@ const NewProduct = () => {
     ) => {
         e.preventDefault();
 
-        if (formData.images.length === 0) {
+        if (!formData.images || formData.images.length === 0) {
             toast.error("Agregá al menos una imagen.");
             return;
         }
@@ -194,7 +195,7 @@ const NewProduct = () => {
                             type="number"
                             min="0"
                             step="any"
-                            value={formData.shipping.price}
+                            value={formData.shipping?.price}
                             onChange={handleShippingChange}
                             placeholder="Placeholder..."
                             required
@@ -248,11 +249,12 @@ const NewProduct = () => {
                         </button>
                     </div>
 
-                    {formData.images.length === 0 ? (
+                    {(!formData.images || formData.images.length === 0) ? (
                         <p>No agregaste ninguna imagen</p>
                     ) : (
                         <ul>
-                            {formData.images.map((image, index) => (
+                            {/* Protección con ?. añadida */}
+                            {formData.images?.map((image, index) => (
                                 <li key={`${image}-${index}`}>
                                     <img
                                         src={image}
@@ -304,11 +306,12 @@ const NewProduct = () => {
                         </button>
                     </div>
 
-                    {formData.characteristics.length === 0 ? (
+                    {(!formData.characteristics || formData.characteristics.length === 0) ? (
                         <p>No agregaste ninguna característica</p>
                     ) : (
                         <ul>
-                            {formData.characteristics.map(
+                            {/* Protección con ?. añadida */}
+                            {formData.characteristics?.map(
                                 (characteristic, index) => (
                                     <li
                                         key={`${characteristic.name}-${index}`}
