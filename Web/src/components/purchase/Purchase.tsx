@@ -94,6 +94,8 @@ const Purchase = () => {
             <div className="purchase-form-card">
                 <h3>Elegí cómo pagar</h3>
 
+                <hr />
+
                 <form onSubmit={handleSubmit} className="purchase-form">
                     <div className="purchase-form-group">
                         <label>Número de tarjeta</label>
