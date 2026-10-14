@@ -60,11 +60,12 @@ const Purchase = () => {
 		try {
 			const response = await purchase(result.data);
 			
-			//
+			toast.success("La compra se ha realizado con éxito");
 
 			navigate("/");
 
 		} catch (error) {
+            //necesaria porque puedo entrar directamente por la url a la pantalla de purchase teniendo el carrito vacío
             if("PurchaseException" === error.name) {
                 toast.error("No se pudo realizar la compra porque el carrito esta vacío o alguno de los productos no tiene stock suficiente.");
                 return;
