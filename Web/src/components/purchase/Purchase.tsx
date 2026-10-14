@@ -7,6 +7,7 @@ import { purchaseSchema } from "../../form/purchase.schema";
 import CartSummary from "../cart/CartSummary";
 import type { CartResponse } from "../../types/types";
 import { getUserCart } from "../../services/api/cart.service";
+import "./Purchase.css"
 
 const Purchase = () => {
     const navigate = useNavigate();
@@ -65,12 +66,6 @@ const Purchase = () => {
 			navigate("/");
 
 		} catch (error) {
-            const errorData = error.response;
-
-            console.log("pruebaaaaa");
-            console.log(errorData.name);
-            console.log(errorData);
-
             //si el error es de conexión, por ejemplo, y no un error controlado dado por la API, no habrá error.response
             if (error.response) {
                 const errorMessage = error.response.data.error;
@@ -94,13 +89,13 @@ const Purchase = () => {
     const total = priceTotal + shippingTotal;
 
     return (
-        <div>
+        <div className="purchase-page-container">
 
-            <div className="login-container">
+            <div className="purchase-form-card">
                 <h3>Elegí cómo pagar</h3>
 
-                <form onSubmit={handleSubmit} className="login-form">
-                    <div className="form-group">
+                <form onSubmit={handleSubmit} className="purchase-form">
+                    <div className="purchase-form-group">
                         <label>Número de tarjeta</label>
                         <input
                             type="cardNumber"
@@ -108,10 +103,10 @@ const Purchase = () => {
                             value={cardNumber}
                             onChange={(e) => setCardNumber(e.target.value)}
                         />
-                        {errors.cardNumber && <span className="error-text">{errors.cardNumber}</span>}
+                        {errors.cardNumber && <span className="purchase-error-text">{errors.cardNumber}</span>}
                     </div>
 
-                    <div className="form-group">
+                    <div className="purchase-form-group">
                         <label>Nombre</label>
                         <input
                             type="name"
@@ -119,10 +114,10 @@ const Purchase = () => {
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                         />
-                        {errors.name && <span className="error-text">{errors.name}</span>}
+                        {errors.name && <span className="purchase-error-text">{errors.name}</span>}
                     </div>
 
-                    <div className="form-group">
+                    <div className="purchase-form-group">
                         <label>CVV de la tarjeta</label>
                         <input
                             type="cvv"
@@ -130,10 +125,10 @@ const Purchase = () => {
                             value={cvv}
                             onChange={(e) => setCvv(e.target.value)}
                         />
-                        {errors.cvv && <span className="error-text">{errors.cvv}</span>}
+                        {errors.cvv && <span className="purchase-error-text">{errors.cvv}</span>}
                     </div>
 
-                    <div className="form-group">
+                    <div className="purchase-form-group">
                         <label>Fecha de expiración de la tarjeta</label>
                         <input
                             type="expirationDate"
@@ -141,16 +136,16 @@ const Purchase = () => {
                             value={expirationDate}
                             onChange={(e) => setExpirationDate(e.target.value)}
                         />
-                        {errors.expirationDate && <span className="error-text">{errors.expirationDate}</span>}
+                        {errors.expirationDate && <span className="purchase-error-text">{errors.expirationDate}</span>}
                     </div>
 
-                    <button type="submit" className="login-button">
+                    <button type="submit" className="purchase-submit-button">
                         Comprar
                     </button>
                 </form>
             </div>
 
-            <div className="cart-summary-col">
+            <div className="purchase-summary-col">
                         <CartSummary 
                             itemsCount={cart.items.length}
                             priceTotal={priceTotal}
