@@ -12,11 +12,15 @@ export const getProducts = async (page: number) => {
 	return response.data;
 };
 
+
 export const createProduct = (product: ProductBody) => {
 	return Axios.post(`${url}/products`, product, {
 		headers: { Authorization: getToken() },
 	});
 };
+
+
+
 
 export const getProductById = (productId: string) => {
 	return Axios.get(`${url}/products/${productId}`);
@@ -52,3 +56,36 @@ export const updateProductLike = (productId: string) => {
 	);
 };
 
+
+
+export const getRelatedProducts = (productId: string) => {
+	return Axios.get(`${url}/products/${productId}/related`);
+};
+
+export const askQuestion = (productId: string, text: string) => {
+	const token = getToken();
+
+	return Axios.post(
+		`${url}/products/${productId}/question`,
+		{ text },
+		{
+			headers: {
+				Authorization: token,
+			},
+		}
+	);
+};
+
+export const answerQuestion = (productId: string, questionId: string, text: string) => {
+	const token = getToken();
+
+	return Axios.put(
+		`${url}/products/${productId}/question/${questionId}`,
+		{ text },
+		{
+			headers: {
+				Authorization: token,
+			},
+		}
+	);
+};

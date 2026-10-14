@@ -49,7 +49,9 @@ export const toProductDTO = (product) => {
 		category: toCategoryDTO(product.category),
 		price: product.price,
 		shipping: toShippingDTO(product.shipping),
-		questions: product.questions.map(toQuestionDTO)
+		questions: product.questions.map(toQuestionDTO),
+		characteristics: product.characteristics,
+		stock: product.stock
 	}
 };
 
