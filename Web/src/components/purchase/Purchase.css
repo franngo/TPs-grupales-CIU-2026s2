@@ -1,0 +1,108 @@
+.purchase-page-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+    max-width: 1000px;
+    width: 100%;
+    margin: 40px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.purchase-form-card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    padding: 32px 40px;
+    flex: 1;
+    max-width: 580px;
+    box-sizing: border-box;
+}
+
+.purchase-form-card h3 {
+    font-size: 22px;
+    font-weight: 500;
+    color: #333333;
+    margin-top: 0;
+    margin-bottom: 24px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #bfbfbf;
+}
+
+.purchase-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.purchase-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.purchase-form-group label {
+    font-size: 14px;
+    color: #333333;
+    font-weight: 400;
+}
+
+.purchase-form-group input {
+    padding: 12px 14px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.purchase-form-group input:focus {
+    border-color: #3483fa;
+    box-shadow: 0 0 0 1px #3483fa;
+}
+
+.purchase-error-text {
+    font-size: 12px;
+    color: #ff3b30;
+}
+
+.purchase-submit-button {
+    background-color: #3483fa;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: background-color 0.2s;
+    width: 100%;
+}
+
+.purchase-submit-button:hover {
+    background-color: #2968c8;
+}
+
+.purchase-summary-col {
+    width: 100%;
+    max-width: 380px;
+    box-sizing: border-box;
+}
+
+.purchase-status {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 16px;
+    color: #666666;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 15px 0;
+}

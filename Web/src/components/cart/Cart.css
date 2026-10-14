@@ -1,7 +1,6 @@
-/* Contenedor principal (Fondo gris) */
 .cart-page-container {
     background-color: #ebebeb;
-    min-height: calc(100vh - 60px); /* Ajustar según Navbar */
+    min-height: calc(100vh - 60px);
     padding: 30px 20px;
     display: flex;
     justify-content: center;
@@ -15,7 +14,6 @@
     align-items: flex-start;
 }
 
-/* Columnas */
 .cart-main-col {
     flex: 1;
 }
@@ -24,7 +22,6 @@
     width: 320px;
 }
 
-/* Tarjetas (Cards Blancas) */
 .cart-card {
     background: #fff;
     border-radius: 8px;
@@ -32,7 +29,6 @@
     padding: 24px;
 }
 
-/* --- ESTADOS VACÍOS --- */
 .empty-state {
     display: flex;
     flex-direction: column;
@@ -62,7 +58,6 @@
     margin-top: 20px;
 }
 
-/* --- PRODUCTOS --- */
 .cart-title {
     font-size: 20px;
     font-weight: 600;
@@ -120,7 +115,6 @@
     padding: 0;
 }
 
-/* Controles de Cantidad */
 .item-controls {
     display: flex;
     align-items: center;
@@ -162,19 +156,18 @@
     display: flex;
     justify-content: space-between;
     font-size: 14px;
-    color: #00a650; /* Verde ML para envíos */
+    color: #00a650;
     font-weight: 500;
     padding-top: 15px;
     border-top: 1px solid #eee;
 }
 
-/* --- RESUMEN DE COMPRA --- */
 .summary-card h3 {
     font-size: 18px;
     font-weight: 600;
     margin: 0 0 20px 0;
     padding-bottom: 15px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid #bfbfbf;
 }
 
 .summary-row {
@@ -185,19 +178,12 @@
     margin-bottom: 15px;
 }
 
-.summary-details hr {
-    border: none;
-    border-top: 1px solid #eee;
-    margin: 15px 0;
-}
-
 .total-row {
     font-size: 20px;
     color: #333;
     font-weight: 600;
 }
 
-/* --- BOTONES GLOBALES --- */
 .btn-primary {
     background-color: #3483fa;
     color: #fff;

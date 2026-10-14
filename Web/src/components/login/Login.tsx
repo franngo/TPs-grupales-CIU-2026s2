@@ -74,7 +74,7 @@ const Login = ({ user, setUser }: Props) => {
 					<label>Email</label>
 					<input
 						type="email"
-						placeholder="Placeholder..."
+						placeholder="Escriba su e-mail"
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
 					/>
@@ -85,7 +85,7 @@ const Login = ({ user, setUser }: Props) => {
 					<label>Password</label>
 					<input
 						type="password"
-						placeholder="Placeholder..."
+						placeholder="Escriba su contraseña"
 						value={password}
 						onChange={(e) => setPassword(e.target.value)}
 					/>
