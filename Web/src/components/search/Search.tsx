@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router";
+import { useSearchParams } from "react-router-dom";
 import { searchProducts } from "../../services/api/search.service";
 import type { PaginatedResponse, Product, Usuario } from "../../types/types";
 import NoResults from "../no-results/NoResults";
@@ -39,7 +39,7 @@ const Search = ({ user }: SearchProps) => {
 
 	useEffect(() => {
 		if (query) {
-			document.title = `${query} | MercadoLibre 📦`;
+			document.title = `${query} | MercadoLibre`;
 		}
 
 		return () => {

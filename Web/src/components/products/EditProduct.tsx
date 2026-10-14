@@ -6,7 +6,7 @@ import {
 	editProduct,
 	getProductById,
 } from "../../services/api/product.service";
-import type { DraftProduct, Usuario } from "../../types/types";
+import type { Category, DraftProduct, Usuario } from "../../types/types";
 import "./EditProduct.css";
 
 interface EditProductProps {
@@ -17,9 +17,7 @@ const EditProduct = ({ user }: EditProductProps) => {
 	const { productId } = useParams<{ productId: string }>();
 	const navigate = useNavigate();
 
-	const [categories, setCategories] = useState<{ id: string; name: string }[]>(
-		[],
-	);
+	const [categories, setCategories] = useState<[Category] | null>(null);
 	const [isLoading, setIsLoading] = useState(true);
 	const [formData, setFormData] = useState<DraftProduct>({
 		title: "",
@@ -54,7 +52,7 @@ const EditProduct = ({ user }: EditProductProps) => {
 					return;
 				}
 
-				setCategories(categoriesResponse.data);
+				setCategories(categoriesResponse);
 
 				setFormData({
 					title: p.title || "",
@@ -238,7 +236,7 @@ const EditProduct = ({ user }: EditProductProps) => {
 							<input
 								value={newImage}
 								onChange={(e) => setNewImage(e.target.value)}
-								placeholder="Placeholder..."
+								placeholder="Agregá acá la url de tu imagen."
 								className="edit-input"
 							/>
 							<button
