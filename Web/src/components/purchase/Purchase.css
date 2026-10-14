@@ -27,6 +27,8 @@
     color: #333333;
     margin-top: 0;
     margin-bottom: 24px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #bfbfbf;
 }
 
 .purchase-form {
