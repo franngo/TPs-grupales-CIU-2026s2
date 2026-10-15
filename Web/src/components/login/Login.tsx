@@ -99,7 +99,7 @@ const Login = ({ user, setUser }: Props) => {
 				</div>
 
 				<button type="submit" className="login-button">
-					Login
+					Iniciar sesión
 				</button>
 			</form>
 
@@ -108,7 +108,7 @@ const Login = ({ user, setUser }: Props) => {
 				onClick={() => navigate("/register")}
 				style={{ cursor: "pointer" }}
 			>
-				Create new Account
+				Crear una cuenta nueva
 			</span>
 		</div>
 	);
