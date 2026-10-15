@@ -22,13 +22,13 @@ const UserProfile = ({user} : UserProfileProps) => {
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
 
-    //El Usuario recuperado
+    //Este es el Usuario recuperado
     const [profile, setProfile] = useState<Usuario | SimpleUser | null>(null);
 
-    // La página con los productos mostrada (solo del usuario ajeno)
+    // Esta es la page con productos mostrada (solo del usuario ajeno)
     const [userProductsData, setUserProductsData] = useState<PaginatedResponse<SimpleProduct> | null>(null);
 
-    // Las distintas opciones activables para el perfil propio
+    // Estas son la distintas opciones activables para el perfil propio
     const [activeTab, setActiveTab] = useState<'liked' | 'sales' | 'purchases' | 'myProducts'>('liked');
 
     useEffect(() => {
@@ -40,7 +40,7 @@ const UserProfile = ({user} : UserProfileProps) => {
                     const perfilRecuperado = await getUser();
                     setProfile(perfilRecuperado);
                 } else {
-                // Si es perfil ajeno, vamos a buscar el SimpleUser y su primera página de productos en paralelo
+                
                 const [userResponse, productsResponse] = await Promise.all([
                     getUserById(id!),
                     getUserProducts(id!, currentPage)
@@ -59,7 +59,7 @@ const UserProfile = ({user} : UserProfileProps) => {
     }, [id, esPerfilPropio, currentPage]); 
     //id y esPerfilPropio las tenemos en el array de dependencias para cubrir el caso de que estoy en un perfil de usuario y le doy a "mi perfil" en el navbar, lo cual hace que id y, por ende, esPerfilPropio cambien, por lo que deberíamos volver a ejecutar el efecto.
 
-    // Handlers de paginación para el perfil ajeno
+    // Estos son los handlers de paginación para el perfil ajeno (no para el propio porque en ese no usamos paginación) (Pensar si está bien eso)
     const handlePrevPage = () => {
         if (currentPage > 1) {
         setSearchParams({ page: (currentPage - 1).toString() });
@@ -81,7 +81,7 @@ const UserProfile = ({user} : UserProfileProps) => {
 
     return (
         <div className="user-profile-container">
-        {/* Cabecera del Perfil */}
+
         <div className="profile-header">
             <div className="profile-info-wrapper">
             <div className="profile-avatar">
@@ -115,7 +115,7 @@ const UserProfile = ({user} : UserProfileProps) => {
             )}
         </div>
 
-        {/* Renderizado condicional: Perfil Propio vs Perfil Ajeno */}
+
         {esPerfilPropio && isCompleteUser(profile) ? (
             <div>
             <div className="profile-tabs">
@@ -201,7 +201,7 @@ const UserProfile = ({user} : UserProfileProps) => {
             </div>
             </div>
         ) : (
-            /* Vista de Perfil Ajeno con sus productos paginados */
+
             <div>
             <h2 className="section-title">Publicaciones del usuario</h2>
             {userProductsData && userProductsData.items.length > 0 ? (

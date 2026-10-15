@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
-{/* import type { Usuario } from "./services/typesData/types"; */}
 import type { Usuario } from "./types/types";
 import "react-toastify/dist/ReactToastify.css";
 import {
@@ -66,7 +65,7 @@ const App = () => {
                 <Route path="/search" element={<Search user={user} />} />
                 <Route path="/categories" element={<Categories />} />
                 <Route path="/categories/:id" element={<CategoriesById user={user} />} />
-                {/*<Route path="/product/:id" element={<ProductId user={user}/>} />*/}
+                <Route path="/product/:id" element={<ProductId user={user}/>} />
                 <Route path="/users/:id" element={<UserProfile user={user} />} />
                 
 

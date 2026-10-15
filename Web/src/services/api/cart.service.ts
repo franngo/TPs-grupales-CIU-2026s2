@@ -1,13 +1,10 @@
 import Axios from "axios";
 import { API_URL } from "../config";
 import { getToken } from "../storage";
-
+import type { UpdateCartBody } from "../../types/types";
 const url = API_URL;
 
-export interface UpdateCartBody {
-	productId: string;
-	amount: number;
-}
+
 
 export const getUserCart = () => {
 	return Axios.get(`${url}/cart`, {

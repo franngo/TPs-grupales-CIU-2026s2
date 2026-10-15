@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import type { LoginFormValues } from "../../form/login.schema";
 import { loginSchema } from "../../form/login.schema";
-{/* import type { Usuario } from "../../services/typesData/types"; */}
 import type { Usuario } from "../../types/types";
 import "./Login.css";
 import { toast } from "react-toastify";
@@ -11,7 +10,7 @@ import { getUser } from "../../services/api/user.service";
 
 type Props = {
 	user: Usuario | null;
-	setUser: (user: Usuario | null) => void; // <--- Recibimos la función por props
+	setUser: (user: Usuario | null) => void;
 };
 
 const Login = ({ user, setUser }: Props) => {
@@ -35,12 +34,10 @@ const Login = ({ user, setUser }: Props) => {
 		/*REVISAR */
 
 		if (!result.success) {
-			// Transformamos el array de errores en un objeto limpio en una sola operación
 			const newErrors = result.error.issues.reduce(
 				(acc, issue) => {
 					const key = issue.path[0] as keyof LoginFormValues;
 
-					// El operador ??= solo asigna el mensaje si ese campo aún no tiene un error guardado
 					acc[key] ??= issue.message;
 
 					return acc;
@@ -60,7 +57,6 @@ const Login = ({ user, setUser }: Props) => {
 		
 			setUser(userLogueado);
 
-			// 4. Redirigimos al Home
 			navigate("/");
 
 		} catch (error) {
@@ -78,7 +74,7 @@ const Login = ({ user, setUser }: Props) => {
 					<label>Email</label>
 					<input
 						type="email"
-						placeholder="Placeholder..."
+						placeholder="Escriba su e-mail"
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
 					/>
@@ -89,7 +85,7 @@ const Login = ({ user, setUser }: Props) => {
 					<label>Password</label>
 					<input
 						type="password"
-						placeholder="Placeholder..."
+						placeholder="Escriba su contraseña"
 						value={password}
 						onChange={(e) => setPassword(e.target.value)}
 					/>

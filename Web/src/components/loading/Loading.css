@@ -8,5 +8,5 @@
 
 .loading-text {
 	font-weight: 600;
-	color: #333; 
+	color: #333; /* Opcional: un color sutil para el texto de carga */
 }
