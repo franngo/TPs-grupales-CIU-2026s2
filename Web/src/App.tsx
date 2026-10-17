@@ -4,25 +4,27 @@ import { ToastContainer } from "react-toastify";
 import type { Usuario } from "./types/types";
 import "react-toastify/dist/ReactToastify.css";
 import {
+    Navbar,
+    Home,
+    Login,
+    Register,
+    Search,
     Categories,
-	CategoriesById,
-	EditProduct,
-	Login,
-	NoResults,
-	ProductId,
-	ProtectedRoute,
+    CategoriesById,
+    ProductId,
+    UserProfile,
+    EditProduct,
+    NewProduct,
     Purchase,
-	Search,
-	Register,
-	Cart,
-	NewProduct,
-	UserProfile
-} from "./components";
-import Home from "./components/home/HomePage";
-import Navbar from "./components/navbar/Navbar";
+    Cart,
+    NoResults
+} from "./pages"
+import {
+    Loading,
+    ProtectedRoute
+} from "./components"
 import { getUser } from "./services/api/user.service";
 import { getToken } from "./services/storage";
-import Loading from "./components/loading/Loading";
 
 const App = () => {
 	const [user, setUser] = useState<Usuario | null>(null);

@@ -1,0 +1,115 @@
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import type { CartResponse } from "../../types/types.ts";
+import { getUserCart, updateUserCart, deleteProductUserCart } from "../../services/api/cart.service.ts";
+import CartItems from "./../../components/cart-items/CartItems.tsx";
+import CartSummary from "./../../components/cart-summary/CartSummary.tsx";
+import "./Cart.css";
+
+
+const Cart = () => {
+    const [cart, setCart] = useState<CartResponse | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        const loadCart = async () => {
+            try {
+                const response = await getUserCart();
+                setCart(response.data);
+            } catch (error) {
+                console.error("Error al obtener el carrito", error);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+        loadCart();
+    }, []);
+
+    const incrementarAmount = async (productId: string, amount: number) => {
+        try {
+            const response = await updateUserCart({ productId, amount: amount + 1 });
+            setCart(response.data);
+        } catch (error) {
+            console.error("Error al aumentar la cantidad", error);
+        }
+    };
+
+    const disminuirAmount = async (productId: string, amount: number) => {
+        if (amount <= 1) return;
+        try {
+            const response = await updateUserCart({ productId, amount: amount - 1 });
+            setCart(response.data);
+        } catch (error) {
+            console.error("Error al disminuir la cantidad", error);
+        }
+    };
+
+    const deleteProduct = async (productId: string) => {
+        try {
+            const response = await deleteProductUserCart(productId);
+            setCart(response.data);
+        } catch (error) {
+            console.error("No se pudo eliminar el producto", error);
+        }
+    };
+
+    if (isLoading) return <div className="cart-loading">Cargando carrito...</div>;
+    if (!cart) return <div className="cart-loading">Error al cargar el carrito.</div>;
+
+    const isEmpty = cart.items.length === 0;
+    const priceTotal = cart.items.reduce((total, item) => total + item.product.price * item.amount, 0);
+    const shippingTotal = cart.items.reduce((total, item) => total + (item.product.shipping?.price ?? 0), 0);
+    const total = priceTotal + shippingTotal;
+
+    return (
+        <div className="cart-page-container">
+            <div className="cart-layout">
+                {/* Columna Principal */}
+                <div className="cart-main-col">
+                    {isEmpty ? (
+                        <div className="cart-card empty-state">
+                            <div className="empty-icon">
+                                <img 
+                                    src="/empty-cart.svg" 
+                                    alt="Carrito vacío" 
+                                    onError={(e) => (e.currentTarget.style.display = 'none')} 
+                                />
+                                <span className="fallback-icon">🛍️</span>
+                            </div>
+                            <h2>Empezá un carrito de compras!</h2>
+                            <button className="btn-primary" onClick={() => navigate("/")}>
+                                Descubrir productos
+                            </button>
+                        </div>
+                    ) : (
+                        <CartItems 
+                            items={cart.items} 
+                            onIncrement={incrementarAmount} 
+                            onDecrement={disminuirAmount} 
+                            onDelete={deleteProduct} 
+                        />
+                    )}
+                </div>
+
+                {/* Columna de Resumen */}
+                <div className="cart-summary-col">
+                    <CartSummary 
+                        itemsCount={cart.items.length}
+                        priceTotal={priceTotal}
+                        shippingTotal={shippingTotal}
+                        total={total}
+                        isEmpty={isEmpty}
+                        actionButton={
+                            <button className="btn-primary full-width" onClick={() => navigate("/purchase")}>
+                                Comprar
+                            </button>
+                        }
+                    />
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default Cart;
