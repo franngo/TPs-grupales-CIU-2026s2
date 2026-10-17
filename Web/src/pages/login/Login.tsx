@@ -1,19 +1,19 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import type { LoginFormValues } from "../../form/login.schema.ts";
 import { loginSchema } from "../../form/login.schema.ts";
 import type { Usuario } from "../../types/types.ts";
-import "./Login.css";
-import { toast } from "react-toastify";
 import { login } from "../../services/api/auth.service.ts";
 import { getUser } from "../../services/api/user.service.ts";
+import "./Login.css";
 
-type Props = {
+type LoginProps = {
 	user: Usuario | null;
 	setUser: (user: Usuario | null) => void;
 };
 
-const Login = ({ user, setUser }: Props) => {
+const Login = ({ user, setUser }: LoginProps) => {
 	const navigate = useNavigate();
 
 	useEffect(() => {
@@ -30,8 +30,6 @@ const Login = ({ user, setUser }: Props) => {
 		e.preventDefault();
 
 	 	const result = loginSchema.safeParse({ email, password });
-
-		/*REVISAR */
 
 		if (!result.success) {
 			const newErrors = result.error.issues.reduce(
@@ -51,12 +49,9 @@ const Login = ({ user, setUser }: Props) => {
 		setErrors({});
 
 		try {
-			const response = await login(result.data);
-			
+			await login(result.data);
 			const userLogueado = await getUser();
-		
 			setUser(userLogueado);
-
 			navigate("/");
 
 		} catch (error) {
@@ -67,7 +62,7 @@ const Login = ({ user, setUser }: Props) => {
 
 	return (
 		<div className="login-container">
-			<h2>Login</h2>
+			<h2>Iniciar sesión</h2>
 
 			<form onSubmit={handleSubmit} className="login-form">
 				<div className="form-group">
@@ -82,7 +77,7 @@ const Login = ({ user, setUser }: Props) => {
 				</div>
 
 				<div className="form-group">
-					<label>Password</label>
+					<label>Contraseña</label>
 					<input
 						type="password"
 						placeholder="Escriba su contraseña"
@@ -95,7 +90,7 @@ const Login = ({ user, setUser }: Props) => {
 				</div>
 
 				<button type="submit" className="login-button">
-					Iniciar sesión
+					Ingresar
 				</button>
 			</form>
 
@@ -104,7 +99,7 @@ const Login = ({ user, setUser }: Props) => {
 				onClick={() => navigate("/register")}
 				style={{ cursor: "pointer" }}
 			>
-				Crear una cuenta nueva
+				Creá tu cuenta
 			</span>
 		</div>
 	);

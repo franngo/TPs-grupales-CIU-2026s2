@@ -1,30 +1,38 @@
-import { useState } from 'react';
-import { register } from '../../services/api/register.service.tsx';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import './Register.css'; 
+import type { Usuario } from "../../types/types.ts";
+import { register } from '../../services/api/register.service.tsx';
+import './Register.css';
 
-const Register = () => {
-    const native = useNavigate(); 
+interface RegisterProps {
+    user: Usuario | null;
+}
+
+const Register = ( { user } : RegisterProps) => {
+    const navigate = useNavigate();
     const [name,setName] = useState('');
     const [email,setEmail] = useState('');
     const [password,setPassword] = useState('');
     const [image,setImage] = useState('');
     const [error,setError] = useState('');
 
+    useEffect(() => {
+        if (user) {
+            navigate("/");
+        }
+    }, [user, navigate]);
+
     const  handleRegister = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         setError('')
         try {
-            const response = await register({
+            await register({
                 name: name,
                 email: email,
                 password: password,
                 image: image
             })
-
-            console.log('Registro exitoso:', response.data); // para probar si se registro 
-            native('/')
-
+            navigate('/')
         } catch (error) {
             console.error('Error al registrarse:', error);
             setError('No se pudo crear la cuenta')
@@ -34,10 +42,10 @@ const Register = () => {
     return (
         <div className="register-container">
             <div className="register-card">
-                <h1>Register</h1>
+                <h1>Creá tu cuenta</h1>
                 <form onSubmit={handleRegister}>
                     <div className="input-group">
-                        <label> Name </label>
+                        <label> Nombre completo </label>
                         <input 
                             type="text"
                             placeholder="Ej. Juan Pérez"
@@ -57,7 +65,7 @@ const Register = () => {
                         />
                     </div>
                     <div className="input-group">
-                        <label> Password </label>
+                        <label> Contraseña </label>
                         <input 
                             type='password'
                             placeholder="••••••••"
@@ -67,7 +75,7 @@ const Register = () => {
                         /> 
                     </div>
                     <div className="input-group">
-                        <label> Image </label>
+                        <label> Imagen de perfil </label>
                         <input 
                             type="text"
                             placeholder="https://image.com/juanperez.jpg"
@@ -78,7 +86,7 @@ const Register = () => {
                     {error && <p>{error}</p>}
             
                     <button type="submit" className="submit-btn">
-                        Create account
+                        Crear tu cuenta
                     </button>
                 </form>
             </div>

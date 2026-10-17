@@ -63,7 +63,7 @@ const App = () => {
             <Routes>
                 <Route path="/" element={<Home loggedUser={user} />} />
                 <Route path="/login" element={<Login user={user} setUser={setUser} />} />
-                <Route path="/register" element={<Register />} />
+                <Route path="/register" element={<Register user={user} />} />
                 <Route path="/search" element={<Search user={user} />} />
                 <Route path="/categories" element={<Categories />} />
                 <Route path="/categories/:id" element={<CategoriesById user={user} />} />
