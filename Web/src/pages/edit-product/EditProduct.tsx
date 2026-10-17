@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
-import { getCategories } from "../../services/api/categories.service";
+import { getCategories } from "../../services/api/categories.service.ts";
 import {
 	editProduct,
 	getProductById,
-} from "../../services/api/product.service";
-import type { Category, DraftProduct, Usuario } from "../../types/types";
+} from "../../services/api/product.service.ts";
+import type { Category, DraftProduct, Usuario } from "../../types/types.ts";
 import "./EditProduct.css";
 
 interface EditProductProps {

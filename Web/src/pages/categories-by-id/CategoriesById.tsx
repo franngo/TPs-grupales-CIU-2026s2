@@ -3,11 +3,11 @@ import { useParams, useSearchParams } from "react-router-dom";
 import {
 	getCategories,
 	getCategoriesById,
-} from "../../services/api/categories.service";
-import type { PaginatedResponse, Product, Usuario } from "../../types/types";
-import NoResults from "../no-results/NoResults";
-import Pagination from "../pagination/Pagination";
-import ProductGrid from "../product-grid/ProductGrid";
+} from "../../services/api/categories.service.ts";
+import type { PaginatedResponse, Product, Usuario } from "../../types/types.ts";
+import NoResults from "../../components/no-results/NoResults.tsx";
+import Pagination from "../../components/pagination/Pagination.tsx";
+import ProductGrid from "../../components/product-grid/ProductGrid.tsx";
 import "./PageOfProducts.css";
 import "./CategoriesById.css";
 

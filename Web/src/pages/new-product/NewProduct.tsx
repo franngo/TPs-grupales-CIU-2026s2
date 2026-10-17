@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify"
-import type { DraftProduct } from "../../types/types";
-import { getCategories } from "../../services/api/categories.service";
-import { createProduct } from "../../services/api/product.service";
+import type { DraftProduct } from "../../types/types.ts";
+import { getCategories } from "../../services/api/categories.service.ts";
+import { createProduct } from "../../services/api/product.service.ts";
 import "./NewProduct.css"; 
 
 const NewProduct = () => {

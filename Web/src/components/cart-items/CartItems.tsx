@@ -1,4 +1,4 @@
-import type { CartResponse } from "../../types/types"; // Ajusta según tu ruta
+import type { CartResponse } from "../../types/types.ts"; // Ajusta según tu ruta
 
 interface CartItemsProps {
     items: CartResponse["items"];
