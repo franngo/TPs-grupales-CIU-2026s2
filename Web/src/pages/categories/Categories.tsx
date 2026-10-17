@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import type { Category, Usuario } from "../../types/types";
-import { getCategories } from "../../services/api/categories.service";
+import type { Category, Usuario } from "../../types/types.ts";
+import { getCategories } from "../../services/api/categories.service.ts";
 import "./Categories.css";
 
 const Categories = () => {

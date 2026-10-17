@@ -1,4 +1,3 @@
-
 interface CartSummaryProps {
     itemsCount: number;
     priceTotal: number;

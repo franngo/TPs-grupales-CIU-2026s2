@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useParams, useSearchParams, Link } from 'react-router-dom';
-import type { Usuario, SimpleUser, SimpleProduct, PaginatedResponse } from "../../types/types";
-import { getUser, getUserById, getUserProducts } from '../../services/api/user.service';
-import ProductGrid from '../product-grid/ProductGrid';
-import Pagination from '../pagination/Pagination';
+import type { Usuario, SimpleUser, SimpleProduct, PaginatedResponse } from "../../types/types.ts";
+import { getUser, getUserById, getUserProducts } from '../../services/api/user.service.ts';
+import ProductGrid from '../../components/product-grid/ProductGrid.tsx';
+import Pagination from '../../components/pagination/Pagination.tsx';
 import "./UserProfile.css"
 
 interface UserProfileProps {

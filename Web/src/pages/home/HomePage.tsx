@@ -1,12 +1,12 @@
-import type { Usuario } from "../../types/types";
-import type { Product } from "../../types/types";
+import type { Usuario } from "../../types/types.ts";
+import type { Product } from "../../types/types.ts";
 import "./HomePage.css";
 import { useEffect, useState } from "react";
 import { getProducts } from "../../services/api/product.service.ts";
-import Error from "../Error/Error.tsx";
-import Loading from "../loading/Loading.tsx";
-import Pagination from "../pagination/Pagination.tsx";
-import ProductGrid from "../product-grid/ProductGrid.tsx";
+import Error from "../../components/error/Error.tsx";
+import Loading from "../../components/loading/Loading.tsx";
+import Pagination from "../../components/pagination/Pagination.tsx";
+import ProductGrid from "../../components/product-grid/ProductGrid.tsx";
 
 type Props = {
 	loggedUser: Usuario | null;

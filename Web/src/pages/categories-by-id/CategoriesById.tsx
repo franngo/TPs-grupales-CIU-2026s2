@@ -1,14 +1,11 @@
 import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
-import {
-	getCategories,
-	getCategoriesById,
-} from "../../services/api/categories.service.ts";
+import { getCategories, getCategoriesById } from "../../services/api/categories.service.ts";
 import type { PaginatedResponse, Product, Usuario } from "../../types/types.ts";
-import NoResults from "../../components/no-results/NoResults.tsx";
+import NoResults from "../no-results/NoResults.tsx";
 import Pagination from "../../components/pagination/Pagination.tsx";
 import ProductGrid from "../../components/product-grid/ProductGrid.tsx";
-import "./PageOfProducts.css";
+import "../categories/PageOfProducts.css";
 import "./CategoriesById.css";
 
 interface CategoriesByIdProps {

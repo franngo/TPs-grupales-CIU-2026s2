@@ -1,14 +1,7 @@
-export { default as Navbar } from "./navbar/Navbar.tsx";
-export { default as Home } from "./home/HomePage.tsx";
-export { default as Login } from "./login/Login.tsx";
-export { default as Register } from "./register/Register.tsx";
-export { default as Search } from "./search/Search.tsx";
-export { default as Categories } from "./categories/Categories.tsx";
-export { default as CategoriesById } from "./categories-by-id/CategoriesById.tsx";
-export { default as ProductId } from "./product-Id/ProductId.tsx";
-export { default as UserProfile } from "./users/UserProfile.tsx";
-export { default as EditProduct } from "./edit-product/EditProduct.tsx";
-export { default as NewProduct } from "./new-product/NewProduct.tsx";
-export { default as Purchase } from "./purchase/Purchase.tsx";
-export { default as Cart } from "./cart/Cart.tsx";
-export { default as NoResults } from "./no-results/NoResults.tsx";
+export { default as Loading } from "./loading/Loading.tsx";
+export { default as ProtectedRoute } from "./protected-route/ProtectedRoute.tsx";
+export { default as ProductGrid } from "./product-grid/ProductGrid.tsx";
+export { default as ProductGallery } from "./product-gallery/ProductGallery.tsx";
+export { default as ProductQuestions } from "./product-questions/ProductQuestions.tsx";
+export { default as ProductSummary } from "./product-summary/ProductSummary.tsx";
+

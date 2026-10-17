@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import { purchase } from "../../services/api/purchase.service";
-import type { PurchaseFormValues } from "../../form/purchase.schema";
-import { purchaseSchema } from "../../form/purchase.schema";
-import CartSummary from "../cart/CartSummary";
-import type { CartResponse } from "../../types/types";
-import { getUserCart } from "../../services/api/cart.service";
+import { purchase } from "../../services/api/purchase.service.ts";
+import type { PurchaseFormValues } from "../../form/purchase.schema.ts";
+import { purchaseSchema } from "../../form/purchase.schema.ts";
+import CartSummary from "../../components/cart-summary/CartSummary.tsx";
+import type { CartResponse } from "../../types/types.ts";
+import { getUserCart } from "../../services/api/cart.service.ts";
 import "./Purchase.css"
 
 const Purchase = () => {

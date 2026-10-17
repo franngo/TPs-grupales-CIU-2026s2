@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { register } from '../../services/api/register.service';
+import { register } from '../../services/api/register.service.tsx';
 import { useNavigate } from 'react-router-dom';
 import './Register.css'; 
 

@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import type { LoginFormValues } from "../../form/login.schema";
-import { loginSchema } from "../../form/login.schema";
-import type { Usuario } from "../../types/types";
+import type { LoginFormValues } from "../../form/login.schema.ts";
+import { loginSchema } from "../../form/login.schema.ts";
+import type { Usuario } from "../../types/types.ts";
 import "./Login.css";
 import { toast } from "react-toastify";
-import { login } from "../../services/api/auth.service";
-import { getUser } from "../../services/api/user.service";
+import { login } from "../../services/api/auth.service.ts";
+import { getUser } from "../../services/api/user.service.ts";
 
 type Props = {
 	user: Usuario | null;

@@ -1,8 +1,8 @@
 import "./Navbar.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import type { Usuario } from "../../types/types";
-import TextButton from "../button/TextButton";
+import type { Usuario } from "../../types/types.ts";
+import TextButton from "../../components/button/TextButton.tsx";
 
 type Props = {
 	user: Usuario | null;

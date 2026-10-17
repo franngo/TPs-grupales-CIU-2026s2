@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import type { CartResponse } from "../../types/types";
-import { getUserCart, updateUserCart, deleteProductUserCart } from "../../services/api/cart.service";
-import CartItems from "./CartItems";
-import CartSummary from "./CartSummary";
+import type { CartResponse } from "../../types/types.ts";
+import { getUserCart, updateUserCart, deleteProductUserCart } from "../../services/api/cart.service.ts";
+import CartItems from "./../../components/cart-items/CartItems.tsx";
+import CartSummary from "./../../components/cart-summary/CartSummary.tsx";
 import "./Cart.css";
 
 
