@@ -6,7 +6,9 @@ import {
 	ProductGallery,
 	Loading,
 	ProductQuestions,
-	ProductSummary
+	ProductSummary,
+	ProductCharacteristics,
+	ProductDescription
 } from "../../components"
 import type { Product, Usuario, SimpleProduct } from "../../types/types.ts";
 import { getProductById, getRelatedProducts } from "../../services/api/product.service.ts";
@@ -86,36 +88,27 @@ const ProductId = ({ user }: ProductIdProps) => {
 			</div>
 
 			{productCharacteristics.length > 0 && (
-				<div className="product-section card-box">
-					<h2>Características del producto</h2>
-					<div className="characteristics-grid">
-						{productCharacteristics.map((char, index) => (
-							<div className="char-item" key={index}>
-								<span className="char-key">{char.name}:</span>
-								<span className="char-value">{char.value}</span>
-							</div>
-						))}
-					</div>
-				</div>
+				<ProductCharacteristics
+					productCharacteristics = { productCharacteristics }
+				/>
 			)}
 
 			<div className="product-section card-box">
-				<h2>Descripción</h2>
-				<p className="description-text">{product.description}</p>
+				<ProductDescription productDescription = { product.description } />
 			</div>
 
 			{relatedProducts.length > 0 && (
 				<div className="product-section card-box">
 					<h2>Productos relacionados</h2>
-					<ProductGrid products={relatedProducts} user={ user } />
+					<ProductGrid products={relatedProducts} user = { user } />
 				</div>
 			)}
 
 			<ProductQuestions
-				productId={ product.id }
-				user={ user }
-				isOwner={ isOwner }
-				initialQuestions={ product.questions }
+				productId = { product.id }
+				user = { user }
+				isOwner = { isOwner }
+				initialQuestions = { product.questions }
 			/>
 		</div>
 	);
