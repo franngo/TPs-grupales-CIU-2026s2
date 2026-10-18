@@ -3,6 +3,11 @@ export interface CartItem {
     amount : number;
 }
 
+export type LoginBody = {
+	email: string;
+	password: string;
+};
+
 export interface CartResponse {
     user : Usuario;
     items : CartItem[];
@@ -141,4 +146,15 @@ export interface Usuario {
 	products?: SimpleProduct[];
 	purchaseHistory?: PurchaseHistory[]; 
 	salesHistory?: SaleHistory[];
+}
+
+export interface FormField {
+	id: string;
+	label: string;
+	type: string;
+	placeholder?: string;
+	value: string;
+	onChange: (e: { target: { value: string } }) => void;
+	error?: string;
+	required?: boolean;
 }

@@ -4,7 +4,7 @@ interface CartSummaryProps {
     shippingTotal: number;
     total: number;
     isEmpty?: boolean;
-    actionButton?: any; // Permite inyectar un botón personalizado o dejarlo vacío
+    actionButton?: any;
 }
 
 const CartSummary = ({ itemsCount, priceTotal, shippingTotal, total, isEmpty, actionButton }: CartSummaryProps) => {

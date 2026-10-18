@@ -53,8 +53,6 @@ const ProductSummary = ({ product, user, isFavorite, setIsFavorite, isOwner } : 
                 amount: quantity
             };
 
-            console.log("Carrito", nuevoCarrito)
-
             updateUserCart(
                 nuevoCarrito
             );

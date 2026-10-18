@@ -1,89 +1,91 @@
-import { useState } from 'react';
-import { register } from '../../services/api/register.service.tsx';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import './Register.css'; 
+import type { Usuario, FormField } from "../../types/types.ts";
+import { register } from '../../services/api/register.service.tsx';
+import AuthForm from "../../components/auth-form/AuthForm.tsx";
 
-const Register = () => {
-    const native = useNavigate(); 
-    const [name,setName] = useState('');
-    const [email,setEmail] = useState('');
-    const [password,setPassword] = useState('');
-    const [image,setImage] = useState('');
-    const [error,setError] = useState('');
+interface RegisterProps {
+    user: Usuario | null;
+}
 
-    const  handleRegister = async (event: React.FormEvent<HTMLFormElement>) => {
+const Register = ({ user }: RegisterProps) => {
+    const navigate = useNavigate();
+    const [name, setName] = useState('');
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [image, setImage] = useState('');
+    const [error, setError] = useState('');
+
+    useEffect(() => {
+        if (user) {
+            navigate("/");
+        }
+    }, [user, navigate]);
+
+    const handleRegister = async (event: { preventDefault: () => void }) => {
         event.preventDefault();
-        setError('')
+        setError('');
         try {
-            const response = await register({
+            await register({
                 name: name,
                 email: email,
                 password: password,
                 image: image
-            })
-
-            console.log('Registro exitoso:', response.data); // para probar si se registro 
-            native('/')
-
+            });
+            navigate('/');
         } catch (error) {
             console.error('Error al registrarse:', error);
-            setError('No se pudo crear la cuenta')
-        }        
+            setError('No se pudo crear la cuenta');
+        }
     };
-    
+
+    const formFields: FormField[] = [
+        {
+            id: "name",
+            label: "Nombre completo",
+            type: "text",
+            placeholder: "Ej. Juan Pérez",
+            value: name,
+            onChange: (e) => setName(e.target.value),
+            required: true,
+        },
+        {
+            id: "email",
+            label: "Email",
+            type: "email",
+            placeholder: "correo@example.com",
+            value: email,
+            onChange: (e) => setEmail(e.target.value),
+            required: true,
+        },
+        {
+            id: "password",
+            label: "Contraseña",
+            type: "password",
+            placeholder: "••••••••",
+            value: password,
+            onChange: (e) => setPassword(e.target.value),
+            required: true,
+        },
+        {
+            id: "image",
+            label: "Imagen de perfil",
+            type: "text",
+            placeholder: "https://image.com/juanperez.jpg",
+            value: image,
+            onChange: (e) => setImage(e.target.value),
+        },
+    ];
+
     return (
-        <div className="register-container">
-            <div className="register-card">
-                <h1>Register</h1>
-                <form onSubmit={handleRegister}>
-                    <div className="input-group">
-                        <label> Name </label>
-                        <input 
-                            type="text"
-                            placeholder="Ej. Juan Pérez"
-                            value = {name}
-                            onChange = {(event) => setName(event.target.value)}
-                            required
-                        />
-                    </div>
-                    <div className="input-group">
-                        <label> Email </label>
-                        <input 
-                            type="email"
-                            placeholder="correo@example.com"
-                            value={email}
-                            onChange = {(event) => setEmail(event.target.value)}
-                            required
-                        />
-                    </div>
-                    <div className="input-group">
-                        <label> Password </label>
-                        <input 
-                            type='password'
-                            placeholder="••••••••"
-                            value = {password}
-                            onChange = {(event) => setPassword(event.target.value)}
-                            required
-                        /> 
-                    </div>
-                    <div className="input-group">
-                        <label> Image </label>
-                        <input 
-                            type="text"
-                            placeholder="https://image.com/juanperez.jpg"
-                            value = {image}
-                            onChange={(event) => setImage(event.target.value)}
-                        /> 
-                    </div>
-                    {error && <p>{error}</p>}
-            
-                    <button type="submit" className="submit-btn">
-                        Create account
-                    </button>
-                </form>
-            </div>
-        </div>
-    )
-}
+        <AuthForm
+            title="Creá tu cuenta"
+            fields={formFields}
+            onSubmit={handleRegister}
+            submitText="Crear tu cuenta"
+            globalError={error}
+        />
+    );
+};
 
 export default Register;
