@@ -1,19 +1,19 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import type { LoginFormValues } from "../../form/login.schema.ts";
-import { loginSchema } from "../../form/login.schema.ts";
-import type { Usuario } from "../../types/types.ts";
-import "./Login.css";
 import { toast } from "react-toastify";
+import type { LoginFormValues } from "../../form/login.schema.ts";
+import type { Usuario, FormField } from "../../types/types.ts";
+import { loginSchema } from "../../form/login.schema.ts";
 import { login } from "../../services/api/auth.service.ts";
 import { getUser } from "../../services/api/user.service.ts";
+import AuthForm from "../../components/auth-form/AuthForm.tsx";
 
-type Props = {
+type LoginProps = {
 	user: Usuario | null;
 	setUser: (user: Usuario | null) => void;
 };
 
-const Login = ({ user, setUser }: Props) => {
+const Login = ({ user, setUser }: LoginProps) => {
 	const navigate = useNavigate();
 
 	useEffect(() => {
@@ -30,8 +30,6 @@ const Login = ({ user, setUser }: Props) => {
 		e.preventDefault();
 
 	 	const result = loginSchema.safeParse({ email, password });
-
-		/*REVISAR */
 
 		if (!result.success) {
 			const newErrors = result.error.issues.reduce(
@@ -51,62 +49,48 @@ const Login = ({ user, setUser }: Props) => {
 		setErrors({});
 
 		try {
-			const response = await login(result.data);
-			
+			await login(result.data);
 			const userLogueado = await getUser();
-		
 			setUser(userLogueado);
-
 			navigate("/");
-
 		} catch (error) {
 			console.error("Error al iniciar sesión:", error);
 			toast.error("Credenciales inválidas, verificá tus datos.");
 		}
 	};
 
+	const formFields: FormField[] = [
+		{
+			id: "email",
+			label: "Email",
+			type: "email",
+			placeholder: "Escriba su e-mail",
+			value: email,
+			onChange: (e) => setEmail(e.target.value),
+			error: errors.email,
+		},
+		{
+			id: "password",
+			label: "Contraseña",
+			type: "password",
+			placeholder: "Escriba su contraseña",
+			value: password,
+			onChange: (e) => setPassword(e.target.value),
+			error: errors.password,
+		},
+	];
+
 	return (
-		<div className="login-container">
-			<h2>Login</h2>
-
-			<form onSubmit={handleSubmit} className="login-form">
-				<div className="form-group">
-					<label>Email</label>
-					<input
-						type="email"
-						placeholder="Escriba su e-mail"
-						value={email}
-						onChange={(e) => setEmail(e.target.value)}
-					/>
-					{errors.email && <span className="error-text">{errors.email}</span>}
-				</div>
-
-				<div className="form-group">
-					<label>Password</label>
-					<input
-						type="password"
-						placeholder="Escriba su contraseña"
-						value={password}
-						onChange={(e) => setPassword(e.target.value)}
-					/>
-					{errors.password && (
-						<span className="error-text">{errors.password}</span>
-					)}
-				</div>
-
-				<button type="submit" className="login-button">
-					Iniciar sesión
-				</button>
-			</form>
-
-			<span
-				className="create-account-link"
-				onClick={() => navigate("/register")}
-				style={{ cursor: "pointer" }}
-			>
-				Crear una cuenta nueva
-			</span>
-		</div>
+		<AuthForm
+			title="Iniciar sesión"
+			fields={formFields}
+			onSubmit={handleSubmit}
+			submitText="Ingresar"
+			bottomLink={{
+				text: "Creá tu cuenta",
+				onClick: () => navigate("/register"),
+			}}
+		/>
 	);
 };
 

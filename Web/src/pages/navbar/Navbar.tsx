@@ -6,7 +6,7 @@ import TextButton from "../../components/button/TextButton.tsx";
 
 type Props = {
 	user: Usuario | null;
-	setUser: (user: Usuario | null) => void; // Esta función la usamos para actualizar el estado global
+	setUser: (user: Usuario | null) => void;
 };
 
 const Navbar = ({ user, setUser }: Props) => {
