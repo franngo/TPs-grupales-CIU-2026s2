@@ -15,20 +15,15 @@ const UserProfile = ({user} : UserProfileProps) => {
     const [searchParams, setSearchParams] = useSearchParams();
     const currentPage = Number(searchParams.get("page")) || 1;
 
-    {/*Si llegamos a este componente y no hay path parameter id es porque accedimos a la vista del perfil propio y no a la de perfil ajeno.*/}
-    {/*También contemplamos el caso borde de si se accedió mediante la otra url pero al perfil del propio usuario loggeado.*/}
+    // Si llegamos a este componente y no hay path parameter id es porque accedimos a la vista del perfil propio y no a la de perfil ajeno.
+    // También contemplamos el caso borde de si se accedió mediante la otra url pero al perfil del propio usuario loggeado.
     const esPerfilPropio = !id || id===user?.id;
 
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
 
-    //Este es el Usuario recuperado
     const [profile, setProfile] = useState<Usuario | SimpleUser | null>(null);
-
-    // Esta es la page con productos mostrada (solo del usuario ajeno)
     const [userProductsData, setUserProductsData] = useState<PaginatedResponse<SimpleProduct> | null>(null);
-
-    // Estas son la distintas opciones activables para el perfil propio
     const [activeTab, setActiveTab] = useState<'liked' | 'sales' | 'purchases' | 'myProducts'>('liked');
 
     useEffect(() => {
@@ -57,7 +52,7 @@ const UserProfile = ({user} : UserProfileProps) => {
 
         fetchUser();
     }, [id, esPerfilPropio, currentPage]); 
-    //id y esPerfilPropio las tenemos en el array de dependencias para cubrir el caso de que estoy en un perfil de usuario y le doy a "mi perfil" en el navbar, lo cual hace que id y, por ende, esPerfilPropio cambien, por lo que deberíamos volver a ejecutar el efecto.
+    // id y esPerfilPropio las tenemos en el array de dependencias para cubrir el caso de que estoy en un perfil de usuario y le doy a "mi perfil" en el navbar, lo cual hace que id y, por ende, esPerfilPropio cambien, por lo que deberíamos volver a ejecutar el efecto.
 
     // Estos son los handlers de paginación para el perfil ajeno (no para el propio porque en ese no usamos paginación) (Pensar si está bien eso)
     const handlePrevPage = () => {

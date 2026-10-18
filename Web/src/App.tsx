@@ -69,7 +69,6 @@ const App = () => {
                 <Route path="/categories/:id" element={<CategoriesById user={user} />} />
                 <Route path="/product/:id" element={<ProductId user={user}/>} />
                 <Route path="/users/:id" element={<UserProfile user={user} />} />
-                
 
                 <Route element={<ProtectedRoute user={user} />}>
                     <Route path="/editProduct/:productId" element={<EditProduct user={user} />} />

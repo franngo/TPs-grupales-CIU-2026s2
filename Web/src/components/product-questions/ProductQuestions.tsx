@@ -1,10 +1,7 @@
 import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
-import type { Usuario } from "../../types/types.ts";
-// Si Question no está exportado en types, decláralo o expórtalo.
-import type { Question } from "../../types/types.ts";
+import type { Usuario, Question } from "../../types/types";
 import { askQuestion, answerQuestion } from "../../services/api/product.service.ts";
-
 
 interface ProductQuestionsProps {
 	productId: string;

@@ -8,7 +8,6 @@ const url = API_URL;
 
 export const getProducts = async (page: number) => {
 	const response = await Axios.get(`${url}/products`, { params: { page } });
-	console.log("response", response.data);
 	return response.data;
 };
 
