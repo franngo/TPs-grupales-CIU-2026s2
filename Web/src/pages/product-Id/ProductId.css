@@ -157,6 +157,11 @@
 	margin: 5px 0 0 0;
 }
 
+.out-of-stock {
+	color: red;
+	font-weight: bold;
+}
+
 .quantity-selector {
 	margin-bottom: 30px;
 	display: flex;
@@ -174,10 +179,10 @@
 	background-color: #3483fa;
 	color: #fff;
 	border: none;
-	border-radius: 6px;
+	border-radius: 10px;
 	padding: 15px;
 	font-size: 16px;
-	font-weight: 600;
+	font-weight: 400;
 	cursor: pointer;
 	text-align: center;
 	width: 100%;
@@ -187,23 +192,10 @@
 	background-color: #2968c8;
 }
 
-.btn-secondary {
-	background-color: rgba(65, 137, 230, 0.15);
-	color: #3483fa;
-	border: none;
-	border-radius: 6px;
-	padding: 15px;
-	font-size: 16px;
-	font-weight: 600;
-	cursor: pointer;
-	width: 100%;
-}
-
 .mt-10 {
-	margin-top: 10px;
+	margin-top: 15px;
 }
 
-/* Secciones genéricas */
 .product-section h2 {
 	font-size: 24px;
 	font-weight: 400;

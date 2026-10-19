@@ -42,7 +42,7 @@ const ProductSummary = ({ product, user, isFavorite, setIsFavorite, isOwner } : 
             return;
         }
 
-        if(user.id==product.owner.id) {
+        if(user.id === product.owner.id) {
             toast.error("No podés comprar tu propio producto.");
             return;
         }
@@ -53,17 +53,23 @@ const ProductSummary = ({ product, user, isFavorite, setIsFavorite, isOwner } : 
                 amount: quantity
             };
 
-            updateUserCart(
-                nuevoCarrito
-            );
-
+            updateUserCart(nuevoCarrito);
             toast.success("Producto agregado al carrito");
         } catch (error) {
             console.error("Error al agregar al carrito", error);
         };
     }
 
-    const productStock = (product as Product).stock ?? 1;
+    const productStock = product.stock ?? 1;
+
+    let stockDisplay = "";
+    if (productStock === 0) {
+        stockDisplay = "Sin stock";
+    } else if (productStock >= 100) {
+        stockDisplay = "+100 disponibles";
+    } else {
+        stockDisplay = `${productStock} disponibles`;
+    }
 
     return (
         <div className="product-info-panel">
@@ -81,8 +87,8 @@ const ProductSummary = ({ product, user, isFavorite, setIsFavorite, isOwner } : 
             <div className="product-price-section">
                 <span className="price-amount">$ {product.price.toLocaleString("es-AR")}</span>
                 <span className="installments">
-							En 12 cuotas de $ {(product.price / 12).toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-						</span>
+                      En 12 cuotas de $ {(product.price / 12).toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                   </span>
             </div>
 
             <div className="shipping-info">
@@ -90,24 +96,39 @@ const ProductSummary = ({ product, user, isFavorite, setIsFavorite, isOwner } : 
             </div>
 
             <div className="stock-info">
-                <p className="stock-title">Stock disponible</p>
-                <p className="stock-amount">+{productStock} disponibles</p>
+                <p className="stock-title">Stock Disponible:</p>
+                <p className={`stock-amount ${productStock === 0 ? "out-of-stock" : ""}`}>
+                    {stockDisplay}
+                </p>
             </div>
 
             <div className="quantity-selector">
                 <label>Cantidad:</label>
-                <select value={quantity} onChange={(e) => setQuantity(Number(e.target.value))}>
-                    {[...Array(Math.min(productStock, 10))].map((_, i) => (
-                        <option key={i + 1} value={i + 1}>{i + 1} unidad{i > 0 && 'es'}</option>
-                    ))}
+                <select
+                    value={quantity}
+                    onChange={(e) => setQuantity(Number(e.target.value))}
+                    disabled={productStock === 0}
+                >
+                    {productStock === 0 ? (
+                        <option value={0}>0 unidades</option>
+                    ) : (
+                        [...Array(Math.min(productStock, 10))].map((_, i) => (
+                            <option key={i + 1} value={i + 1}>{i + 1} unidad{i > 0 && 'es'}</option>
+                        ))
+                    )}
                 </select>
             </div>
 
-            <button className="btn-primary" onClick={handleAddToCart}>
+            <button
+                className="btn-primary"
+                onClick={handleAddToCart}
+                disabled={productStock === 0}
+            >
                 Agregar al carrito
             </button>
+
             {isOwner && (
-                <button className="btn-secondary mt-10" onClick={() => navigate(`/editProduct/${product.id}`)}>
+                <button className="btn-primary mt-10" onClick={() => navigate(`/editProduct/${product.id}`)}>
                     Editar publicación
                 </button>
             )}
