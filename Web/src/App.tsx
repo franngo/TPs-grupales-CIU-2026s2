@@ -4,7 +4,6 @@ import { ToastContainer } from "react-toastify";
 import type { Usuario } from "./types/types";
 import "react-toastify/dist/ReactToastify.css";
 import {
-    Navbar,
     Home,
     Login,
     Register,
@@ -20,6 +19,7 @@ import {
     NoResults
 } from "./pages"
 import {
+    Navbar,
     Loading,
     ProtectedRoute
 } from "./components"

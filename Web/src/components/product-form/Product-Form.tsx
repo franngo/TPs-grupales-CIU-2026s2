@@ -1,0 +1,279 @@
+import { useEffect, useState } from "react";
+import type { DraftProduct } from "../../types/types.ts";
+import "./ProductForm.css";
+
+interface ProductFormProps {
+    title: string;
+    submitText: string;
+    initialData: DraftProduct;
+    categories: { id: string; name: string }[];
+    onSubmit: (formData: DraftProduct) => void;
+}
+
+const ProductForm = ({
+                         title,
+                         submitText,
+                         initialData,
+                         categories,
+                         onSubmit,
+                     }: ProductFormProps) => {
+    const [formData, setFormData] = useState<DraftProduct>(initialData);
+    const [newImage, setNewImage] = useState("");
+    const [newCharName, setNewCharName] = useState("");
+    const [newCharValue, setNewCharValue] = useState("");
+
+    // Sincroniza el estado si initialData cambia (útil cuando EditProduct termina de cargar)
+    useEffect(() => {
+        setFormData(initialData);
+    }, [initialData]);
+
+    const handleInputChange = (
+        e: React.ChangeEvent<
+            HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+        >,
+    ) => {
+        const { name, value } = e.target;
+
+        if (name === "price" || name === "stock") {
+            const numValue = Number(value);
+            if (numValue < 0) return;
+            setFormData((prev) => ({ ...prev, [name]: numValue }));
+        } else {
+            setFormData((prev) => ({ ...prev, [name]: value }));
+        }
+    };
+
+    const handleShippingChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const numValue = Number(e.target.value);
+        if (numValue < 0) return;
+        setFormData((prev) => ({ ...prev, shipping: { price: numValue } }));
+    };
+
+    const handleAddImage = () => {
+        const image = newImage.trim();
+        if (!image) return;
+        setFormData((prev) => ({
+            ...prev,
+            images: [...(prev.images || []), image],
+        }));
+        setNewImage("");
+    };
+
+    const handleRemoveImage = (indexToRemove: number) => {
+        setFormData((prev) => ({
+            ...prev,
+            images: (prev.images || []).filter((_, index) => index !== indexToRemove),
+        }));
+    };
+
+    const handleAddCharacteristic = () => {
+        const name = newCharName.trim();
+        const value = newCharValue.trim();
+        if (!name || !value) return;
+
+        setFormData((prev) => ({
+            ...prev,
+            characteristics: [
+                ...(prev.characteristics || []),
+                { name, value },
+            ],
+        }));
+        setNewCharName("");
+        setNewCharValue("");
+    };
+
+    const handleRemoveCharacteristic = (indexToRemove: number) => {
+        setFormData((prev) => ({
+            ...prev,
+            characteristics: (prev.characteristics || []).filter(
+                (_, index) => index !== indexToRemove,
+            ),
+        }));
+    };
+
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        onSubmit(formData);
+    };
+
+    return (
+        <div className="edit-page-wrapper">
+            <div className="edit-container">
+                <h1 className="edit-title">{title}</h1>
+
+                <form onSubmit={handleSubmit} className="edit-form">
+                    <div className="edit-grid">
+                        <div className="edit-field">
+                            <label>Título</label>
+                            <input
+                                name="title"
+                                value={formData.title}
+                                onChange={handleInputChange}
+                                className="edit-input"
+                                placeholder="Título del producto..."
+                            />
+                        </div>
+                        <div className="edit-field">
+                            <label>Descripción</label>
+                            <textarea
+                                name="description"
+                                rows={5}
+                                value={formData.description}
+                                onChange={handleInputChange}
+                                className="edit-input"
+                                placeholder="Descripción..."
+                                style={{ resize: "vertical" }}
+                            />
+                        </div>
+                        <div className="edit-field">
+                            <label>Precio</label>
+                            <input
+                                name="price"
+                                type="number"
+                                min="0"
+                                step="any"
+                                value={formData.price || ""}
+                                onChange={handleInputChange}
+                                className="edit-input"
+                            />
+                        </div>
+                        <div className="edit-field">
+                            <label>Stock</label>
+                            <input
+                                name="stock"
+                                type="number"
+                                min="0"
+                                step="1"
+                                value={formData.stock || ""}
+                                onChange={handleInputChange}
+                                className="edit-input"
+                            />
+                        </div>
+                        <div className="edit-field">
+                            <label>Envío</label>
+                            <input
+                                name="shipping"
+                                type="number"
+                                min="0"
+                                step="any"
+                                value={formData.shipping?.price ?? ""}
+                                onChange={handleShippingChange}
+                                className="edit-input"
+                            />
+                        </div>
+                        <div className="edit-field">
+                            <label>Categoría</label>
+                            <select
+                                name="categoryId"
+                                value={formData.categoryId}
+                                onChange={handleInputChange}
+                                className="edit-input"
+                            >
+                                <option value="" disabled>
+                                    Seleccionar categoría
+                                </option>
+                                {categories.map((cat) => {
+                                    const formattedName =
+                                        cat.name.charAt(0).toUpperCase() + cat.name.slice(1);
+                                    return (
+                                        <option key={cat.id} value={cat.id}>
+                                            {formattedName}
+                                        </option>
+                                    );
+                                })}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div className="edit-section">
+                        <label>Imágenes</label>
+                        <div className="list-input-container">
+                            <input
+                                value={newImage}
+                                onChange={(e) => setNewImage(e.target.value)}
+                                placeholder="Agregá acá la url de tu imagen."
+                                className="edit-input"
+                            />
+                            <button
+                                type="button"
+                                onClick={handleAddImage}
+                                className="btn-primary small"
+                            >
+                                Agregar Imagen
+                            </button>
+                        </div>
+                        {(!formData.images || formData.images.length === 0) ? (
+                            <p className="p-product-form">No agregaste ninguna imagen</p>
+                        ) : (
+                            <ul className="edit-list">
+                                {formData.images.map((img, idx) => (
+                                    <li key={idx} className="edit-list-item">
+                                        <span>{img}</span>
+                                        <button
+                                            type="button"
+                                            onClick={() => handleRemoveImage(idx)}
+                                            className="btn-delete"
+                                        >
+                                            Eliminar
+                                        </button>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </div>
+
+                    <div className="edit-section">
+                        <label>Características</label>
+                        <div className="list-input-container">
+                            <input
+                                value={newCharName}
+                                onChange={(e) => setNewCharName(e.target.value)}
+                                placeholder="Clave"
+                                className="edit-input"
+                            />
+                            <input
+                                value={newCharValue}
+                                onChange={(e) => setNewCharValue(e.target.value)}
+                                placeholder="Valor"
+                                className="edit-input"
+                            />
+                            <button
+                                type="button"
+                                onClick={handleAddCharacteristic}
+                                className="btn-primary small"
+                            >
+                                Agregar
+                            </button>
+                        </div>
+                        {(!formData.characteristics || formData.characteristics.length === 0) ? (
+                            <p className="p-product-form">No agregaste ninguna característica</p>
+                        ) : (
+                            <ul className="edit-list">
+                                {formData.characteristics.map((char, idx) => (
+                                    <li key={idx} className="edit-list-item">
+                               <span>
+                                  {char.name}: {char.value}
+                               </span>
+                                        <button
+                                            type="button"
+                                            onClick={() => handleRemoveCharacteristic(idx)}
+                                            className="btn-delete"
+                                        >
+                                            Eliminar
+                                        </button>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </div>
+
+                    <button type="submit" className="btn-primary large">
+                        {submitText}
+                    </button>
+                </form>
+            </div>
+        </div>
+    );
+};
+
+export default ProductForm;
