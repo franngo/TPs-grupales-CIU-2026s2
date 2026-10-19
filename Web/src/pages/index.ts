@@ -1,4 +1,3 @@
-export { default as Navbar } from "./navbar/Navbar.tsx";
 export { default as Home } from "./home/HomePage.tsx";
 export { default as Login } from "./login/Login.tsx";
 export { default as Register } from "./register/Register.tsx";

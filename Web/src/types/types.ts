@@ -31,7 +31,7 @@ export interface DraftProduct {
 	stock: number;
 	characteristics: Characteristic[];
 	categoryId: string;
-	shipping: { price: number };
+	shipping: { price: number }; // Posible refactor a shippingPrice: Number.
 }
 
 export interface Item {
