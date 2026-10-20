@@ -19,6 +19,8 @@ export const toSimpleProductDTO = (product) => {
 		title: product.title,
 		description: product.description,
 		images: product.images,
+		stock: product.stock,
+		characteristics: product.characteristics,
 		category: toCategoryDTO(product.category),
 		price: product.price,
 		shipping: toShippingDTO(product.shipping)
