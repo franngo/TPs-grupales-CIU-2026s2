@@ -12,21 +12,6 @@ export const toCategoryDTO = (category) => {
 	}
 };
 
-export const toSimpleProductDTO = (product) => {
-	return {
-		id: product.id,
-		owner: toSimpleUserDTO(product.owner),
-		title: product.title,
-		description: product.description,
-		images: product.images,
-		category: toCategoryDTO(product.category),
-		price: product.price,
-		shipping: toShippingDTO(product.shipping),
-		stock: product.stock,
-		characteristics: product.characteristics
-	}
-};
-
 export const toItemDTO = (item) => {
 	return {
 		product: toSimpleProductDTO(item.product),
@@ -57,6 +42,15 @@ export const toProductDTO = (product) => {
 	}
 };
 
+export const toProductPageDTO = (productPage) => {
+	return {
+		amountOfPages: productPage.amountOfPages,
+		currentPage: productPage.currentPage,
+		items: productPage.items.map(toSimpleProductDTO),
+		amountOfElements: productPage.amountOfElements
+	}
+};
+
 export const toPurchaseHistoryDTO = (purchaseHistory) => {
 	return {
 		items: purchaseHistory.items.map(toItemDTO),
@@ -75,12 +69,6 @@ export const toQuestionDTO = (question) => {
 	}
 };
 
-export const toShippingDTO = (shipping) => {
-	return {
-		price: shipping.price
-	}
-};
-
 export const toSaleHistoryDTO = (saleHistory) => {
 	return {
 		product: toSimpleProductDTO(saleHistory.product),
@@ -88,6 +76,36 @@ export const toSaleHistoryDTO = (saleHistory) => {
 		payment: toPaymentDTO(saleHistory.payment),
 		date: saleHistory.date,
 		user: toSimpleUserDTO(saleHistory.user)
+	}
+};
+
+export const toShippingDTO = (shipping) => {
+	return {
+		price: shipping.price
+	}
+};
+
+export const toSimpleProductDTO = (product) => {
+	return {
+		id: product.id,
+		owner: toSimpleUserDTO(product.owner),
+		title: product.title,
+		description: product.description,
+		images: product.images,
+		category: toCategoryDTO(product.category),
+		price: product.price,
+		shipping: toShippingDTO(product.shipping),
+		stock: product.stock,
+		characteristics: product.characteristics
+	}
+};
+
+export const toSimpleUserDTO = (user) => {
+	return {
+		id: user.id,
+		name: user.name,
+		email: user.email,
+		image: user.image
 	}
 };
 
@@ -101,23 +119,5 @@ export const toUserDTO = (user) => {
 		products: user.products.map(toSimpleProductDTO),
 		likedProducts: user.likedProducts.map(toSimpleProductDTO),
 		salesHistory: user.salesHistory.map(toSaleHistoryDTO)
-	}
-};
-
-export const toSimpleUserDTO = (user) => {
-	return {
-		id: user.id,
-		name: user.name,
-		email: user.email,
-		image: user.image
-	}
-};
-
-export const toProductPageDTO = (productPage) => {
-	return {
-		amountOfPages: productPage.amountOfPages,
-		currentPage: productPage.currentPage,
-		items: productPage.items.map(toSimpleProductDTO),
-		amountOfElements: productPage.amountOfElements
 	}
 };

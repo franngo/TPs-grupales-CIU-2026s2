@@ -3,11 +3,6 @@ export interface CartItem {
     amount : number;
 }
 
-export type LoginBody = {
-	email: string;
-	password: string;
-};
-
 export interface CartResponse {
     user : Usuario;
     items : CartItem[];
@@ -34,10 +29,26 @@ export interface DraftProduct {
 	shipping: { price: number }; // Posible refactor a shippingPrice: Number.
 }
 
+export interface FormField {
+	id: string;
+	label: string;
+	type: string;
+	placeholder?: string;
+	value: string;
+	onChange: (e: { target: { value: string } }) => void;
+	error?: string;
+	required?: boolean;
+}
+
 export interface Item {
 	product: SimpleProduct;
 	amount: number;
 }
+
+export type LoginBody = {
+	email: string;
+	password: string;
+};
 
 export interface PaginatedResponse<T> {
 	items: T[];
@@ -81,18 +92,6 @@ export interface PurchaseBody {
 	expirationDate: string;
 }
 
-export interface RegisterBody {
-    name : string;
-    email : string;
-    password : string;
-    image : string;
-}
-
-export interface UpdateCartBody {
-	productId: string;
-	amount: number;
-}
-
 export interface PurchaseHistory {
 	items: Item[];
 	payment: Payment;
@@ -105,6 +104,13 @@ export interface Question {
 	user: SimpleUser;
 	text: string;
 	response: string;
+}
+
+export interface RegisterBody {
+    name : string;
+    email : string;
+    password : string;
+    image : string;
 }
 
 export interface SaleHistory {
@@ -139,6 +145,11 @@ export interface SimpleUser {
 	image?: string;
 }
 
+export interface UpdateCartBody {
+	productId: string;
+	amount: number;
+}
+
 export interface Usuario {
 	id: string;
 	name: string;
@@ -148,15 +159,4 @@ export interface Usuario {
 	products?: SimpleProduct[];
 	purchaseHistory?: PurchaseHistory[]; 
 	salesHistory?: SaleHistory[];
-}
-
-export interface FormField {
-	id: string;
-	label: string;
-	type: string;
-	placeholder?: string;
-	value: string;
-	onChange: (e: { target: { value: string } }) => void;
-	error?: string;
-	required?: boolean;
 }
