@@ -1,5 +1,8 @@
 export { default as Navbar } from "./navbar/Navbar.tsx";
 export { default as Loading } from "./loading/Loading.tsx";
+export { default as CartItems } from "./cart-items/CartItems.tsx";
+export { default as CartSummary } from "./cart-summary/CartSummary.tsx";
+export { default as Pagination } from "./pagination/Pagination.tsx";
 export { default as ProtectedRoute } from "./protected-route/ProtectedRoute.tsx";
 export { default as BlueButton } from "./blue-button/BlueButton.tsx";
 export { default as TextButton } from "./text-button/TextButton.tsx";

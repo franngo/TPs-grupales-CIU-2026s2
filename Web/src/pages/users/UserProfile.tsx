@@ -2,16 +2,16 @@ import { useEffect, useState } from 'react';
 import { useParams, useSearchParams, useNavigate, Link } from 'react-router-dom';
 import type { Usuario, SimpleUser, SimpleProduct, PaginatedResponse } from "../../types/types.ts";
 import { getUser, getUserById, getUserProducts } from '../../services/api/user.service.ts';
+import { ProductGrid, Pagination, BlueButton } from '../../components/';
 import { removeToken } from '../../services/storage.ts';
-import ProductGrid from '../../components/product-grid/ProductGrid.tsx';
-import Pagination from '../../components/pagination/Pagination.tsx';
 import "./UserProfile.css"
 
 interface UserProfileProps {
-  user: Usuario | null;
+    user: Usuario | null;
+    setUser: (user: Usuario | null) => void;
 }
 
-const UserProfile = ({user} : UserProfileProps) => {
+const UserProfile = ({user, setUser} : UserProfileProps) => {
     const { id } = useParams();
     const navigate = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
@@ -96,18 +96,22 @@ const UserProfile = ({user} : UserProfileProps) => {
 
             {esPerfilPropio && isCompleteUser(profile) && (
             <div className="profile-actions">
-                <Link to="/newProduct" className="btn-primary">
-                + Agregar producto
-                </Link>
-                <button 
-                onClick={() => {
-                    removeToken();
-                    navigate("/login");
-                }}
-                className="btn-secondary"
+                <BlueButton
+                    variant="primary"
+                    onClick={() => navigate("/newProduct")}
                 >
-                Logout
-                </button>
+                    + Agregar producto
+                </BlueButton>
+                <BlueButton
+                    variant="secondary"
+                    onClick={() => {
+                        removeToken();
+                        setUser(null);
+                        navigate("/");
+                    }}
+                >
+                    Logout
+                </BlueButton>
             </div>
             )}
         </div>

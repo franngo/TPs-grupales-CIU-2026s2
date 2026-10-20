@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import { purchase } from "../../services/api/purchase.service.ts";
 import type { PurchaseFormValues } from "../../form/purchase.schema.ts";
-import { purchaseSchema } from "../../form/purchase.schema.ts";
-import CartSummary from "../../components/cart-summary/CartSummary.tsx";
 import type { CartResponse } from "../../types/types.ts";
+import { CartSummary, BlueButton } from "../../components/";
+import { purchaseSchema } from "../../form/purchase.schema.ts";
+import { purchase } from "../../services/api/purchase.service.ts";
 import { getUserCart } from "../../services/api/cart.service.ts";
 import "./Purchase.css"
 
@@ -139,9 +139,12 @@ const Purchase = () => {
                         {errors.expirationDate && <span className="purchase-error-text">{errors.expirationDate}</span>}
                     </div>
 
-                    <button type="submit" className="purchase-submit-button">
+                    <BlueButton
+                        variant="purchase"
+                        type="submit"
+                    >
                         Comprar
-                    </button>
+                    </BlueButton>
                 </form>
             </div>
 

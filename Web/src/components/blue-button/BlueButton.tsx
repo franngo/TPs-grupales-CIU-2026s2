@@ -2,12 +2,18 @@ import React from "react";
 import "./BlueButton.css";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-	variant?: "primary" | "secondary" | "auth" | "purchase" | "no-results";
+	variant?: "primary" | "secondary" | "auth" | "purchase" | "no-results" | "link";
 	size?: "small" | "medium" | "full-width";
 	className?: string;
 }
 
-const BlueButton = ({ variant = "primary", size = "medium", className = "", children, ...props }: ButtonProps) => {
+const BlueButton = ({
+						variant = "primary",
+						size = "medium",
+						className = "",
+						children,
+						...props
+					}: ButtonProps) => {
 
 	const variantClass = {
 		primary: "btn-primary",
@@ -15,6 +21,7 @@ const BlueButton = ({ variant = "primary", size = "medium", className = "", chil
 		auth: "auth-submit-btn",
 		purchase: "purchase-submit-button",
 		"no-results": "no-results-btn",
+		link: "btn-link",
 	}[variant];
 
 	const sizeClass = size === "medium" ? "" : size;

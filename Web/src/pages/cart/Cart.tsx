@@ -2,10 +2,8 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import type { CartResponse } from "../../types/types.ts";
 import { getUserCart, updateUserCart, deleteProductUserCart } from "../../services/api/cart.service.ts";
-import CartItems from "./../../components/cart-items/CartItems.tsx";
-import CartSummary from "./../../components/cart-summary/CartSummary.tsx";
+import { CartItems, CartSummary, BlueButton } from "../../components/";
 import "./Cart.css";
-
 
 const Cart = () => {
     const [cart, setCart] = useState<CartResponse | null>(null);
@@ -99,9 +97,13 @@ const Cart = () => {
                         total={total}
                         isEmpty={isEmpty}
                         actionButton={
-                            <button className="btn-primary full-width" onClick={() => navigate("/purchase")}>
+                            <BlueButton
+                                variant="primary"
+                                size="full-width"
+                                onClick={() => navigate("/purchase")}
+                            >
                                 Comprar
-                            </button>
+                            </BlueButton>
                         }
                     />
                 </div>

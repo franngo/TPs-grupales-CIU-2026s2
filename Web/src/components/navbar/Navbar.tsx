@@ -36,7 +36,7 @@ const Navbar = ({ user, setUser }: Props) => {
 	const handleLogout = () => {
 		removeToken();
 		setUser(null);
-		navigate("/login");
+		navigate("/");
 	};
 
 	return (
