@@ -123,7 +123,6 @@ const ProductForm = ({
                                 onChange={handleInputChange}
                                 className="edit-input"
                                 placeholder="Descripción..."
-                                style={{ resize: "vertical" }}
                             />
                         </div>
                         <div className="edit-field">

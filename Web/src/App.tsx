@@ -27,27 +27,25 @@ import { getUser } from "./services/api/user.service";
 import { getToken } from "./services/storage";
 
 const App = () => {
-	const [user, setUser] = useState<Usuario | null>(null);
 	const tokenUser = getToken();
+    const [user, setUser] = useState<Usuario | null>(null);
 	const [error, setError] = useState<string | null>(null);
-    const [isLoadingSession, setIsLoadingSession] = useState(true); 
-	
-	useEffect(() => {
-		if (tokenUser) {
-			getUser()
-				.then((user) => {
-					setUser(user);
-				})
-				.catch((e) => {
-					setError(e);
-				})
-        .finally(() => {
-          setIsLoadingSession(false);
-        });
-		} else {
-      setIsLoadingSession(false);
-    }
-	}, []);
+    const [isLoadingSession, setIsLoadingSession] = useState(!!tokenUser);
+
+    useEffect(() => {
+        if (tokenUser) {
+            getUser()
+                .then((user) => {
+                    setUser(user);
+                })
+                .catch((e) => {
+                    setError(e);
+                })
+                .finally(() => {
+                    setIsLoadingSession(false);
+                });
+        }
+    }, [tokenUser]);
 
   if (isLoadingSession) {
     return (

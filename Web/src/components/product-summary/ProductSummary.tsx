@@ -63,7 +63,8 @@ const ProductSummary = ({ product, user, isFavorite, setIsFavorite, isOwner } : 
 
     const productStock = product.stock ?? 1;
 
-    let stockDisplay = "";
+    let stockDisplay: string;
+
     if (productStock === 0) {
         stockDisplay = "Sin stock";
     } else if (productStock >= 100) {
