@@ -1,6 +1,8 @@
 export { default as Navbar } from "./navbar/Navbar.tsx";
 export { default as Loading } from "./loading/Loading.tsx";
 export { default as ProtectedRoute } from "./protected-route/ProtectedRoute.tsx";
+export { default as BlueButton } from "./blue-button/BlueButton.tsx";
+export { default as TextButton } from "./text-button/TextButton.tsx";
 export { default as ProductGrid } from "./product-grid/ProductGrid.tsx";
 export { default as ProductGallery } from "./product-gallery/ProductGallery.tsx";
 export { default as ProductQuestions } from "./product-questions/ProductQuestions.tsx";

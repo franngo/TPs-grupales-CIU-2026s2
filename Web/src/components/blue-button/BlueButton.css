@@ -1,0 +1,35 @@
+.btn-primary {
+	background-color: #3483fa;
+	color: #fff;
+	border: none;
+	border-radius: 10px;
+	padding: 15px;
+	font-size: 16px;
+	font-weight: 400;
+	cursor: pointer;
+	text-align: center;
+	transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+	background-color: #2968c8;
+}
+
+.btn-primary:disabled {
+	background-color: #a5c8fa;
+	cursor: not-allowed;
+}
+
+.full-width {
+	width: 100%;
+}
+
+.small {
+	padding: 8px 12px;
+	font-size: 14px;
+	width: auto;
+}
+
+.mt-10 {
+	margin-top: 10px;
+}

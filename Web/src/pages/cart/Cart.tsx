@@ -65,7 +65,6 @@ const Cart = () => {
     return (
         <div className="cart-page-container">
             <div className="cart-layout">
-                {/* Columna Principal */}
                 <div className="cart-main-col">
                     {isEmpty ? (
                         <div className="cart-card empty-state">
@@ -92,7 +91,6 @@ const Cart = () => {
                     )}
                 </div>
 
-                {/* Columna de Resumen */}
                 <div className="cart-summary-col">
                     <CartSummary 
                         itemsCount={cart.items.length}

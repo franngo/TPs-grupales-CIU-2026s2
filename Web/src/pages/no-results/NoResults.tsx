@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { BlueButton } from "../../components";
 import "./NoResults.css";
 
 interface NoResultsProps {
@@ -18,9 +19,12 @@ const NoResults = ({
 				<div className="no-results-icon">🔍</div>
 				<h2 className="no-results-title">{title}</h2>
 				<p className="no-results-message">{message}</p>
-				<button className="no-results-btn" onClick={() => navigate("/")}>
+				<BlueButton
+					variant="no-results"
+					onClick={() => navigate("/")}
+				>
 					Volver al Inicio
-				</button>
+				</BlueButton>
 			</div>
 		</div>
 	);

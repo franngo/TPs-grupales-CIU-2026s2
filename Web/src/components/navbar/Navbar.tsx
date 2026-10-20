@@ -1,8 +1,9 @@
-import "./Navbar.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import type { Usuario } from "../../types/types.ts";
-import TextButton from "../button/TextButton.tsx";
+import { removeToken } from "../../services/storage.ts"
+import { TextButton } from "../";
+import "./Navbar.css";
 
 type Props = {
 	user: Usuario | null;
@@ -33,8 +34,7 @@ const Navbar = ({ user, setUser }: Props) => {
 	};
 
 	const handleLogout = () => {
-		localStorage.removeItem("auth-token-ml");
-		localStorage.removeItem("user");
+		removeToken();
 		setUser(null);
 		navigate("/login");
 	};

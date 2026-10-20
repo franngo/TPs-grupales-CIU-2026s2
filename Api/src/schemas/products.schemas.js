@@ -21,7 +21,7 @@ export const productSchema = object({
 	stock: number()
 		.required("El stock es obligatorio")
 		.integer("El stock debe ser un número entero")
-		.min(0, "El stock no puede ser negativo"),
+		.min(1, "El stock debe ser mayor a 0"),
 
 	characteristics: array()
 		.of(

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { useParams, useSearchParams, Link } from 'react-router-dom';
+import { useParams, useSearchParams, useNavigate, Link } from 'react-router-dom';
 import type { Usuario, SimpleUser, SimpleProduct, PaginatedResponse } from "../../types/types.ts";
 import { getUser, getUserById, getUserProducts } from '../../services/api/user.service.ts';
+import { removeToken } from '../../services/storage.ts';
 import ProductGrid from '../../components/product-grid/ProductGrid.tsx';
 import Pagination from '../../components/pagination/Pagination.tsx';
 import "./UserProfile.css"
@@ -12,6 +13,7 @@ interface UserProfileProps {
 
 const UserProfile = ({user} : UserProfileProps) => {
     const { id } = useParams();
+    const navigate = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
     const currentPage = Number(searchParams.get("page")) || 1;
 
@@ -99,8 +101,8 @@ const UserProfile = ({user} : UserProfileProps) => {
                 </Link>
                 <button 
                 onClick={() => {
-                    localStorage.removeItem('auth-token-ml');
-                    window.location.href = "/login";
+                    removeToken();
+                    navigate("/login");
                 }}
                 className="btn-secondary"
                 >
