@@ -33,8 +33,6 @@ const Home = ({ loggedUser }: Props) => {
 			});
 	}, [currentPage]);
 
-	
-
 	const handleNextPage = () => {
 		if (currentPage < amountOfPages) {
 			setIsLoading(true);

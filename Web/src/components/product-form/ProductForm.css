@@ -7,7 +7,7 @@
 
 .p-product-form {
 	text-align: center;
-	padding: 10px 0;
+	padding: 30px 0;
 	color: #666666;
 }
 
@@ -66,6 +66,7 @@
 	outline: none;
 	transition: border-color 0.2s;
 	font-family: inherit;
+	resize: vertical;
 }
 
 .edit-input:focus {
@@ -85,32 +86,6 @@
 	display: flex;
 	gap: 15px;
 	align-items: stretch;
-}
-
-.btn-primary {
-	background-color: #3b82f6;
-	color: white;
-	border: none;
-	border-radius: 4px;
-	cursor: pointer;
-	font-size: 14px;
-	transition: background-color 0.2s;
-}
-
-.btn-primary:hover {
-	background-color: #2563eb;
-}
-
-.btn-primary.small {
-	padding: 0 20px;
-	white-space: nowrap;
-}
-
-.btn-primary.large {
-	padding: 14px;
-	margin-top: 25px;
-	font-size: 16px;
-	font-weight: 500;
 }
 
 .edit-list {

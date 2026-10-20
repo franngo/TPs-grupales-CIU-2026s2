@@ -29,7 +29,7 @@ const Categories = () => {
     if (error) return <p>Error: {error}</p>;
 
     const getAssetImagePath = (categoryName: string) => {
-        return `../../../public/categories-icons/${categoryName}.svg`; 
+        return `/categories-icons/${categoryName}.svg`;
     };
     
     return (

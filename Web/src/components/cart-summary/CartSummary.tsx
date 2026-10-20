@@ -30,7 +30,6 @@ const CartSummary = ({ itemsCount, priceTotal, shippingTotal, total, isEmpty, ac
                         <span>$ {total.toLocaleString("es-AR")}</span>
                     </div>
                     
-                    {/* Renderiza el botón solo si fue pasado como prop */}
                     {actionButton && <div className="summary-action">{actionButton}</div>}
                 </div>
             )}

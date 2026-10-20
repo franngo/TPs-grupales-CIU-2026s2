@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import type { Usuario, Question } from "../../types/types";
 import { askQuestion, answerQuestion } from "../../services/api/product.service.ts";
+import { BlueButton } from "../";
 
 interface ProductQuestionsProps {
 	productId: string;
@@ -73,9 +74,13 @@ const ProductQuestions = ({ productId, user, isOwner, initialQuestions = [] }: P
 					disabled={!user || isOwner}
 				></textarea>
 				<div className="ask-actions">
-					<button className="btn-primary" onClick={handleAskQuestion} disabled={!user || isOwner}>
+					<BlueButton
+						variant="primary"
+						onClick={handleAskQuestion}
+						disabled={!user || isOwner}
+					>
 						Preguntar
-					</button>
+					</BlueButton>
 				</div>
 			</div>
 
@@ -102,9 +107,13 @@ const ProductQuestions = ({ productId, user, isOwner, initialQuestions = [] }: P
 											value={replyText[q.id] || ""}
 											onChange={(e) => setReplyText({ ...replyText, [q.id]: e.target.value })}
 										/>
-										<button className="btn-primary small" onClick={() => handleReply(q.id)}>
+										<BlueButton
+											variant="primary"
+											size="small"
+											onClick={() => handleReply(q.id)}
+										>
 											Responder
-										</button>
+										</BlueButton>
 									</div>
 								)
 							)}

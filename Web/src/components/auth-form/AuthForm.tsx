@@ -1,4 +1,5 @@
 import type {FormField} from "../../types/types.ts";
+import { BlueButton } from "../"
 import "./AuthForm.css";
 
 interface AuthFormProps {
@@ -38,9 +39,12 @@ const AuthForm = ({ title, fields, onSubmit, submitText, globalError, bottomLink
                     {globalError && <p className="auth-global-error">{globalError}</p>}
 
                     <div className="auth-button-container">
-                        <button type="submit" className="auth-submit-btn">
+                        <BlueButton
+                            variant="auth"
+                            type="submit"
+                        >
                             {submitText}
-                        </button>
+                        </BlueButton>
                     </div>
                 </form>
 

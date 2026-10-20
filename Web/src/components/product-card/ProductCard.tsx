@@ -64,7 +64,6 @@ const ProductCard = ({ user, product }: ProductCardProps) => {
 		<div
 			className="product-card"
 			onClick={handleCardClick}
-			style={{ cursor: "pointer" }}
 		>
 			<span
 				className={`favorite-icon ${isFavorite ? "active" : ""}`}

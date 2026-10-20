@@ -27,27 +27,25 @@ import { getUser } from "./services/api/user.service";
 import { getToken } from "./services/storage";
 
 const App = () => {
-	const [user, setUser] = useState<Usuario | null>(null);
 	const tokenUser = getToken();
+    const [user, setUser] = useState<Usuario | null>(null);
 	const [error, setError] = useState<string | null>(null);
-    const [isLoadingSession, setIsLoadingSession] = useState(true); 
-	
-	useEffect(() => {
-		if (tokenUser) {
-			getUser()
-				.then((user) => {
-					setUser(user);
-				})
-				.catch((e) => {
-					setError(e);
-				})
-        .finally(() => {
-          setIsLoadingSession(false);
-        });
-		} else {
-      setIsLoadingSession(false);
-    }
-	}, []);
+    const [isLoadingSession, setIsLoadingSession] = useState(!!tokenUser);
+
+    useEffect(() => {
+        if (tokenUser) {
+            getUser()
+                .then((user) => {
+                    setUser(user);
+                })
+                .catch((e) => {
+                    setError(e);
+                })
+                .finally(() => {
+                    setIsLoadingSession(false);
+                });
+        }
+    }, [tokenUser]);
 
   if (isLoadingSession) {
     return (
@@ -68,13 +66,13 @@ const App = () => {
                 <Route path="/categories" element={<Categories />} />
                 <Route path="/categories/:id" element={<CategoriesById user={user} />} />
                 <Route path="/product/:id" element={<ProductId user={user}/>} />
-                <Route path="/users/:id" element={<UserProfile user={user} />} />
+                <Route path="/users/:id" element={<UserProfile user={user} setUser={setUser} />} />
 
                 <Route element={<ProtectedRoute user={user} />}>
                     <Route path="/editProduct/:productId" element={<EditProduct user={user} />} />
                     <Route path="/newProduct" element={<NewProduct />} />
                     <Route path="/purchase" element={<Purchase />} />
-                    <Route path="/user" element={<UserProfile user={user} />} />
+                    <Route path="/user" element={<UserProfile user={user} setUser={setUser} />} />
 					<Route path="/cart" element={<Cart />} />
                 </Route>               
             <Route path="*" element={<NoResults />} />

@@ -184,27 +184,6 @@
     font-weight: 600;
 }
 
-.btn-primary {
-    background-color: #3483fa;
-    color: #fff;
-    border: none;
-    border-radius: 6px;
-    padding: 12px 24px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-.btn-primary:hover {
-    background-color: #2968c8;
-}
-
-.full-width {
-    width: 100%;
-    margin-top: 20px;
-}
-
 .cart-loading {
     text-align: center;
     padding: 50px;

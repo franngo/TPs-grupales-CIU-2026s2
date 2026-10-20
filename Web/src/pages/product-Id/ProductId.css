@@ -39,7 +39,6 @@
 	gap: 40px;
 }
 
-/* Galería */
 .product-gallery {
 	display: flex;
 	flex: 2;
@@ -79,7 +78,6 @@
 	object-fit: contain;
 }
 
-/* Panel Info Derecho */
 .product-info-panel {
 	flex: 1;
 	border: 1px solid #eee;
@@ -175,27 +173,6 @@
 	border-radius: 4px;
 }
 
-.btn-primary {
-	background-color: #3483fa;
-	color: #fff;
-	border: none;
-	border-radius: 10px;
-	padding: 15px;
-	font-size: 16px;
-	font-weight: 400;
-	cursor: pointer;
-	text-align: center;
-	width: 100%;
-}
-
-.btn-primary:hover {
-	background-color: #2968c8;
-}
-
-.mt-10 {
-	margin-top: 15px;
-}
-
 .product-section h2 {
 	font-size: 24px;
 	font-weight: 400;
@@ -229,7 +206,6 @@
 	line-height: 1.5;
 }
 
-/* Preguntas */
 .ask-box {
 	display: flex;
 	flex-direction: column;
@@ -252,9 +228,9 @@
 	justify-content: flex-end;
 }
 
-.ask-actions .btn-primary {
+.ask-actions {
 	width: auto;
-	padding: 10px 30px;
+	padding: 10px 0;
 }
 
 .questions-list h3 {
@@ -294,15 +270,9 @@
 
 .reply-box input {
 	flex: 1;
-	padding: 8px;
+	padding: 12px 8px;
 	border: 1px solid #ccc;
-	border-radius: 4px;
-}
-
-.btn-primary.small {
-	padding: 8px 15px;
-	font-size: 14px;
-	width: auto;
+	border-radius: 6px;
 }
 
 .no-questions {
