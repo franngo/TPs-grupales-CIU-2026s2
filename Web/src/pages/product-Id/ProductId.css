@@ -230,7 +230,7 @@
 
 .ask-actions {
 	width: auto;
-	padding: 10px 30px;
+	padding: 10px 0;
 }
 
 .questions-list h3 {
@@ -270,9 +270,9 @@
 
 .reply-box input {
 	flex: 1;
-	padding: 8px;
+	padding: 12px 8px;
 	border: 1px solid #ccc;
-	border-radius: 4px;
+	border-radius: 6px;
 }
 
 .no-questions {

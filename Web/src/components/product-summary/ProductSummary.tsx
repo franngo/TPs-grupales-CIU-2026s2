@@ -4,6 +4,7 @@ import { useNavigate, Link } from "react-router-dom";
 import type { Product, Usuario, UpdateCartBody } from "../../types/types.ts";
 import { updateUserCart } from "../../services/api/cart.service.ts";
 import { updateProductLike } from "../../services/api/product.service.ts";
+import { BlueButton } from "../"
 
 interface ProductSummaryProps {
     product: Product;
@@ -119,18 +120,22 @@ const ProductSummary = ({ product, user, isFavorite, setIsFavorite, isOwner } : 
                 </select>
             </div>
 
-            <button
-                className="btn-primary"
+            <BlueButton
+                variant="primary"
                 onClick={handleAddToCart}
                 disabled={productStock === 0}
             >
                 Agregar al carrito
-            </button>
+            </BlueButton>
 
             {isOwner && (
-                <button className="btn-primary mt-10" onClick={() => navigate(`/editProduct/${product.id}`)}>
+                <BlueButton
+                    variant="primary"
+                    className="mt-10"
+                    onClick={() => navigate(`/editProduct/${product.id}`)}
+                >
                     Editar publicación
-                </button>
+                </BlueButton>
             )}
         </div>
     );
