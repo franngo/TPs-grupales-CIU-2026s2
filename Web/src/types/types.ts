@@ -125,6 +125,7 @@ export interface SimpleProduct {
 	description?: string;
 	price: number;
 	images?: string[];
+	stock: number;
 	category?: Category;
 	shipping?: Shipping;
 	owner?: SimpleUser;

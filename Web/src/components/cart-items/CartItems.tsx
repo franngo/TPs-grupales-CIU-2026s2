@@ -1,5 +1,4 @@
 import type { CartResponse } from "../../types/types.ts";
-import { BlueButton } from "../"
 
 interface CartItemsProps {
     items: CartResponse["items"];

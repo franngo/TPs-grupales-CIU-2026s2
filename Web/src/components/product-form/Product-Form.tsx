@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { DraftProduct } from "../../types/types.ts";
+import { BlueButton } from "../"
 import "./ProductForm.css";
 
 interface ProductFormProps {
@@ -194,13 +195,14 @@ const ProductForm = ({
                                 placeholder="Agregá acá la url de tu imagen."
                                 className="edit-input"
                             />
-                            <button
+                            <BlueButton
+                                variant="primary"
+                                size="small"
                                 type="button"
                                 onClick={handleAddImage}
-                                className="btn-primary small"
                             >
                                 Agregar Imagen
-                            </button>
+                            </BlueButton>
                         </div>
                         {(!formData.images || formData.images.length === 0) ? (
                             <p className="p-product-form">No agregaste ninguna imagen</p>
@@ -237,13 +239,14 @@ const ProductForm = ({
                                 placeholder="Valor"
                                 className="edit-input"
                             />
-                            <button
+                            <BlueButton
+                                variant="primary"
+                                size="small"
                                 type="button"
                                 onClick={handleAddCharacteristic}
-                                className="btn-primary small"
                             >
                                 Agregar
-                            </button>
+                            </BlueButton>
                         </div>
                         {(!formData.characteristics || formData.characteristics.length === 0) ? (
                             <p className="p-product-form">No agregaste ninguna característica</p>

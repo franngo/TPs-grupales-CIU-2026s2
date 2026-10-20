@@ -21,7 +21,7 @@
 }
 
 .btn-danger {
-	background-color: #e2e2e2;
+	background-color: #e8e8e8;
 	color: #000000;
 	border: none;
 	border-radius: 12px;
@@ -34,7 +34,7 @@
 }
 
 .btn-danger:hover:not(:disabled) {
-	background-color: #bfbfbf;
+	background-color: #d8d8d8;
 }
 
 .btn-danger:disabled {
@@ -47,9 +47,10 @@
 }
 
 .small {
-	padding: 8px 12px;
+	padding: 8px 20px;
 	font-size: 14px;
 	width: auto;
+	white-space: nowrap;
 }
 
 .mt-10 {
