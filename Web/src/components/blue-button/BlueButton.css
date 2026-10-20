@@ -2,7 +2,7 @@
 	background-color: #3483fa;
 	color: #fff;
 	border: none;
-	border-radius: 10px;
+	border-radius: 12px;
 	padding: 15px;
 	font-size: 16px;
 	font-weight: 400;
@@ -17,6 +17,28 @@
 
 .btn-primary:disabled {
 	background-color: #a5c8fa;
+	cursor: not-allowed;
+}
+
+.btn-danger {
+	background-color: #e2e2e2;
+	color: #000000;
+	border: none;
+	border-radius: 12px;
+	padding: 15px;
+	font-size: 16px;
+	font-weight: 400;
+	cursor: pointer;
+	text-align: center;
+	transition: background-color 0.2s ease;
+}
+
+.btn-danger:hover:not(:disabled) {
+	background-color: #bfbfbf;
+}
+
+.btn-danger:disabled {
+	background-color: #a0a0a0;
 	cursor: not-allowed;
 }
 

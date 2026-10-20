@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams, useSearchParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useSearchParams, useNavigate } from 'react-router-dom';
 import type { Usuario, SimpleUser, SimpleProduct, PaginatedResponse } from "../../types/types.ts";
 import { getUser, getUserById, getUserProducts } from '../../services/api/user.service.ts';
 import { ProductGrid, Pagination, BlueButton } from '../../components/';
@@ -97,13 +97,14 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
             {esPerfilPropio && isCompleteUser(profile) && (
             <div className="profile-actions">
                 <BlueButton
-                    variant="primary"
+                    variant="danger"
                     onClick={() => navigate("/newProduct")}
                 >
                     + Agregar producto
                 </BlueButton>
+
                 <BlueButton
-                    variant="secondary"
+                    variant="primary"
                     onClick={() => {
                         removeToken();
                         setUser(null);
