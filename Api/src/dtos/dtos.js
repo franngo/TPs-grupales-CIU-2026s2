@@ -19,11 +19,11 @@ export const toSimpleProductDTO = (product) => {
 		title: product.title,
 		description: product.description,
 		images: product.images,
-		stock: product.stock,
-		characteristics: product.characteristics,
 		category: toCategoryDTO(product.category),
 		price: product.price,
-		shipping: toShippingDTO(product.shipping)
+		shipping: toShippingDTO(product.shipping),
+		stock: product.stock,
+		characteristics: product.characteristics
 	}
 };
 
@@ -51,9 +51,9 @@ export const toProductDTO = (product) => {
 		category: toCategoryDTO(product.category),
 		price: product.price,
 		shipping: toShippingDTO(product.shipping),
-		questions: product.questions.map(toQuestionDTO),
+		stock: product.stock,
 		characteristics: product.characteristics,
-		stock: product.stock
+		questions: product.questions.map(toQuestionDTO)
 	}
 };
 
