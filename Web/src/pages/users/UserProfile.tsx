@@ -110,7 +110,6 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
                     onClick={() => {
                         removeToken();
                         setUser(null);
-                        navigate("/");
                     }}
                 >
                     Logout
