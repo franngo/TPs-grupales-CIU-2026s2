@@ -1,14 +1,36 @@
-.btn-primary {
-	background-color: #3483fa;
-	color: #fff;
+/*Faltan definir estilos para las variantes "danger" | "no-results" | "link"*/
+
+button {
 	border: none;
 	border-radius: 12px;
-	padding: 15px 20px;
-	font-size: 16px;
 	font-weight: 400;
 	cursor: pointer;
 	text-align: center;
 	transition: background-color 0.2s ease;
+}
+
+.medium {
+	padding: 15px 20px;
+	font-size: 16px;
+	width: auto;
+}
+
+.small {
+	padding: 12px 20px;
+	font-size: 14px;
+	width: auto;
+	white-space: nowrap;
+}
+
+.full-width {
+	padding: 15px 20px;
+	font-size: 16px;
+	width: 100%;
+}
+
+.btn-primary {
+	background-color: #3483fa;
+	color: #fff;
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -20,37 +42,40 @@
 	cursor: not-allowed;
 }
 
-.btn-danger {
+.btn-secondary {
 	background-color: #e8e8e8;
 	color: #000000;
-	border: none;
-	border-radius: 12px;
-	padding: 15px;
-	font-size: 16px;
-	font-weight: 400;
-	cursor: pointer;
-	text-align: center;
-	transition: background-color 0.2s ease;
 }
 
-.btn-danger:hover:not(:disabled) {
+.btn-secondary:hover:not(:disabled) {
 	background-color: #d8d8d8;
 }
 
-.btn-danger:disabled {
+.btn-secondary:disabled {
 	background-color: #a0a0a0;
 	cursor: not-allowed;
 }
 
-.full-width {
-	width: 100%;
+.auth-submit-btn {
+    background-color: #3b82f6;
+    color: white;
+    border-radius: 6px;
+    padding: 12px 32px;
+    font-weight: 600;
 }
 
-.small {
-	padding: 12px 20px;
-	font-size: 14px;
-	width: auto;
-	white-space: nowrap;
+.auth-submit-btn:hover {
+    background-color: #2563eb;
+}
+
+.purchase-submit-button {
+    background-color: #3483fa;
+    color: #ffffff;
+    margin-top: 12px;
+}
+
+.purchase-submit-button:hover {
+    background-color: #2968c8;
 }
 
 .mt-10 {

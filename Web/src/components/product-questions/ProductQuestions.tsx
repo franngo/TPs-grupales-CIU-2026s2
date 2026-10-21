@@ -76,6 +76,7 @@ const ProductQuestions = ({ productId, user, isOwner, initialQuestions = [] }: P
 				<div className="ask-actions">
 					<BlueButton
 						variant="primary"
+						size="medium"
 						onClick={handleAskQuestion}
 						disabled={!user || isOwner}
 					>

@@ -97,7 +97,8 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
             {esPerfilPropio && isCompleteUser(profile) && (
             <div className="profile-actions">
                 <BlueButton
-                    variant="danger"
+                    variant="secondary"
+                    size="medium"
                     onClick={() => navigate("/newProduct")}
                 >
                     + Agregar producto
@@ -105,6 +106,7 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
 
                 <BlueButton
                     variant="primary"
+                    size="medium"
                     onClick={() => {
                         removeToken();
                         setUser(null);

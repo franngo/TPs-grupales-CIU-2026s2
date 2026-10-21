@@ -269,9 +269,14 @@ const ProductForm = ({
                         )}
                     </div>
 
-                    <button type="submit" className="btn-primary large">
+                    <BlueButton
+                        variant="primary"
+                        size="full-width"
+                        type="submit"
+                        className="mt-10"
+                    >
                         {submitText}
-                    </button>
+                    </BlueButton>
                 </form>
             </div>
         </div>

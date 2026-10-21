@@ -142,6 +142,7 @@ const Purchase = () => {
                     <BlueButton
                         variant="purchase"
                         type="submit"
+                        size="full-width"
                     >
                         Comprar
                     </BlueButton>

@@ -8,8 +8,8 @@ interface NoResultsProps {
 }
 
 const NoResults = ({
-	title = "No hay publicaciones que coincidan con tu búsqueda",
-	message = "Revisá la ortografía de la palabra o intentá navegar usando el menú de categorías.",
+	title = "No hay resultados que coincidan con tu búsqueda",
+	message = "¿Estás seguro de que la página que tratás de acceder existe?",
 }: NoResultsProps) => {
 	const navigate = useNavigate();
 
@@ -20,7 +20,9 @@ const NoResults = ({
 				<h2 className="no-results-title">{title}</h2>
 				<p className="no-results-message">{message}</p>
 				<BlueButton
-					variant="no-results"
+					variant="primary"
+					size="full-width"
+					className="mt-10"
 					onClick={() => navigate("/")}
 				>
 					Volver al Inicio
