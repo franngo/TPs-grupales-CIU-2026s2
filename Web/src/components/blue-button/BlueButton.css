@@ -3,11 +3,6 @@
 .btn-primary {
 	background-color: #3483fa;
 	color: #fff;
-	font-size: 16px;
-	font-weight: 400;
-	cursor: pointer;
-	text-align: center;
-	transition: background-color 0.2s ease;
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -22,11 +17,6 @@
 .btn-secondary {
 	background-color: #e8e8e8;
 	color: #000000;
-	font-size: 16px;
-	font-weight: 400;
-	cursor: pointer;
-	text-align: center;
-	transition: background-color 0.2s ease;
 }
 
 .btn-secondary:hover:not(:disabled) {
@@ -38,15 +28,21 @@
 	cursor: not-allowed;
 }
 
-.medium {
+button {
 	border: none;
 	border-radius: 12px;
+	font-weight: 400;
+	cursor: pointer;
+	text-align: center;
+	transition: background-color 0.2s ease;
+}
+
+.medium {
 	padding: 15px 20px;
+	font-size: 16px;
 }
 
 .small {
-	border: none;
-	border-radius: 12px;
 	padding: 12px 20px;
 	font-size: 14px;
 	width: auto;
@@ -54,9 +50,7 @@
 }
 
 .full-width {
+	padding: 15px 20px;
+	font-size: 16px;
 	width: 100%;
-}
-
-.mt-10 {
-	margin-top: 10px;
 }
