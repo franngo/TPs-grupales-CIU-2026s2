@@ -106,6 +106,7 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
 
                 <BlueButton
                     variant="primary"
+                    size="medium"
                     onClick={() => {
                         removeToken();
                         setUser(null);

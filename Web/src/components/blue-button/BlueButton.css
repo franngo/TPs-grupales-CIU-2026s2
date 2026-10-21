@@ -1,5 +1,33 @@
 /*Faltan definir estilos para las variantes "danger" | "auth" | "purchase" | "no-results" | "link"*/
 
+button {
+	border: none;
+	border-radius: 12px;
+	font-weight: 400;
+	cursor: pointer;
+	text-align: center;
+	transition: background-color 0.2s ease;
+}
+
+.medium {
+	padding: 15px 20px;
+	font-size: 16px;
+}
+
+.small {
+	padding: 12px 20px;
+	font-size: 14px;
+	width: auto;
+	white-space: nowrap;
+}
+
+.full-width {
+	padding: 15px 20px;
+	font-size: 16px;
+	width: 100%;
+}
+
+
 .btn-primary {
 	background-color: #3483fa;
 	color: #fff;
@@ -28,29 +56,10 @@
 	cursor: not-allowed;
 }
 
-button {
-	border: none;
-	border-radius: 12px;
-	font-weight: 400;
-	cursor: pointer;
-	text-align: center;
-	transition: background-color 0.2s ease;
-}
-
-.medium {
-	padding: 15px 20px;
-	font-size: 16px;
-}
-
-.small {
-	padding: 12px 20px;
-	font-size: 14px;
-	width: auto;
-	white-space: nowrap;
-}
-
-.full-width {
-	padding: 15px 20px;
-	font-size: 16px;
-	width: 100%;
+.auth-submit-btn {
+    background-color: #3b82f6;
+    color: white;
+    border-radius: 6px;
+    padding: 12px 32px;
+    font-weight: 600;
 }

@@ -41,6 +41,7 @@ const AuthForm = ({ title, fields, onSubmit, submitText, globalError, bottomLink
                     <div className="auth-button-container">
                         <BlueButton
                             variant="auth"
+                            size="small"
                             type="submit"
                         >
                             {submitText}
