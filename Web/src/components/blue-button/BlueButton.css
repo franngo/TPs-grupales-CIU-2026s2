@@ -77,3 +77,7 @@ button {
 .purchase-submit-button:hover {
     background-color: #2968c8;
 }
+
+.mt-10 {
+	margin-top: 10px;
+}
