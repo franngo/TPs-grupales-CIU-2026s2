@@ -20,7 +20,9 @@ const NoResults = ({
 				<h2 className="no-results-title">{title}</h2>
 				<p className="no-results-message">{message}</p>
 				<BlueButton
-					variant="no-results"
+					variant="primary"
+					size="full-width"
+					className="mt-10"
 					onClick={() => navigate("/")}
 				>
 					Volver al Inicio

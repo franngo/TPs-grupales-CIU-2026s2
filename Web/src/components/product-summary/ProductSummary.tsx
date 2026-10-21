@@ -123,6 +123,7 @@ const ProductSummary = ({ product, user, isFavorite, setIsFavorite, isOwner } : 
 
             <BlueButton
                 variant="primary"
+                size="medium"
                 onClick={handleAddToCart}
                 disabled={productStock === 0}
             >
@@ -132,6 +133,7 @@ const ProductSummary = ({ product, user, isFavorite, setIsFavorite, isOwner } : 
             {isOwner && (
                 <BlueButton
                     variant="primary"
+                    size="medium"
                     className="mt-10"
                     onClick={() => navigate(`/editProduct/${product.id}`)}
                 >

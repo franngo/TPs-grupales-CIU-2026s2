@@ -268,11 +268,12 @@ const ProductForm = ({
                             </ul>
                         )}
                     </div>
-                    
+
                     <BlueButton
                         variant="primary"
                         size="full-width"
                         type="submit"
+                        className="mt-10"
                     >
                         {submitText}
                     </BlueButton>
