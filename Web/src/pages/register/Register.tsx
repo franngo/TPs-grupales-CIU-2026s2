@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Usuario, FormField } from "../../types/types.ts";
-import { register } from '../../services/api/register.service.tsx';
+import { toast } from "react-toastify";
+import { register, login } from '../../services/api/auth.service.ts';
+import { getUser } from '../../services/api/user.service.ts';
 import AuthForm from "../../components/auth-form/AuthForm.tsx";
 
 interface RegisterProps {
     user: Usuario | null;
+    setUser: (user: Usuario | null) => void;
 }
 
-const Register = ({ user }: RegisterProps) => {
+const Register = ({ user, setUser }: RegisterProps) => {
     const navigate = useNavigate();
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
@@ -32,9 +35,25 @@ const Register = ({ user }: RegisterProps) => {
                 password: password,
                 image: image
             });
-            navigate('/');
-        } catch (error) {
-            console.error('Error al registrarse:', error);
+
+            try {
+                const dataUser = {
+                    email: email,
+                    password: password
+                }
+
+                await login(dataUser);
+                const loggedUser = await getUser();
+                setUser(loggedUser);
+
+                navigate("/");
+                toast.success(`¡Hola, ${name}! Bienvenido a Mercado Libre.`);
+            } catch {
+                toast.error("Error al loguearse");
+                setError('No se pudo loguear la cuenta');
+            }
+        } catch {
+            toast.error("Error al registrarse");
             setError('No se pudo crear la cuenta');
         }
     };

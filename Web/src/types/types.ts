@@ -107,10 +107,10 @@ export interface Question {
 }
 
 export interface RegisterBody {
-    name : string;
-    email : string;
-    password : string;
-    image : string;
+    name: string;
+    email: string;
+    password: string;
+    image: string;
 }
 
 export interface SaleHistory {
