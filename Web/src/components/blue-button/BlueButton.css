@@ -1,9 +1,8 @@
+/*Faltan definir estilos para las variantes "danger" | "auth" | "purchase" | "no-results" | "link"*/
+
 .btn-primary {
 	background-color: #3483fa;
 	color: #fff;
-	border: none;
-	border-radius: 12px;
-	padding: 15px 20px;
 	font-size: 16px;
 	font-weight: 400;
 	cursor: pointer;
@@ -20,12 +19,9 @@
 	cursor: not-allowed;
 }
 
-.btn-danger {
+.btn-secondary {
 	background-color: #e8e8e8;
 	color: #000000;
-	border: none;
-	border-radius: 12px;
-	padding: 15px;
 	font-size: 16px;
 	font-weight: 400;
 	cursor: pointer;
@@ -33,24 +29,32 @@
 	transition: background-color 0.2s ease;
 }
 
-.btn-danger:hover:not(:disabled) {
+.btn-secondary:hover:not(:disabled) {
 	background-color: #d8d8d8;
 }
 
-.btn-danger:disabled {
+.btn-secondary:disabled {
 	background-color: #a0a0a0;
 	cursor: not-allowed;
 }
 
-.full-width {
-	width: 100%;
+.medium {
+	border: none;
+	border-radius: 12px;
+	padding: 15px 20px;
 }
 
 .small {
+	border: none;
+	border-radius: 12px;
 	padding: 12px 20px;
 	font-size: 14px;
 	width: auto;
 	white-space: nowrap;
+}
+
+.full-width {
+	width: 100%;
 }
 
 .mt-10 {
