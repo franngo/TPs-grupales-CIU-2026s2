@@ -16,12 +16,12 @@ import {
     NewProduct,
     Purchase,
     Cart,
-    NoResults
 } from "./pages"
 import {
     Navbar,
     Loading,
-    ProtectedRoute
+    ProtectedRoute,
+    NoResults
 } from "./components"
 import { getUser } from "./services/api/user.service";
 import { getToken } from "./services/storage";

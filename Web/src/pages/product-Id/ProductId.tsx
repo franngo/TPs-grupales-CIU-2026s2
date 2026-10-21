@@ -5,6 +5,7 @@ import {
 	ProductGrid,
 	ProductGallery,
 	Loading,
+	NoResults,
 	ProductQuestions,
 	ProductSummary,
 	ProductCharacteristics,
@@ -60,7 +61,15 @@ const ProductId = ({ user }: ProductIdProps) => {
 	}, [id, user]);
 
 	if (isLoading) return <Loading />;
-	if (!product) return <h2>Producto no encontrado</h2>;
+
+	if (!product) {
+		return (
+			<NoResults
+				title="El producto no existe"
+				message={"Verificá que el nombre sea correcto."}
+			/>
+		);
+	}
 
 	const isOwner = user?.id === product.owner?.id;
 	const productCharacteristics = product.characteristics || [];

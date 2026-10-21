@@ -10,4 +10,3 @@ export { default as EditProduct } from "./edit-product/EditProduct.tsx";
 export { default as NewProduct } from "./new-product/NewProduct.tsx";
 export { default as Purchase } from "./purchase/Purchase.tsx";
 export { default as Cart } from "./cart/Cart.tsx";
-export { default as NoResults } from "./no-results/NoResults.tsx";

@@ -2,8 +2,13 @@ import { useEffect, useState } from 'react';
 import { useParams, useSearchParams, useNavigate } from 'react-router-dom';
 import type { Usuario, SimpleUser, SimpleProduct, PaginatedResponse } from "../../types/types.ts";
 import { getUser, getUserById, getUserProducts } from '../../services/api/user.service.ts';
-import { ProductGrid, Pagination, BlueButton } from '../../components/';
 import { removeToken } from '../../services/storage.ts';
+import {
+    ProductGrid,
+    Pagination,
+    BlueButton,
+    NoResults
+} from '../../components/';
 import "./UserProfile.css"
 
 interface UserProfileProps {
@@ -70,7 +75,15 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
     };
 
     if (isLoading) return <p>Cargando usuarios...</p>;
-    if (error) return <p>Error: {error}</p>;
+
+    if (error) {
+        return (
+            <NoResults
+                title="El usuario no existe"
+                message={"Verificá que el nombre sea correcto."}
+            />
+        );
+    }
 
     const isCompleteUser = (p: Usuario | SimpleUser): p is Usuario => {
         return 'likedProducts' in p;
