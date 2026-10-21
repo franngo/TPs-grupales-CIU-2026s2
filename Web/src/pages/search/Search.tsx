@@ -80,7 +80,9 @@ const Search = ({ user }: SearchProps) => {
 
 	if (data.items?.length === 0) {
 		return (
-			<NoResults title={`No hay publicaciones que coincidan con tu búsqueda`} />
+			<NoResults 
+				title={`No hay publicaciones que coincidan con tu búsqueda`}
+				message={"Revisá la ortografía de la palabra o intentá navegar usando el menú de categorías."} />
 		);
 	}
 

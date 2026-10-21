@@ -8,8 +8,8 @@ interface NoResultsProps {
 }
 
 const NoResults = ({
-	title = "No hay publicaciones que coincidan con tu búsqueda",
-	message = "Revisá la ortografía de la palabra o intentá navegar usando el menú de categorías.",
+	title = "No hay resultados que coincidan con tu búsqueda",
+	message = "¿Estás seguro de que la página que tratás de acceder existe?",
 }: NoResultsProps) => {
 	const navigate = useNavigate();
 
