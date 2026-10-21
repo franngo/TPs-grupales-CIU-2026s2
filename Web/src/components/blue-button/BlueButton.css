@@ -1,4 +1,4 @@
-/*Faltan definir estilos para las variantes "danger" | "auth" | "purchase" | "no-results" | "link"*/
+/*Faltan definir estilos para las variantes "danger" | "no-results" | "link"*/
 
 button {
 	border: none;
@@ -12,6 +12,7 @@ button {
 .medium {
 	padding: 15px 20px;
 	font-size: 16px;
+	width: auto;
 }
 
 .small {
@@ -26,7 +27,6 @@ button {
 	font-size: 16px;
 	width: 100%;
 }
-
 
 .btn-primary {
 	background-color: #3483fa;
@@ -62,4 +62,18 @@ button {
     border-radius: 6px;
     padding: 12px 32px;
     font-weight: 600;
+}
+
+.auth-submit-btn:hover {
+    background-color: #2563eb;
+}
+
+.purchase-submit-button {
+    background-color: #3483fa;
+    color: #ffffff;
+    margin-top: 12px;
+}
+
+.purchase-submit-button:hover {
+    background-color: #2968c8;
 }

@@ -70,24 +70,6 @@
     color: #ff3b30;
 }
 
-.purchase-submit-button {
-    background-color: #3483fa;
-    color: #ffffff;
-    border: none;
-    border-radius: 6px;
-    padding: 14px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: 12px;
-    transition: background-color 0.2s;
-    width: 100%;
-}
-
-.purchase-submit-button:hover {
-    background-color: #2968c8;
-}
-
 .purchase-summary-col {
     width: 100%;
     max-width: 380px;
