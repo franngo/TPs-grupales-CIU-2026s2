@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { DraftProduct } from "../../types/types.ts";
+import type { ProductFormValues } from "../../form/product.schema.ts";
 import { BlueButton } from "../"
 import "./ProductForm.css";
 
@@ -9,6 +10,7 @@ interface ProductFormProps {
     initialData: DraftProduct;
     categories: { id: string; name: string }[];
     onSubmit: (formData: DraftProduct) => void;
+    errors?: Partial<ProductFormValues>
 }
 
 const ProductForm = ({
@@ -17,13 +19,13 @@ const ProductForm = ({
                          initialData,
                          categories,
                          onSubmit,
+                         errors
                      }: ProductFormProps) => {
     const [formData, setFormData] = useState<DraftProduct>(initialData);
     const [newImage, setNewImage] = useState("");
     const [newCharName, setNewCharName] = useState("");
     const [newCharValue, setNewCharValue] = useState("");
 
-    // Sincroniza el estado si initialData cambia (útil cuando EditProduct termina de cargar)
     useEffect(() => {
         setFormData(initialData);
     }, [initialData]);
@@ -113,6 +115,7 @@ const ProductForm = ({
                                 className="edit-input"
                                 placeholder="Título del producto..."
                             />
+                            {errors?.title && <span className="error-text">{errors.title}</span>}
                         </div>
                         <div className="edit-field">
                             <label>Descripción</label>
@@ -124,6 +127,7 @@ const ProductForm = ({
                                 className="edit-input"
                                 placeholder="Descripción..."
                             />
+                            {errors?.description && <span className="error-text">{errors.description}</span>}
                         </div>
                         <div className="edit-field">
                             <label>Precio</label>
@@ -136,6 +140,7 @@ const ProductForm = ({
                                 onChange={handleInputChange}
                                 className="edit-input"
                             />
+                            {errors?.price && <span className="error-text">{errors.price}</span>}
                         </div>
                         <div className="edit-field">
                             <label>Stock</label>
@@ -148,6 +153,7 @@ const ProductForm = ({
                                 onChange={handleInputChange}
                                 className="edit-input"
                             />
+                            {errors?.stock && <span className="error-text">{errors.stock}</span>}
                         </div>
                         <div className="edit-field">
                             <label>Envío</label>
@@ -160,6 +166,7 @@ const ProductForm = ({
                                 onChange={handleShippingChange}
                                 className="edit-input"
                             />
+                            {errors?.shipping?.price && <span className="error-text">{errors.shipping?.price}</span>}
                         </div>
                         <div className="edit-field">
                             <label>Categoría</label>
@@ -182,6 +189,7 @@ const ProductForm = ({
                                     );
                                 })}
                             </select>
+                            {errors?.categoryId && <span className="error-text">{errors.categoryId}</span>}
                         </div>
                     </div>
 

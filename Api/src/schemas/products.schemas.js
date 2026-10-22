@@ -2,37 +2,38 @@ import { object, string, number, array } from "yup";
 
 export const productSchema = object({
 	title: string()
-		.required("El título es obligatorio")
-		.trim(),
+		.trim()
+		.required("El título es obligatorio"),
 
 	description: string()
-		.required("La descripción es obligatoria")
-		.trim(),
+		.trim()
+		.required("La descripción es obligatoria"),
 
 	price: number()
-		.required("El precio es obligatorio")
-		.positive("El precio debe ser mayor a 0"),
+		.positive("El precio debe ser mayor a 0")
+		.required("El precio es obligatorio"),
 
 	images: array()
-		.of(string())
+		.of(string().url().required("Deber ser una URL válida"))
 		.min(1, "Debe tener al menos una imagen")
 		.required("Las imágenes son obligatorias"),
 
 	stock: number()
-		.required("El stock es obligatorio")
 		.integer("El stock debe ser un número entero")
-		.min(1, "El stock debe ser mayor a 0"),
+		.min(1, "El stock debe ser mayor a 0")
+		.required("El stock es obligatorio"),
 
 	characteristics: array()
 		.of(
 			object({
-				name: string().required("El nombre de la característica es obligatorio"),
-				value: string().required("El valor de la característica es obligatorio"),
+				name: string().trim().required("El nombre de la característica es obligatorio"),
+				value: string().trim().required("El valor de la característica es obligatorio"),
 			}),
 		)
 		.required("Las características son obligatorias"),
 
 	categoryId: string()
+		.trim()
 		.required("La categoría es obligatoria"),
 
 	shipping: object({
