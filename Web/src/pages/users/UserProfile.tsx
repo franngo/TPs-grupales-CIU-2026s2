@@ -21,8 +21,6 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
     const navigate = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
     const currentPage = Number(searchParams.get("page")) || 1;
-    const currentPageOwnerProducts = Number(searchParams.get("page")) || 1;
-    //const currentPageOwnerLikedProducts = 1;
 
     // Si llegamos a este componente y no hay path parameter id es porque accedimos a la vista del perfil propio y no a la de perfil ajeno.
     // También contemplamos el caso borde de si se accedió mediante la otra url pero al perfil del propio usuario loggeado.
@@ -34,10 +32,7 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
     const [profile, setProfile] = useState<Usuario | SimpleUser | null>(null);
     const [activeTab, setActiveTab] = useState<'liked' | 'sales' | 'purchases' | 'myProducts'>('liked');
 
-    const [userProductsData, setUserProductsData] = useState<PaginatedResponse<SimpleProduct> | null>(null); //los productos del usuario NO DUEÑO (si el usuario en cuestión es no dueño. Sino, esto es vacío)
-    
-    const [ownerProductsData, setOwnerProductsData] = useState<PaginatedResponse<SimpleProduct> | null>(null);
-    //const [ownerLikedProductsData, setOwnerLikedProductsData] = useState<PaginatedResponse<SimpleProduct> | null>(null);
+    const [userProductsData, setUserProductsData] = useState<PaginatedResponse<SimpleProduct> | null>(null); //los productos del usuario, ya sea dueño o no dueño
 
     useEffect(() => {
         const fetchUser = async () => {
@@ -48,9 +43,8 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
                     setProfile(user);
 
                     try {
-                        const productsResponse = await getUserProducts(user.id, currentPageOwnerProducts);
-                        setOwnerProductsData(productsResponse);
-                        //setOwnerLikedProductsData(null);
+                        const productsResponse = await getUserProducts(user.id, currentPage);
+                        setUserProductsData(productsResponse);
                     } catch(error) {
                         setError(error.message);
                     }
@@ -180,18 +174,16 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
                 )}
 
                 {activeTab === 'myProducts' && (
-                /* <ProductGrid products={profile.products || []} user={user} /> */
-
                     <div>
                     <h2 className="section-title">Publicaciones del usuario</h2>
-                    {ownerProductsData && ownerProductsData.items.length > 0 ? (
+                    {userProductsData && userProductsData.items.length > 0 ? (
                         <>
-                        <ProductGrid products={ownerProductsData.items} user={user} />
+                        <ProductGrid products={userProductsData.items} user={user} />
                         <Pagination
-                            currentPage={currentPageOwnerProducts}
-                            totalPages={ownerProductsData.amountOfPages}
-                            onPrevPage={() => handlePrevPage(currentPageOwnerProducts)}
-                            onNextPage={() => handleNextPage(ownerProductsData, currentPageOwnerProducts)}
+                            currentPage={currentPage}
+                            totalPages={userProductsData.amountOfPages}
+                            onPrevPage={() => handlePrevPage(currentPage)}
+                            onNextPage={() => handleNextPage(userProductsData, currentPage)}
                         />
                         </>
                     ) : (
