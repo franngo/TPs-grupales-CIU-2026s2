@@ -46,8 +46,6 @@ const ProductId = ({ user }: ProductIdProps) => {
 					const relatedRes = await getRelatedProducts(p.id);
 					setRelatedProducts(relatedRes.data || []);
 				} catch (error) {
-					console.error("No se pudieron cargar los relacionados", error);
-
 					//si el error es de conexión, por ejemplo, y no un error controlado dado por la API, no habrá error.response
 					if (error.response) {
 						const errorMessage = error.response.data.error;
