@@ -45,13 +45,31 @@ const ProductId = ({ user }: ProductIdProps) => {
 				try {
 					const relatedRes = await getRelatedProducts(p.id);
 					setRelatedProducts(relatedRes.data || []);
-				} catch (e) {
-					console.error("No se pudieron cargar los relacionados", e);
+				} catch (error) {
+					console.error("No se pudieron cargar los relacionados", error);
+
+					//si el error es de conexión, por ejemplo, y no un error controlado dado por la API, no habrá error.response
+					if (error.response) {
+						const errorMessage = error.response.data.error;
+						toast.error(errorMessage);
+						return;
+					}
+
+					//default:
+					toast.error("Hubo un error al buscar.");
 				}
 
 			} catch (error) {
-				console.error("Error al cargar el producto", error);
-				toast.error("No se pudo cargar la información del producto.");
+
+				//si el error es de conexión, por ejemplo, y no un error controlado dado por la API, no habrá error.response
+				if (error.response) {
+					const errorMessage = error.response.data.error;
+					toast.error(errorMessage);
+					return;
+				}
+
+				//default:
+				toast.error("Hubo un error al buscar.");
 			} finally {
 				setIsLoading(false);
 			}

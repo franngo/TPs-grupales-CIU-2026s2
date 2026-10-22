@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import type { Category, Usuario } from "../../types/types.ts";
 import { getCategories } from "../../services/api/categories.service.ts";
 import "./Categories.css";
+import { toast } from "react-toastify";
 
 const Categories = () => {
     const [categories, setCategories] = useState<[Category] | null>(null);

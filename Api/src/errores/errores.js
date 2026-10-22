@@ -1,7 +1,6 @@
 export const errorSimple = (res, codigo, mensaje) => {
     res.status(codigo).json({
-      error : codigo,
-      mensaje : mensaje
+      error : mensaje
    })  
 }
 

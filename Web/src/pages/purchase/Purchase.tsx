@@ -28,7 +28,15 @@ const Purchase = () => {
                 const response = await getUserCart();
                 setCart(response.data);
             } catch (error) {
-                console.error("Error al obtener el carrito", error);
+                //si el error es de conexión, por ejemplo, y no un error controlado dado por la API, no habrá error.response
+				if (error.response) {
+					const errorMessage = error.response.data.error;
+					toast.error(errorMessage);
+					return;
+				}
+
+				//default:
+				toast.error("Hubo un error al obtener el carrito.");
             } finally {
                 setIsLoading(false);
             }
@@ -74,7 +82,6 @@ const Purchase = () => {
             }
 
             //default:
-			console.error("Hubo un error al comprar:", error);
 			toast.error("Hubo un error al comprar.");
 		}
 	};

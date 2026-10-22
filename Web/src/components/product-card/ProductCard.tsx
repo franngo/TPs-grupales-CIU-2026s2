@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { updateProductLike } from "../../services/api/product.service.ts";
 import type { Product, Usuario } from "../../types/types";
 import "./ProductCard.css";
+import { toast } from "react-toastify";
 
 interface ProductCardProps {
 	product: Product;

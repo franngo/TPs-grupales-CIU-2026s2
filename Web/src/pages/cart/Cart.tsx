@@ -4,6 +4,7 @@ import type { CartResponse } from "../../types/types.ts";
 import { getUserCart, updateUserCart, deleteProductUserCart } from "../../services/api/cart.service.ts";
 import { CartItems, CartSummary, BlueButton } from "../../components/";
 import "./Cart.css";
+import { toast } from "react-toastify";
 
 const Cart = () => {
     const [cart, setCart] = useState<CartResponse | null>(null);

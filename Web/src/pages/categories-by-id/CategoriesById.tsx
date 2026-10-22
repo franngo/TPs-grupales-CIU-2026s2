@@ -9,6 +9,7 @@ import {
 } from "../../components";
 import "../categories/PageOfProducts.css";
 import "./CategoriesById.css";
+import { toast } from "react-toastify";
 
 interface CategoriesByIdProps {
 	user: Usuario | null;
