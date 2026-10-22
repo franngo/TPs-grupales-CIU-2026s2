@@ -17,7 +17,14 @@ const Cart = () => {
                 const response = await getUserCart();
                 setCart(response.data);
             } catch (error) {
-                console.error("Error al obtener el carrito", error);
+				if (error.response) {
+					const errorMessage = error.response.data.error;
+					toast.error(errorMessage);
+					return;
+				}
+
+				//default:
+				toast.error("Error al obtener el carrito");
             } finally {
                 setIsLoading(false);
             }
@@ -30,7 +37,14 @@ const Cart = () => {
             const response = await updateUserCart({ productId, amount: amount + 1 });
             setCart(response.data);
         } catch (error) {
-            console.error("Error al aumentar la cantidad", error);
+            if (error.response) {
+                const errorMessage = error.response.data.error;
+                toast.error(errorMessage);
+                return;
+            }
+
+            //default:
+            toast.error("Error al aumentar la cantidad.");
         }
     };
 
@@ -40,7 +54,14 @@ const Cart = () => {
             const response = await updateUserCart({ productId, amount: amount - 1 });
             setCart(response.data);
         } catch (error) {
-            console.error("Error al disminuir la cantidad", error);
+            if (error.response) {
+                const errorMessage = error.response.data.error;
+                toast.error(errorMessage);
+                return;
+            }
+
+            //default:
+            toast.error("Error al disminuir la cantidad.");
         }
     };
 
@@ -49,7 +70,14 @@ const Cart = () => {
             const response = await deleteProductUserCart(productId);
             setCart(response.data);
         } catch (error) {
-            console.error("No se pudo eliminar el producto", error);
+            if (error.response) {
+                const errorMessage = error.response.data.error;
+                toast.error(errorMessage);
+                return;
+            }
+
+            //default:
+            toast.error("No se pudo eliminar el producto.");
         }
     };
 

@@ -64,7 +64,14 @@ const ProductSummary = ({ product, user, isFavorite, setIsFavorite, isOwner } : 
             updateUserCart(nuevoCarrito);
             toast.success("Producto agregado al carrito");
         } catch (error) {
-            console.error("Error al agregar al carrito", error);
+            if (error.response) {
+                const errorMessage = error.response.data.error;
+                toast.error(errorMessage);
+                return;
+            }
+
+            //default:
+            toast.error("Error al agregar al carrito.");
         };
     }
 

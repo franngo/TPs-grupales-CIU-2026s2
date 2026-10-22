@@ -45,7 +45,14 @@ const ProductCard = ({ user, product }: ProductCardProps) => {
 		try {
 			await updateProductLike(product.id);
 		} catch (error) {
-			console.error("Error al actualizar el favorito:", error);
+			if (error.response) {
+				const errorMessage = error.response.data.error;
+				toast.error(errorMessage);
+				return;
+			}
+
+			//default:
+			toast.error("Error al actualiza el favorito.");
 			setIsFavorite(previousState);
 		}
 	};

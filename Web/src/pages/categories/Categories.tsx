@@ -17,7 +17,14 @@ const Categories = () => {
                 const response = await getCategories();
                 setCategories(response);
             } catch (error) {
-                console.error("Error en la búsqueda:", error);
+				if (error.response) {
+					const errorMessage = error.response.data.error;
+					toast.error(errorMessage);
+					return;
+				}
+
+				//default:
+				toast.error("Error al buscar las categorías");
             } finally {
                 setIsLoading(false);
             }
