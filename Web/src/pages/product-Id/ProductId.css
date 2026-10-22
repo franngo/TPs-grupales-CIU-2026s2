@@ -2,7 +2,7 @@
 	max-width: 1200px;
 	width: 100%;
 	margin: 0 auto;
-	padding: 20px;
+	padding: 20px 35px;
 	background-color: #f5f5f5;
 	min-height: 100vh;
 }
@@ -269,8 +269,8 @@
 }
 
 .reply-icon {
-	color: #ccc;
-	font-size: 18px;
+	color: #000000;
+	font-size: 24px;
 }
 
 .reply-box {
