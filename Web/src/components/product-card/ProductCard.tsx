@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { updateProductLike } from "../../services/api/product.service.ts";
 import type { Product, Usuario } from "../../types/types";
 import "./ProductCard.css";
+import { toast } from "react-toastify";
 
 interface ProductCardProps {
 	product: Product;
@@ -44,7 +45,14 @@ const ProductCard = ({ user, product }: ProductCardProps) => {
 		try {
 			await updateProductLike(product.id);
 		} catch (error) {
-			console.error("Error al actualizar el favorito:", error);
+			if (error.response) {
+				const errorMessage = error.response.data.error;
+				toast.error(errorMessage);
+				return;
+			}
+
+			//default:
+			toast.error("Error al actualiza el favorito.");
 			setIsFavorite(previousState);
 		}
 	};

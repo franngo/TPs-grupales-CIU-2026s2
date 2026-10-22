@@ -4,6 +4,7 @@ import type { CartResponse } from "../../types/types.ts";
 import { getUserCart, updateUserCart, deleteProductUserCart } from "../../services/api/cart.service.ts";
 import { CartItems, CartSummary, BlueButton } from "../../components/";
 import "./Cart.css";
+import { toast } from "react-toastify";
 
 const Cart = () => {
     const [cart, setCart] = useState<CartResponse | null>(null);
@@ -16,7 +17,14 @@ const Cart = () => {
                 const response = await getUserCart();
                 setCart(response.data);
             } catch (error) {
-                console.error("Error al obtener el carrito", error);
+				if (error.response) {
+					const errorMessage = error.response.data.error;
+					toast.error(errorMessage);
+					return;
+				}
+
+				//default:
+				toast.error("Error al obtener el carrito");
             } finally {
                 setIsLoading(false);
             }
@@ -29,7 +37,14 @@ const Cart = () => {
             const response = await updateUserCart({ productId, amount: amount + 1 });
             setCart(response.data);
         } catch (error) {
-            console.error("Error al aumentar la cantidad", error);
+            if (error.response) {
+                const errorMessage = error.response.data.error;
+                toast.error(errorMessage);
+                return;
+            }
+
+            //default:
+            toast.error("Error al aumentar la cantidad.");
         }
     };
 
@@ -39,7 +54,14 @@ const Cart = () => {
             const response = await updateUserCart({ productId, amount: amount - 1 });
             setCart(response.data);
         } catch (error) {
-            console.error("Error al disminuir la cantidad", error);
+            if (error.response) {
+                const errorMessage = error.response.data.error;
+                toast.error(errorMessage);
+                return;
+            }
+
+            //default:
+            toast.error("Error al disminuir la cantidad.");
         }
     };
 
@@ -48,7 +70,14 @@ const Cart = () => {
             const response = await deleteProductUserCart(productId);
             setCart(response.data);
         } catch (error) {
-            console.error("No se pudo eliminar el producto", error);
+            if (error.response) {
+                const errorMessage = error.response.data.error;
+                toast.error(errorMessage);
+                return;
+            }
+
+            //default:
+            toast.error("No se pudo eliminar el producto.");
         }
     };
 
@@ -75,9 +104,13 @@ const Cart = () => {
                                 <span className="fallback-icon">🛍️</span>
                             </div>
                             <h2>Empezá un carrito de compras!</h2>
-                            <button className="btn-primary" onClick={() => navigate("/")}>
+                            <BlueButton
+                                variant="primary"
+                                size="small"
+                                onClick={() => navigate("/")}
+                            >
                                 Descubrir productos
-                            </button>
+                            </BlueButton>
                         </div>
                     ) : (
                         <CartItems 

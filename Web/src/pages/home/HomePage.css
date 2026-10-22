@@ -106,7 +106,6 @@
 	cursor: pointer;
 }
 
-/* Efecto hover en los productos */
 .product-card-placeholder:hover {
 	box-shadow: 0 7px 16px 0 rgba(0, 0, 0, 0.1);
 }

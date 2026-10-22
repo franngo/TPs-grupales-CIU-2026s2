@@ -18,7 +18,7 @@ export class CategoriesController {
 		const productsPage = this.mercadoLibreService.getProductsByCategory(categoryId, pageNumber);
 
 		if (productsPage.amountOfElements === 0 || productsPage.amountOfPages === 0) {
-			return errorSimple(res, 404, "Category not found");
+			return errorSimple(res, 404, "La categoría no fue encontrada.");
 		}
 
 		res.status(200).json(toProductPageDTO(productsPage));

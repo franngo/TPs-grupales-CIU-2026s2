@@ -49,7 +49,7 @@ export class ProductsController {
 			const product = this.mercadoLibreService.getProduct(idProduct);
 			res.status(200).json(toProductDTO(product));
 		} catch (error) {			
-			errorSimple(res, 404, error.message);
+			errorSimple(res, 404, "El producto no fue encontrado");
 		}
 	};
 
@@ -79,8 +79,7 @@ export class ProductsController {
 				name: "ProductException",
 				status: 404,
 				json: {
-					error: 404,
-					mensaje: "El producto no fue encontrado"
+					error: "El producto no fue encontrado"
 				}
 			};
 
@@ -89,8 +88,7 @@ export class ProductsController {
 					name: "ProductException",
 					status: 403,
 					json: {
-						error: 403,
-						mensaje: "No tenes permisos para modificar el producto porque no sos el dueño de este"
+						error: "No tenes permisos para modificar el producto porque no sos el dueño de este"
 					}
 				}
 			}
@@ -99,8 +97,7 @@ export class ProductsController {
 				name: "CategoryException",
 				status: 404,
 				json: { 
-					error: 404,
-					mensaje: "La categoría no existe"
+					error: "La categoría no existe"
 				}
 			};
 
@@ -154,8 +151,7 @@ export class ProductsController {
 				name: "UserException",
 				status: 404,
 				json: { 
-					error: 404,
-					mensaje: error.message
+					error: error.message
 				},
 			}			
 
@@ -164,8 +160,7 @@ export class ProductsController {
 				name: "ProductException",
 				status: 404,
 				json: { 
-					error: 404,
-					mensaje: error.message
+					error: error.message
 				},
 			}
 
@@ -174,8 +169,7 @@ export class ProductsController {
 				name: "QuestionException",
 				status: 403,
 				json: { 
-					error: 403,
-					mensaje: error.message
+					error: error.message
 				},
 			}
 
@@ -202,8 +196,7 @@ export class ProductsController {
 				name: "UserException",
 				status: 404,
 				json: { 
-					error: 404,
-					mensaje: error.message
+					error: error.message
 				},
 			}			
 
@@ -212,8 +205,7 @@ export class ProductsController {
 				name: "ProductException",
 				status: 404,
 				json: { 
-					error: 404,
-					mensaje: error.message
+					error: error.message
 				},
 			}
 
@@ -222,8 +214,7 @@ export class ProductsController {
 				name: "QuestionException",
 				status: 403,
 				json: { 
-					error: 403,
-					mensaje: error.message
+					error: error.message
 				},
 			}			
 

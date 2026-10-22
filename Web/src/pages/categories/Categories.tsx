@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import type { Category, Usuario } from "../../types/types.ts";
 import { getCategories } from "../../services/api/categories.service.ts";
 import "./Categories.css";
+import { toast } from "react-toastify";
 
 const Categories = () => {
     const [categories, setCategories] = useState<[Category] | null>(null);
@@ -16,7 +17,14 @@ const Categories = () => {
                 const response = await getCategories();
                 setCategories(response);
             } catch (error) {
-                console.error("Error en la búsqueda:", error);
+				if (error.response) {
+					const errorMessage = error.response.data.error;
+					toast.error(errorMessage);
+					return;
+				}
+
+				//default:
+				toast.error("Error al buscar las categorías");
             } finally {
                 setIsLoading(false);
             }

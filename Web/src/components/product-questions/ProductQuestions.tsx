@@ -35,7 +35,13 @@ const ProductQuestions = ({ productId, user, isOwner, initialQuestions = [] }: P
 			toast.success("Pregunta enviada exitosamente");
 			setNewQuestion("");
 		} catch (error) {
-			console.error(error);
+			if (error.response) {
+				const errorMessage = error.response.data.error;
+				toast.error(errorMessage);
+				return;
+			}
+
+			//default:
 			toast.error("Error al enviar la pregunta");
 		}
 	};
@@ -57,7 +63,13 @@ const ProductQuestions = ({ productId, user, isOwner, initialQuestions = [] }: P
 			
 			setReplyText((prev) => ({ ...prev, [questionId]: "" }));
 		} catch (error) {
-			console.error(error);
+			if (error.response) {
+				const errorMessage = error.response.data.error;
+				toast.error(errorMessage);
+				return;
+			}
+
+			//default:
 			toast.error("Error al enviar la respuesta");
 		}
 	};

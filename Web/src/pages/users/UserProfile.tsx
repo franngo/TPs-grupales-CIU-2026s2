@@ -30,8 +30,9 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
     const [error, setError] = useState<string | null>(null);
 
     const [profile, setProfile] = useState<Usuario | SimpleUser | null>(null);
-    const [userProductsData, setUserProductsData] = useState<PaginatedResponse<SimpleProduct> | null>(null);
     const [activeTab, setActiveTab] = useState<'liked' | 'sales' | 'purchases' | 'myProducts'>('liked');
+
+    const [userProductsData, setUserProductsData] = useState<PaginatedResponse<SimpleProduct> | null>(null); //los productos del usuario, ya sea dueño o no dueño
 
     useEffect(() => {
         const fetchUser = async () => {
@@ -39,8 +40,14 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
                 setIsLoading(true);
 
                 if (esPerfilPropio) {
-                    const perfilRecuperado = await getUser();
-                    setProfile(perfilRecuperado);
+                    setProfile(user);
+
+                    try {
+                        const productsResponse = await getUserProducts(user.id, currentPage);
+                        setUserProductsData(productsResponse);
+                    } catch(error) {
+                        setError(error.message);
+                    }
                 } else {
                 
                 const [userResponse, productsResponse] = await Promise.all([
@@ -62,15 +69,15 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
     // id y esPerfilPropio las tenemos en el array de dependencias para cubrir el caso de que estoy en un perfil de usuario y le doy a "mi perfil" en el navbar, lo cual hace que id y, por ende, esPerfilPropio cambien, por lo que deberíamos volver a ejecutar el efecto.
 
     // Estos son los handlers de paginación para el perfil ajeno (no para el propio porque en ese no usamos paginación) (Pensar si está bien eso)
-    const handlePrevPage = () => {
-        if (currentPage > 1) {
-        setSearchParams({ page: (currentPage - 1).toString() });
+    const handlePrevPage = (paginaAct) => {
+        if (paginaAct > 1) {
+        setSearchParams({ page: (paginaAct - 1).toString() });
         }
     };
 
-    const handleNextPage = () => {
-        if (userProductsData && currentPage < userProductsData.amountOfPages) {
-        setSearchParams({ page: (currentPage + 1).toString() });
+    const handleNextPage = (productosUsuario, paginaAct) => {
+        if (productosUsuario && paginaAct < productosUsuario.amountOfPages) {
+        setSearchParams({ page: (paginaAct + 1).toString() });
         }
     };
 
@@ -139,35 +146,50 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
                 onClick={() => setActiveTab('liked')}
                 className={`tab-button ${activeTab === 'liked' ? 'active' : ''}`}
                 >
-                Liked
+                Likeados
                 </button>
                 <button
                 onClick={() => setActiveTab('sales')}
                 className={`tab-button ${activeTab === 'sales' ? 'active' : ''}`}
                 >
-                Sales
+                Ventas
                 </button>
                 <button
                 onClick={() => setActiveTab('purchases')}
                 className={`tab-button ${activeTab === 'purchases' ? 'active' : ''}`}
                 >
-                Purchases
+                Compras
                 </button>
                 <button
                 onClick={() => setActiveTab('myProducts')}
                 className={`tab-button ${activeTab === 'myProducts' ? 'active' : ''}`}
                 >
-                My products
+                Mis productos
                 </button>
             </div>
 
             <div className="tab-content">
                 {activeTab === 'liked' && (
-                <ProductGrid products={profile.likedProducts || []} user={user} />
+                    <ProductGrid products={profile.likedProducts || []} user={user} />
                 )}
 
                 {activeTab === 'myProducts' && (
-                <ProductGrid products={profile.products || []} user={user} />
+                    <div>
+                    <h2 className="section-title">Publicaciones del usuario</h2>
+                    {userProductsData && userProductsData.items.length > 0 ? (
+                        <>
+                        <ProductGrid products={userProductsData.items} user={user} />
+                        <Pagination
+                            currentPage={currentPage}
+                            totalPages={userProductsData.amountOfPages}
+                            onPrevPage={() => handlePrevPage(currentPage)}
+                            onNextPage={() => handleNextPage(userProductsData, currentPage)}
+                        />
+                        </>
+                    ) : (
+                        <p className="empty-message">Este usuario no tiene productos publicados.</p>
+                    )}
+                    </div>
                 )}
 
                 {activeTab === 'sales' && (
@@ -215,9 +237,8 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
                 </div>
                 )}
             </div>
-            </div>
+        </div>
         ) : (
-
             <div>
             <h2 className="section-title">Publicaciones del usuario</h2>
             {userProductsData && userProductsData.items.length > 0 ? (
@@ -226,8 +247,8 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
                 <Pagination
                     currentPage={currentPage}
                     totalPages={userProductsData.amountOfPages}
-                    onPrevPage={handlePrevPage}
-                    onNextPage={handleNextPage}
+                    onPrevPage={() => handlePrevPage(currentPage)}
+                    onNextPage={() => handleNextPage(userProductsData, currentPage)}
                 />
                 </>
             ) : (

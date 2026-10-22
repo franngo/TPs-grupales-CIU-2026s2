@@ -9,6 +9,7 @@ import {
 } from "../../components";
 import "../categories/PageOfProducts.css";
 import "./CategoriesById.css";
+import { toast } from "react-toastify";
 
 interface CategoriesByIdProps {
 	user: Usuario | null;
@@ -28,15 +29,22 @@ const CategoriesById = ({ user }: CategoriesByIdProps) => {
 
 		const fetchCategoryName = async () => {
 			try {
-				const response = await getCategories();
-				const foundCategory = response.data.find(
+				const categories = await getCategories();
+				const foundCategory = categories.find(
 					(cat: { id: string; name: string }) => cat.id === id,
 				);
 				if (foundCategory) {
 					setCategoryName(foundCategory.name);
 				}
 			} catch (error) {
-				console.error("Error al buscar el nombre de la categoría:", error);
+				if (error.response) {
+					const errorMessage = error.response.data.error;
+					toast.error(errorMessage);
+					return;
+				}
+
+				//default:
+				toast.error("Error al buscar el nombre de la categoría");
 			}
 		};
 
@@ -53,7 +61,14 @@ const CategoriesById = ({ user }: CategoriesByIdProps) => {
 				const response = await getCategoriesById(id, currentPage);
 				setData(response.data);
 			} catch (error) {
-				console.error("Error al cargar la categoría:", error);
+				if (error.response) {
+					const errorMessage = error.response.data.error;
+					toast.error(errorMessage);
+					return;
+				}
+
+				//default:
+				toast.error("Error al cargar categoría");
 			} finally {
 				setIsLoading(false);
 			}

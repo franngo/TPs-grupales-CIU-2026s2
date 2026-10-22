@@ -8,6 +8,7 @@ import {
 	ProductGrid
 } from "../../components";
 import "../categories/PageOfProducts.css";
+import { toast } from "react-toastify";
 
 interface SearchProps {
 	user: Usuario | null;
@@ -30,7 +31,15 @@ const Search = ({ user }: SearchProps) => {
 				const response = await searchProducts(query, currentPage);
 				setData(response.data);
 			} catch (error) {
-				console.error("Error en la búsqueda:", error);
+				//si el error es de conexión, por ejemplo, y no un error controlado dado por la API, no habrá error.response
+				if (error.response) {
+					const errorMessage = error.response.data.error;
+					toast.error(errorMessage);
+					return;
+				}
+
+				//default:
+				toast.error("Hubo un error al buscar.");
 			} finally {
 				setIsLoading(false);
 			}

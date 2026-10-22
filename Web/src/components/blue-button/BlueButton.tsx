@@ -2,7 +2,7 @@ import React from "react";
 import "./BlueButton.css";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-	variant?: "primary" | "secondary" | "danger" | "auth" | "purchase" | "noResults" | "link";
+	variant?: "primary" | "secondary" | "auth" | "purchase";
 	size?: "small" | "medium" | "full-width";
 	className?: string;
 }
