@@ -104,9 +104,13 @@ const Cart = () => {
                                 <span className="fallback-icon">🛍️</span>
                             </div>
                             <h2>Empezá un carrito de compras!</h2>
-                            <button className="btn-primary" onClick={() => navigate("/")}>
+                            <BlueButton
+                                variant="primary"
+                                size="small"
+                                onClick={() => navigate("/")}
+                            >
                                 Descubrir productos
-                            </button>
+                            </BlueButton>
                         </div>
                     ) : (
                         <CartItems 
