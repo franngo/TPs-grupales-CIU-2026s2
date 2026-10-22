@@ -10,6 +10,7 @@ import {
 } from "../../services/api/product.service.ts";
 import { getCategories } from "../../services/api/categories.service.ts";
 import ProductForm from "../../components/product-form/Product-Form.tsx";
+import { NoResults } from '../../components/';
 
 interface EditProductProps {
 	user: Usuario | null;
@@ -23,11 +24,13 @@ const EditProduct = ({ user }: EditProductProps) => {
 	const [isLoading, setIsLoading] = useState(true);
 	const [initialData, setInitialData] = useState<DraftProduct | null>(null);
 	const [errors, setErrors] = useState<Partial<ProductFormValues>>({});
+	const [error, setError] = useState<string | null>(null);
 
 	useEffect(() => {
 		if (!productId) return;
 
 		const fetchData = async () => {
+			setIsLoading(true);
 			try {
 				const [productResponse, categoriesResponse] = await Promise.all([
 					getProductById(productId),
@@ -55,14 +58,7 @@ const EditProduct = ({ user }: EditProductProps) => {
 					shipping: { price: p.shipping?.price || 0 },
 				});
 			} catch (error) {
-				if (error.response) {
-					const errorMessage = error.response.data.error;
-					toast.error(errorMessage);
-					return;
-				}
-
-				//default:
-				toast.error("Error al cargar los datos.");
+				setError(error.message);
 			} finally {
 				setIsLoading(false);
 			}
@@ -70,7 +66,16 @@ const EditProduct = ({ user }: EditProductProps) => {
 		fetchData();
 	}, [productId, user, navigate]);
 
-	if (isLoading || !initialData) return <h2>Cargando editor...</h2>;
+	if (isLoading) return <h2>Cargando editor...</h2>;
+
+	if (error) {
+        return (
+            <NoResults
+                title="El producto que querías editar no existe"
+                message={"Verificá que el nombre sea correcto."}
+            />
+        );
+    }
 
 	const handleSubmit = async (formData: DraftProduct) => {
 		const result = productSchema.safeParse(formData);
