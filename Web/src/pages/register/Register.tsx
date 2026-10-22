@@ -70,12 +70,28 @@ const Register = ({ user, setUser }: RegisterProps) => {
 
                 navigate("/");
                 toast.success(`¡Hola, ${name}! Bienvenido a Mercado Libre.`);
-            } catch {
-                toast.error("Error al loguearse");
+            } catch(error) {
+				//si el error es de conexión, por ejemplo, y no un error controlado dado por la API, no habrá error.response
+				if (error.response) {
+					const errorMessage = error.response.data.error;
+					toast.error(errorMessage);
+					return;
+				}
+
+				//default:
+				toast.error("No se pudo loguear la cuenta");
                 setError('No se pudo loguear la cuenta');
             }
-        } catch {
-            toast.error("Error al registrarse");
+        } catch(error) {
+            //si el error es de conexión, por ejemplo, y no un error controlado dado por la API, no habrá error.response
+            if (error.response) {
+                const errorMessage = error.response.data.error;
+                toast.error(errorMessage);
+                return;
+            }
+
+            //default:
+            toast.error("No se pudo crear la cuenta");
             setError('No se pudo crear la cuenta');
         }
     };

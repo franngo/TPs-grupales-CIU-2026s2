@@ -56,7 +56,7 @@ const ProductId = ({ user }: ProductIdProps) => {
 					}
 
 					//default:
-					toast.error("Hubo un error al buscar.");
+					toast.error("Hubo un error al obtener el producto");
 				}
 
 			} catch (error) {
@@ -69,7 +69,7 @@ const ProductId = ({ user }: ProductIdProps) => {
 				}
 
 				//default:
-				toast.error("Hubo un error al buscar.");
+				toast.error("Hubo un error al obtener el producto");
 			} finally {
 				setIsLoading(false);
 			}

@@ -30,8 +30,15 @@ const NewProduct = () => {
                 const response = await getCategories();
                 setCategories(response);
             } catch (error) {
-                console.error("Error al cargar las categorias", error);
-                toast.error("No se pudieron cargar las categorías, intentelo mas tarde.");
+                //si el error es de conexión, por ejemplo, y no un error controlado dado por la API, no habrá error.response
+				if (error.response) {
+					const errorMessage = error.response.data.error;
+					toast.error(errorMessage);
+					return;
+				}
+
+				//default:
+				toast.error("Hubo un error al obtener cargar el formulario para agregar producto.");
             }
         };
         loadCategories();
@@ -59,10 +66,17 @@ const NewProduct = () => {
         try {
             const response = await createProduct(result.data);
             toast.success("Producto creado exitosamente");
-                navigate(`/product/${response.data.id}`);
+            navigate(`/product/${response.data.id}`);
         } catch (error) {
-            console.error("Error al crear el producto", error);
-            toast.error("No se pudo crear el producto. Revisa los datos o intenta más tarde.");
+            //si el error es de conexión, por ejemplo, y no un error controlado dado por la API, no habrá error.response
+            if (error.response) {
+                const errorMessage = error.response.data.error;
+                toast.error(errorMessage);
+                return;
+            }
+
+            //default:
+            toast.error("Hubo un error al crear el producto");
         }
     };
 

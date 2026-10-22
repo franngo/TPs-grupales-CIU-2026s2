@@ -55,7 +55,14 @@ const EditProduct = ({ user }: EditProductProps) => {
 					shipping: { price: p.shipping?.price || 0 },
 				});
 			} catch (error) {
-				console.error("Error al cargar los datos", error);
+				if (error.response) {
+					const errorMessage = error.response.data.error;
+					toast.error(errorMessage);
+					return;
+				}
+
+				//default:
+				toast.error("Error al cargar los datos.");
 			} finally {
 				setIsLoading(false);
 			}
@@ -91,8 +98,14 @@ const EditProduct = ({ user }: EditProductProps) => {
 			toast.success("Producto editado exitosamente");
 			navigate(`/product/${productId}`);
 		} catch (error) {
-			console.error("Error al editar:", error);
-			toast.error("Hubo un error al guardar los cambios.");
+			if (error.response) {
+				const errorMessage = error.response.data.error;
+				toast.error(errorMessage);
+				return;
+			}
+
+			//default:
+			toast.error("Hubo un error al guardar los cambios");
 		}
 	};
 

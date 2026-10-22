@@ -53,7 +53,15 @@ const Login = ({ user, setUser }: LoginProps) => {
 			setUser(userLogueado);
 			navigate("/");
 		} catch (error) {
-			toast.error("Credenciales inválidas, verificá tus datos.");
+            //si el error es de conexión, por ejemplo, y no un error controlado dado por la API, no habrá error.response
+            if (error.response) {
+                const errorMessage = error.response.data.error;
+                toast.error(errorMessage);
+                return;
+            }
+
+            //default:
+            toast.error("Credenciales inválidas, verificá tus datos.");
 		}
 	};
 
