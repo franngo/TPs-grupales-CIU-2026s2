@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import type { Category, DraftProduct, Usuario } from "../../types/types.ts";
+import type { ProductFormValues } from "../../form/product.schema.ts";
+import { productSchema } from "../../form/product.schema.ts";
 import {
 	editProduct,
 	getProductById,
@@ -20,6 +22,7 @@ const EditProduct = ({ user }: EditProductProps) => {
 	const [categories, setCategories] = useState<Category[]>([]);
 	const [isLoading, setIsLoading] = useState(true);
 	const [initialData, setInitialData] = useState<DraftProduct | null>(null);
+	const [errors, setErrors] = useState<Partial<ProductFormValues>>({});
 
 	useEffect(() => {
 		if (!productId) return;
@@ -63,10 +66,28 @@ const EditProduct = ({ user }: EditProductProps) => {
 	if (isLoading || !initialData) return <h2>Cargando editor...</h2>;
 
 	const handleSubmit = async (formData: DraftProduct) => {
+		const result = productSchema.safeParse(formData);
+
+		if (!result.success) {
+			const newErrors = result.error.issues.reduce(
+				(acc, issue) => {
+					const key = issue.path[0] as keyof ProductFormValues;
+
+					acc[key] ??= issue.message;
+
+					return acc;
+				},
+				{} as Partial<ProductFormValues>,
+			);
+			return setErrors(newErrors);
+		}
+
+		setErrors({});
+
 		if (!productId) return;
 
 		try {
-			await editProduct(productId, formData);
+			await editProduct(productId, result.data);
 			toast.success("Producto editado exitosamente");
 			navigate(`/product/${productId}`);
 		} catch (error) {
@@ -82,6 +103,7 @@ const EditProduct = ({ user }: EditProductProps) => {
 			initialData={initialData}
 			categories={categories}
 			onSubmit={handleSubmit}
+			errors={errors}
 		/>
 	);
 };

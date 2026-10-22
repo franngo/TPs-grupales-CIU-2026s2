@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { searchProducts } from "../../services/api/search.service.ts";
 import type { PaginatedResponse, Product, Usuario } from "../../types/types.ts";
-import NoResults from "../no-results/NoResults.tsx";
-import Pagination from "../../components/pagination/Pagination.tsx";
-import ProductGrid from "../../components/product-grid/ProductGrid.tsx";
+import {
+	NoResults,
+	Pagination,
+	ProductGrid
+} from "../../components";
 import "../categories/PageOfProducts.css";
 
 interface SearchProps {

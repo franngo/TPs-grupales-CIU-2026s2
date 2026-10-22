@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { BlueButton } from "../../components";
+import { BlueButton } from "../index.ts";
 import "./NoResults.css";
 
 interface NoResultsProps {

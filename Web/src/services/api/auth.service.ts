@@ -14,7 +14,6 @@ export const register = async (registerData: RegisterBody) => {
 				throw new ConnectionError();
 			}
 		}
-
 		throw error;
 	}
 };

@@ -42,7 +42,6 @@ const Login = ({ user, setUser }: LoginProps) => {
 				},
 				{} as Partial<LoginFormValues>,
 			);
-
 			return setErrors(newErrors);
 		}
 
@@ -54,7 +53,6 @@ const Login = ({ user, setUser }: LoginProps) => {
 			setUser(userLogueado);
 			navigate("/");
 		} catch (error) {
-			console.error("Error al iniciar sesión:", error);
 			toast.error("Credenciales inválidas, verificá tus datos.");
 		}
 	};

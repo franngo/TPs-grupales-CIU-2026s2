@@ -1,20 +1,26 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { toast } from "react-toastify";
 import type { Usuario, FormField } from "../../types/types.ts";
-import { register } from '../../services/api/register.service.tsx';
+import type { RegisterFormValues } from "../../form/register.schema.ts";
+import { registerSchema } from "../../form/register.schema.ts";
+import { register, login } from '../../services/api/auth.service.ts';
+import { getUser } from '../../services/api/user.service.ts';
 import AuthForm from "../../components/auth-form/AuthForm.tsx";
 
 interface RegisterProps {
     user: Usuario | null;
+    setUser: (user: Usuario | null) => void;
 }
 
-const Register = ({ user }: RegisterProps) => {
+const Register = ({ user, setUser }: RegisterProps) => {
     const navigate = useNavigate();
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [image, setImage] = useState('');
     const [error, setError] = useState('');
+    const [errors, setErrors] = useState<Partial<RegisterFormValues>>({});
 
     useEffect(() => {
         if (user) {
@@ -25,6 +31,25 @@ const Register = ({ user }: RegisterProps) => {
     const handleRegister = async (event: { preventDefault: () => void }) => {
         event.preventDefault();
         setError('');
+
+        const result = registerSchema.safeParse({ name, email, password, image });
+
+        if (!result.success) {
+            const newErrors = result.error.issues.reduce(
+                (acc, issue) => {
+                    const key = issue.path[0] as keyof RegisterFormValues;
+
+                    acc[key] ??= issue.message;
+
+                    return acc;
+                },
+                {} as Partial<RegisterFormValues>,
+            );
+            return setErrors(newErrors);
+        }
+
+        setErrors({});
+
         try {
             await register({
                 name: name,
@@ -32,9 +57,25 @@ const Register = ({ user }: RegisterProps) => {
                 password: password,
                 image: image
             });
-            navigate('/');
-        } catch (error) {
-            console.error('Error al registrarse:', error);
+
+            try {
+                const dataUser = {
+                    email: email,
+                    password: password
+                }
+
+                await login(dataUser);
+                const loggedUser = await getUser();
+                setUser(loggedUser);
+
+                navigate("/");
+                toast.success(`¡Hola, ${name}! Bienvenido a Mercado Libre.`);
+            } catch {
+                toast.error("Error al loguearse");
+                setError('No se pudo loguear la cuenta');
+            }
+        } catch {
+            toast.error("Error al registrarse");
             setError('No se pudo crear la cuenta');
         }
     };
@@ -47,25 +88,28 @@ const Register = ({ user }: RegisterProps) => {
             placeholder: "Ej. Juan Pérez",
             value: name,
             onChange: (e) => setName(e.target.value),
-            required: true,
+            error: errors.name,
+            required: true
         },
         {
             id: "email",
             label: "Email",
             type: "email",
-            placeholder: "correo@example.com",
+            placeholder: "Escriba su e-mail",
             value: email,
             onChange: (e) => setEmail(e.target.value),
-            required: true,
+            error: errors.email,
+            required: true
         },
         {
             id: "password",
             label: "Contraseña",
             type: "password",
-            placeholder: "••••••••",
+            placeholder: "Escriba su contraseña",
             value: password,
             onChange: (e) => setPassword(e.target.value),
-            required: true,
+            error: errors.password,
+            required: true
         },
         {
             id: "image",
@@ -73,7 +117,8 @@ const Register = ({ user }: RegisterProps) => {
             type: "text",
             placeholder: "https://image.com/juanperez.jpg",
             value: image,
-            onChange: (e) => setImage(e.target.value),
+            error: errors.image,
+            onChange: (e) => setImage(e.target.value)
         },
     ];
 
