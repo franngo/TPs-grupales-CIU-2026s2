@@ -1,7 +1,8 @@
 .user-profile-container {
-  max-width: 1200px;
+  max-width: 1150px;
+  width: 100%;
   margin: 0 auto;
-  padding: 24px 16px;
+  padding: 20px 0 50px 0;
 }
 
 .profile-header {
@@ -115,7 +116,7 @@
 }
 
 .history-item-details p {
-  margin: 0;
+  margin: 0 0 7px 0;
 }
 
 .history-item-title {
