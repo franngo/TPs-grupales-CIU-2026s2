@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import type { Usuario, FormField } from "../../types/types.ts";
 import { toast } from "react-toastify";
+import type { Usuario, FormField } from "../../types/types.ts";
+import type { RegisterFormValues } from "../../form/register.schema.ts";
+import { registerSchema } from "../../form/register.schema.ts";
 import { register, login } from '../../services/api/auth.service.ts';
 import { getUser } from '../../services/api/user.service.ts';
 import AuthForm from "../../components/auth-form/AuthForm.tsx";
@@ -18,6 +20,7 @@ const Register = ({ user, setUser }: RegisterProps) => {
     const [password, setPassword] = useState('');
     const [image, setImage] = useState('');
     const [error, setError] = useState('');
+    const [errors, setErrors] = useState<Partial<RegisterFormValues>>({});
 
     useEffect(() => {
         if (user) {
@@ -28,6 +31,25 @@ const Register = ({ user, setUser }: RegisterProps) => {
     const handleRegister = async (event: { preventDefault: () => void }) => {
         event.preventDefault();
         setError('');
+
+        const result = registerSchema.safeParse({ name, email, password, image });
+
+        if (!result.success) {
+            const newErrors = result.error.issues.reduce(
+                (acc, issue) => {
+                    const key = issue.path[0] as keyof RegisterFormValues;
+
+                    acc[key] ??= issue.message;
+
+                    return acc;
+                },
+                {} as Partial<RegisterFormValues>,
+            );
+            return setErrors(newErrors);
+        }
+
+        setErrors({});
+
         try {
             await register({
                 name: name,
@@ -66,25 +88,28 @@ const Register = ({ user, setUser }: RegisterProps) => {
             placeholder: "Ej. Juan Pérez",
             value: name,
             onChange: (e) => setName(e.target.value),
-            required: true,
+            error: errors.name,
+            required: true
         },
         {
             id: "email",
             label: "Email",
             type: "email",
-            placeholder: "correo@example.com",
+            placeholder: "Escriba su e-mail",
             value: email,
             onChange: (e) => setEmail(e.target.value),
-            required: true,
+            error: errors.email,
+            required: true
         },
         {
             id: "password",
             label: "Contraseña",
             type: "password",
-            placeholder: "••••••••",
+            placeholder: "Escriba su contraseña",
             value: password,
             onChange: (e) => setPassword(e.target.value),
-            required: true,
+            error: errors.password,
+            required: true
         },
         {
             id: "image",
@@ -92,7 +117,8 @@ const Register = ({ user, setUser }: RegisterProps) => {
             type: "text",
             placeholder: "https://image.com/juanperez.jpg",
             value: image,
-            onChange: (e) => setImage(e.target.value),
+            error: errors.image,
+            onChange: (e) => setImage(e.target.value)
         },
     ];
 
