@@ -45,9 +45,9 @@ export const productSchema = z.object({
             })
                 .trim()
                 .min(1, "El valor de la característica es obligatorio"),
-        }),
-        { required_error: "Las características son obligatorias" }
-    ),
+        },
+        { required_error: "Las características son obligatorias" })
+    ).min(1, "Debe tener al menos una característica"),
 
     categoryId: z
         .string({ required_error: "La categoría es obligatoria" })

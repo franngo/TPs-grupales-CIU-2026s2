@@ -230,7 +230,7 @@ const ProductForm = ({
                         {errors?.images && <span className="error-text">{errors.images}</span>}
                     </div>
 
-                    <div className="edit-section">
+                    <div className="edit-section last-edit-section">
                         <label>Características</label>
                         <div className="list-input-container">
                             <input
@@ -254,9 +254,7 @@ const ProductForm = ({
                                 Agregar
                             </BlueButton>
                         </div>
-                        {(!formData.characteristics || formData.characteristics.length === 0) ? (
-                            <p className="p-product-form">No agregaste ninguna característica</p>
-                        ) : (
+                        {(formData.characteristics && formData.characteristics.length > 0) && 
                             <ul className="edit-list">
                                 {formData.characteristics.map((char, idx) => (
                                     <li key={idx} className="edit-list-item">
@@ -273,7 +271,8 @@ const ProductForm = ({
                                     </li>
                                 ))}
                             </ul>
-                        )}
+                        }
+                        {errors?.characteristics && <span className="error-text">{errors.characteristics}</span>}
                     </div>
 
                     <BlueButton

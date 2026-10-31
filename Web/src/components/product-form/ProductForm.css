@@ -82,6 +82,10 @@
 	gap: 15px;
 }
 
+.last-edit-section {
+	margin-bottom: 25px;
+}
+
 .list-input-container {
 	display: flex;
 	gap: 15px;
