@@ -1,24 +1,24 @@
 import { object, string, number, array } from "yup";
 
 export const productSchema = object({
-	title: string()
+	title: string("El título debe ser un texto")
 		.trim()
 		.required("El título es obligatorio"),
 
-	description: string()
+	description: string("La descripción debe ser un texto")
 		.trim()
 		.required("La descripción es obligatoria"),
 
-	price: number()
+	price: number("Debe ser un número")
 		.positive("El precio debe ser mayor a 0")
 		.required("El precio es obligatorio"),
 
 	images: array()
-		.of(string().url().required("Deber ser una URL válida"))
+		.of(string("La imagen debe ser un texto en formato URL").url("La imagen debe ser una URL válida").required("La imagen es obligatoria"))
 		.min(1, "Debe tener al menos una imagen")
 		.required("Las imágenes son obligatorias"),
 
-	stock: number()
+	stock: number("El stock debe ser un número")
 		.integer("El stock debe ser un número entero")
 		.min(1, "El stock debe ser mayor a 0")
 		.required("El stock es obligatorio"),
@@ -26,30 +26,31 @@ export const productSchema = object({
 	characteristics: array()
 		.of(
 			object({
-				name: string().trim().required("El nombre de la característica es obligatorio"),
-				value: string().trim().required("El valor de la característica es obligatorio"),
+				name: string("El nombre de la característica debe ser un texto").trim().required("El nombre de la característica es obligatorio"),
+				value: string("El valor de la característica debe ser un texto").trim().required("El valor de la característica es obligatorio"),
 			}),
 		)
+		.min(1, "Debe tener al menos una característica")
 		.required("Las características son obligatorias"),
 
-	categoryId: string()
+	categoryId: string("El ID de la categoría debe ser un texto")
 		.trim()
 		.required("La categoría es obligatoria"),
 
 	shipping: object({
-		price: number()
+		price: number("El precio de envío debe ser un número")
 			.required("El precio de envío es obligatorio")
 			.min(0, "El precio de envío no puede ser negativo"),
 	}).required("El envío es obligatorio"),
 }).noUnknown(true);
 
 export const pageQuerySchema = object({
-	page: number()
+	page: number("La página debe ser un número")
 		.integer("La página debe ser un número entero")
 		.min(1, "La página debe ser mayor o igual a 1")
 		.optional(),
 }).noUnknown(true);
 
 export const addOrAnswerQuestionBodySchema = object({
-    text: string().required('El texto es obligatorio')
+    text: string("El texto debe ser un texto").required('El texto es obligatorio')
 }).noUnknown(true).strict();
