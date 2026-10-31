@@ -14,7 +14,7 @@ export const productSchema = object({
 		.required("El precio es obligatorio"),
 
 	images: array()
-		.of(string("La imagen debe ser un texto en formato URL").url("Deber ser una URL válida").required("La imagen es obligatoria"))
+		.of(string("La imagen debe ser un texto en formato URL").url("La imagen debe ser una URL válida").required("La imagen es obligatoria"))
 		.min(1, "Debe tener al menos una imagen")
 		.required("Las imágenes son obligatorias"),
 
@@ -26,10 +26,11 @@ export const productSchema = object({
 	characteristics: array()
 		.of(
 			object({
-				name: string().trim().required("El nombre de la característica es obligatorio"),
-				value: string().trim().required("El valor de la característica es obligatorio"),
+				name: string("El nombre de la característica debe ser un texto").trim().required("El nombre de la característica es obligatorio"),
+				value: string("El valor de la característica debe ser un texto").trim().required("El valor de la característica es obligatorio"),
 			}),
 		)
+		.min(1, "Debe tener al menos una característica")
 		.required("Las características son obligatorias"),
 
 	categoryId: string("El ID de la categoría debe ser un texto")

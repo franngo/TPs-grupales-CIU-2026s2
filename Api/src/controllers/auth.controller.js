@@ -19,7 +19,7 @@ export class AuthController {
 
             res.header(HEADER, `Bearer ${token}`).json(toUserDTO(user));
         } catch {
-            errorSimple(res, 400, 'Invalid credentials');
+            errorSimple(res, 400, 'Credenciales inválidas');
         }
     };
 
