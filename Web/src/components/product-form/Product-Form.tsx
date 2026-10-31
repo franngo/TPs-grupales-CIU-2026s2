@@ -212,7 +212,9 @@ const ProductForm = ({
                             </BlueButton>
                                
                         </div>
-                        {formData.images && formData.images.length > 0 && (
+                        {(!formData.images || formData.images.length === 0) ? (
+                            <span className="error-text">{"Las imágenes son obligatorias."}</span>
+                        ) : (
                             <ul className="edit-list">
                                 {formData.images.map((img, idx) => (
                                     <li key={idx} className="edit-list-item">
@@ -257,10 +259,7 @@ const ProductForm = ({
                             </BlueButton>
                         </div>
                         {(!formData.characteristics || formData.characteristics.length === 0) ? (
-                            <p className="error-text" >
-                                No agregaste ninguna característica
-                            </p>
-                       
+                            <span className="error-text">{"Las características son obligatorias."}</span>
                         ) : (
                             <ul className="edit-list">
                                 {formData.characteristics.map((char, idx) => (
