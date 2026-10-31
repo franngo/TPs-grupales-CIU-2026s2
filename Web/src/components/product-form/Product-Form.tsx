@@ -210,11 +210,8 @@ const ProductForm = ({
                             >
                                 Agregar Imagen
                             </BlueButton>
-                               
                         </div>
-                        {(!formData.images || formData.images.length === 0) ? (
-                            <span className="error-text">{"Las imágenes son obligatorias."}</span>
-                        ) : (
+                        {formData.images && formData.images.length > 0 && (
                             <ul className="edit-list">
                                 {formData.images.map((img, idx) => (
                                     <li key={idx} className="edit-list-item">
@@ -230,8 +227,7 @@ const ProductForm = ({
                                 ))}
                             </ul>
                         )}
-
-                       {errors?.images && <span className="error-text">{errors.images}</span>}     
+                        {errors?.images && <span className="error-text">{errors.images}</span>}
                     </div>
 
                     <div className="edit-section">
@@ -259,7 +255,7 @@ const ProductForm = ({
                             </BlueButton>
                         </div>
                         {(!formData.characteristics || formData.characteristics.length === 0) ? (
-                            <span className="error-text">{"Las características son obligatorias."}</span>
+                            <p className="p-product-form">No agregaste ninguna característica</p>
                         ) : (
                             <ul className="edit-list">
                                 {formData.characteristics.map((char, idx) => (
@@ -279,9 +275,7 @@ const ProductForm = ({
                             </ul>
                         )}
                     </div>
-                    <div className="separador">
-                        
-                    </div>
+
                     <BlueButton
                         variant="primary"
                         size="full-width"
