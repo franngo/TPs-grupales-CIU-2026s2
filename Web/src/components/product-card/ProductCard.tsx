@@ -4,13 +4,15 @@ import { updateProductLike } from "../../services/api/product.service.ts";
 import type { Product, Usuario } from "../../types/types";
 import "./ProductCard.css";
 import { toast } from "react-toastify";
+import { getUser } from "../../services/api/user.service.ts";
 
 interface ProductCardProps {
 	product: Product;
 	user: Usuario | null;
+	setUser: (user: Usuario | null) => void;
 }
 
-const ProductCard = ({ user, product }: ProductCardProps) => {
+const ProductCard = ({ user, product, setUser }: ProductCardProps) => {
 	const navigate = useNavigate();
 
 	const [isFavorite, setIsFavorite] = useState(() => {
@@ -44,6 +46,8 @@ const ProductCard = ({ user, product }: ProductCardProps) => {
 
 		try {
 			await updateProductLike(product.id);
+			const actualizado = await getUser();
+			setUser(actualizado);
 		} catch (error) {
 			if (error.response) {
 				const errorMessage = error.response.data.error;

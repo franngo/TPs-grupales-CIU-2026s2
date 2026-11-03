@@ -33,6 +33,15 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
     const [activeTab, setActiveTab] = useState<'liked' | 'sales' | 'purchases' | 'myProducts'>('liked');
 
     const [userProductsData, setUserProductsData] = useState<PaginatedResponse<SimpleProduct> | null>(null); //los productos del usuario, ya sea dueño o no dueño
+    
+
+    const updateTab = async (estado:'liked' | 'sales' | 'purchases' | 'myProducts') => {
+        const usuarioActualizado = await getUser()
+        setUser(usuarioActualizado);
+        
+        setActiveTab(estado);
+       
+    }
 
     useEffect(() => {
         const fetchUser = async () => {
@@ -143,25 +152,25 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
             <div>
             <div className="profile-tabs">
                 <button
-                onClick={() => setActiveTab('liked')}
+                onClick={() => updateTab('liked')}
                 className={`tab-button ${activeTab === 'liked' ? 'active' : ''}`}
                 >
                 Likeados
                 </button>
                 <button
-                onClick={() => setActiveTab('sales')}
+                onClick={() => updateTab('sales')}
                 className={`tab-button ${activeTab === 'sales' ? 'active' : ''}`}
                 >
                 Ventas
                 </button>
                 <button
-                onClick={() => setActiveTab('purchases')}
+                onClick={() => updateTab('purchases')}
                 className={`tab-button ${activeTab === 'purchases' ? 'active' : ''}`}
                 >
                 Compras
                 </button>
                 <button
-                onClick={() => setActiveTab('myProducts')}
+                onClick={() => updateTab('myProducts')}
                 className={`tab-button ${activeTab === 'myProducts' ? 'active' : ''}`}
                 >
                 Mis productos
@@ -170,7 +179,7 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
 
             <div className="tab-content">
                 {activeTab === 'liked' && (
-                    <ProductGrid products={profile.likedProducts || []} user={user} />
+                    <ProductGrid products={profile.likedProducts || []} user={user} setUser={setUser}/>
                 )}
 
                 {activeTab === 'myProducts' && (
@@ -178,7 +187,7 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
                     <h2 className="section-title">Publicaciones del usuario</h2>
                     {userProductsData && userProductsData.items.length > 0 ? (
                         <>
-                        <ProductGrid products={userProductsData.items} user={user} />
+                        <ProductGrid products={userProductsData.items} user={user} setUser={setUser} />
                         <Pagination
                             currentPage={currentPage}
                             totalPages={userProductsData.amountOfPages}
@@ -243,7 +252,7 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
             <h2 className="section-title">Publicaciones del usuario</h2>
             {userProductsData && userProductsData.items.length > 0 ? (
                 <>
-                <ProductGrid products={userProductsData.items} user={user} />
+                <ProductGrid products={userProductsData.items} user={user} setUser={setUser}/>
                 <Pagination
                     currentPage={currentPage}
                     totalPages={userProductsData.amountOfPages}
@@ -261,3 +270,5 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
 };
 
 export default UserProfile;
+
+

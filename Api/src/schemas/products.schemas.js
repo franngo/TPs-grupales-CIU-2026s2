@@ -1,5 +1,7 @@
 import { object, string, number, array } from "yup";
 
+const commonImageRegex = /\.(jpg|jpeg|png|webp)(\?.*)?$/i;
+
 export const productSchema = object({
 	title: string("El título debe ser un texto")
 		.trim()
@@ -14,10 +16,14 @@ export const productSchema = object({
 		.required("El precio es obligatorio"),
 
 	images: array()
-		.of(string("La imagen debe ser un texto en formato URL").url("La imagen debe ser una URL válida").required("La imagen es obligatoria"))
-		.min(1, "Debe tener al menos una imagen")
-		.required("Las imágenes son obligatorias"),
-
+        .of(
+            string("La imagen debe ser un texto en formato URL")
+                .url("La imagen debe ser una URL válida")
+                .matches(commonImageRegex, "La imagen debe tener una extensión válida (.jpg, .jpeg, .png, .webp)")
+                .required("La imagen es obligatoria")
+        )
+        .min(1, "Debe tener al menos una imagen")
+        .required("Las imágenes son obligatorias"),
 	stock: number("El stock debe ser un número")
 		.integer("El stock debe ser un número entero")
 		.min(1, "El stock debe ser mayor a 0")

@@ -1,5 +1,17 @@
 import { z } from "zod";
 
+const commonImageRegex = /\.(jpg|jpeg|png|webp)(\?.*)?$/i;
+
+export const imageSchema = z.string({
+    required_error: "Debe ser una URL válida",
+    invalid_type_error: "Debe ser una URL válida"
+})
+.url("Debe ser una URL válida")
+.refine((url) => commonImageRegex.test(url), {
+    message: "Debe ser una imagen válida (.jpg, .jpeg, .png, .webp)"
+});
+
+
 export const productSchema = z.object({
     title: z
         .string({ required_error: "El título es obligatorio" })
@@ -17,13 +29,9 @@ export const productSchema = z.object({
                 })
         .positive("El precio debe ser mayor a 0"),
 
-    images: z.array(
-        z.string({
-            required_error: "Deber ser una URL válida",
-            invalid_type_error: "Deber ser una URL válida"
-        }).url("Deber ser una URL válida"),
-        { required_error: "Las imágenes son obligatorias" }
-    ).min(1, "Debe tener al menos una imagen"),
+    images: z.array(imageSchema, { 
+        required_error: "Las imágenes son obligatorias" 
+    }).min(1, "Debe tener al menos una imagen"),
 
     stock: z
         .number({ required_error: "El stock es obligatorio",
@@ -66,3 +74,4 @@ export const productSchema = z.object({
 }).strict();
 
 export type ProductFormValues = z.infer<typeof productSchema>;
+
