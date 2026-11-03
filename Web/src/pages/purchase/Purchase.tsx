@@ -7,9 +7,16 @@ import { CartSummary, BlueButton } from "../../components/";
 import { purchaseSchema } from "../../form/purchase.schema.ts";
 import { purchase } from "../../services/api/purchase.service.ts";
 import { getUserCart } from "../../services/api/cart.service.ts";
+import type {Usuario }from "../../types/types.ts";
 import "./Purchase.css"
+import { getUser } from "../../services/api/user.service.ts";
 
-const Purchase = () => {
+
+interface PurchaseProps {   
+  
+    setUser: (user: Usuario | null) => void;
+}
+const Purchase = ({setUser}:PurchaseProps ) => {
     const navigate = useNavigate();
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
@@ -68,7 +75,9 @@ const Purchase = () => {
 
 		try {
 			await purchase(result.data);
-			
+            
+			const userActualizado = await getUser();
+            setUser(userActualizado);
 			toast.success("La compra se ha realizado con éxito");
 
 			navigate("/");
