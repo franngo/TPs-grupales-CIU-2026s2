@@ -13,9 +13,10 @@ import { toast } from "react-toastify";
 
 interface CategoriesByIdProps {
 	user: Usuario | null;
+	setUser: (user: Usuario | null) => void
 }
 
-const CategoriesById = ({ user }: CategoriesByIdProps) => {
+const CategoriesById = ({ user, setUser }: CategoriesByIdProps) => {
 	const { id } = useParams<{ id: string }>();
 	const [searchParams, setSearchParams] = useSearchParams();
 	const currentPage = Number(searchParams.get("page")) || 1;
@@ -131,7 +132,7 @@ const CategoriesById = ({ user }: CategoriesByIdProps) => {
 				{categoryName}
 			</h2>
 
-			<ProductGrid products={data.items} user={user} />
+			<ProductGrid products={data.items} user={user} setUser={setUser} />
 
 			<Pagination
 				currentPage={currentPage}

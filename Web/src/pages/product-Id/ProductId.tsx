@@ -17,9 +17,10 @@ import "./ProductId.css";
 
 interface ProductIdProps {
 	user: Usuario | null;
+	setUser: (user: Usuario | null) => void
 }
 
-const ProductId = ({ user }: ProductIdProps) => {
+const ProductId = ({ user ,setUser}: ProductIdProps) => {
 	const { id } = useParams<{ id: string }>();
 	const [product, setProduct] = useState<Product | null>(null);
 	const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
@@ -125,7 +126,7 @@ const ProductId = ({ user }: ProductIdProps) => {
 			{relatedProducts.length > 0 && (
 				<div className="product-section card-box">
 					<h2>Productos relacionados</h2>
-					<ProductGrid products={relatedProducts} user = { user } />
+					<ProductGrid products={relatedProducts} user = { user } setUser={setUser} />
 				</div>
 			)}
 

@@ -170,7 +170,7 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
 
             <div className="tab-content">
                 {activeTab === 'liked' && (
-                    <ProductGrid products={profile.likedProducts || []} user={user} />
+                    <ProductGrid products={profile.likedProducts || []} user={user} setUser={setUser}/>
                 )}
 
                 {activeTab === 'myProducts' && (
@@ -178,7 +178,7 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
                     <h2 className="section-title">Publicaciones del usuario</h2>
                     {userProductsData && userProductsData.items.length > 0 ? (
                         <>
-                        <ProductGrid products={userProductsData.items} user={user} />
+                        <ProductGrid products={userProductsData.items} user={user} setUser={setUser} />
                         <Pagination
                             currentPage={currentPage}
                             totalPages={userProductsData.amountOfPages}
@@ -243,7 +243,7 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
             <h2 className="section-title">Publicaciones del usuario</h2>
             {userProductsData && userProductsData.items.length > 0 ? (
                 <>
-                <ProductGrid products={userProductsData.items} user={user} />
+                <ProductGrid products={userProductsData.items} user={user} setUser={setUser}/>
                 <Pagination
                     currentPage={currentPage}
                     totalPages={userProductsData.amountOfPages}

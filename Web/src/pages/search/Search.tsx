@@ -12,9 +12,10 @@ import { toast } from "react-toastify";
 
 interface SearchProps {
 	user: Usuario | null;
+	setUser: (user: Usuario | null) => void
 }
 
-const Search = ({ user }: SearchProps) => {
+const Search = ({ user, setUser }: SearchProps) => {
 	const [searchParams, setSearchParams] = useSearchParams();
 	const query = searchParams.get("q") || "";
 	const currentPage = Number(searchParams.get("page")) || 1;
@@ -101,7 +102,7 @@ const Search = ({ user }: SearchProps) => {
 		<div className="page-container">
 			<h2 className="main-title">Búsqueda: {query}</h2>
 
-			<ProductGrid products={data.items} user={user} />
+			<ProductGrid products={data.items} user={user} setUser={setUser} />
 
 			<Pagination
 				currentPage={currentPage}

@@ -59,13 +59,13 @@ const App = () => {
             <Navbar user={user} setUser={setUser} />
             
             <Routes>
-                <Route path="/" element={<Home loggedUser={user} />} />
+                <Route path="/" element={<Home loggedUser={user} setUser={setUser} />} />
                 <Route path="/login" element={<Login user={user} setUser={setUser} />} />
                 <Route path="/register" element={<Register user={user} setUser={setUser} />} />
-                <Route path="/search" element={<Search user={user} />} />
+                <Route path="/search" element={<Search user={user} setUser={setUser} />} />
                 <Route path="/categories" element={<Categories />} />
-                <Route path="/categories/:id" element={<CategoriesById user={user} />} />
-                <Route path="/product/:id" element={<ProductId user={user}/>} />
+                <Route path="/categories/:id" element={<CategoriesById user={user} setUser={setUser} />} />
+                <Route path="/product/:id" element={<ProductId user={user} setUser={setUser} />} />
                 <Route path="/users/:id" element={<UserProfile user={user} setUser={setUser} />} />
 
                 <Route element={<ProtectedRoute user={user} />}>

@@ -8,11 +8,13 @@ import Loading from "../../components/loading/Loading.tsx";
 import Pagination from "../../components/pagination/Pagination.tsx";
 import ProductGrid from "../../components/product-grid/ProductGrid.tsx";
 
+
 type Props = {
 	loggedUser: Usuario | null;
+	setUser: (user: Usuario | null) => void;
 };
 
-const Home = ({ loggedUser }: Props) => {
+const Home = ({ loggedUser ,setUser}: Props) => {
 	const [products, setProducts] = useState<Product[]>([]);
 	const [error, setError] = useState<string | null>(null);
 	const [currentPage, setCurrentPage] = useState<number>(1);
@@ -62,7 +64,7 @@ const Home = ({ loggedUser }: Props) => {
 					<Loading />
 				) : (
 					<>
-						<ProductGrid products={products} user={loggedUser} />
+						<ProductGrid products={products} user={loggedUser} setUser={setUser} />
 						<Pagination
 							currentPage={currentPage}
 							totalPages={amountOfPages}
