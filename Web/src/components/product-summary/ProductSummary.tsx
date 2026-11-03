@@ -5,6 +5,7 @@ import type { Product, Usuario, UpdateCartBody } from "../../types/types.ts";
 import { updateUserCart } from "../../services/api/cart.service.ts";
 import { updateProductLike } from "../../services/api/product.service.ts";
 import { BlueButton } from "../"
+import { getUser } from "../../services/api/user.service.ts";
 
 interface ProductSummaryProps {
     product: Product;
@@ -12,9 +13,10 @@ interface ProductSummaryProps {
     isFavorite: boolean;
     setIsFavorite: (isFavorite: boolean) => void;
     isOwner: boolean;
+    setUser: (user: Usuario | null) => void;
 }
 
-const ProductSummary = ({ product, user, isFavorite, setIsFavorite, isOwner } : ProductSummaryProps) => {
+const ProductSummary = ({ product, user, isFavorite, setIsFavorite, isOwner, setUser} : ProductSummaryProps) => {
     const navigate = useNavigate();
     const [quantity, setQuantity] = useState<number>(1);
 
@@ -30,6 +32,8 @@ const ProductSummary = ({ product, user, isFavorite, setIsFavorite, isOwner } : 
         try {
             if (product) {
                 await updateProductLike(product.id);
+                const usuarioActualizado = await getUser()
+                setUser(usuarioActualizado);
             }
         } catch(error) {
             setIsFavorite(previousState);

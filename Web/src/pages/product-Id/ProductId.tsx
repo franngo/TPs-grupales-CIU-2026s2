@@ -110,6 +110,7 @@ const ProductId = ({ user ,setUser}: ProductIdProps) => {
 					isFavorite = { isFavorite }
 					setIsFavorite = { setIsFavorite }
 					isOwner = { isOwner }
+					setUser = { setUser }
 				/>
 			</div>
 
