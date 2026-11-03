@@ -26,7 +26,7 @@ export interface DraftProduct {
 	stock: number;
 	characteristics: Characteristic[];
 	categoryId: string;
-	shipping: { price: number }; // Posible refactor a shippingPrice: Number.
+	shipping: { price: number }; 
 }
 
 export interface FormField {
