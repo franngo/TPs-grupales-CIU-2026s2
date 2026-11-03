@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { imageSchema } from "./product.schema.ts";
 
 export const registerSchema = z.object({
     name: z
@@ -13,11 +14,7 @@ export const registerSchema = z.object({
     password: z
         .string({ required_error: "La contraseña es obligatoria" })
         .min(8, "La contraseña debe tener minimo 8 caracteres"),
-    image: z
-        .string({ required_error: "Debe ser una url de imagen válida" })
-        .trim()
-        .min(1, "Debe ser una url de imagen válida")
-        .url("Debe ser una url de imagen válida"),
+    image: imageSchema
 }).strict();
 
 export type RegisterFormValues = z.infer<typeof registerSchema>;

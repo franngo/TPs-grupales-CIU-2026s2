@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import type { DraftProduct } from "../../types/types.ts";
 import type { ProductFormValues } from "../../form/product.schema.ts";
+import { imageSchema } from "../../form/product.schema.ts";
 import { BlueButton } from "../"
 import "./ProductForm.css";
+import { toast } from "react-toastify";
 
 interface ProductFormProps {
     title: string;
@@ -55,6 +57,15 @@ const ProductForm = ({
     const handleAddImage = () => {
         const image = newImage.trim();
         if (!image) return;
+   
+        const result = imageSchema.safeParse(image);
+
+        if (!result.success) {
+      
+            toast.error("La imagen NO es válida. Debe ser una imagen válida en formato .jpg, .jpeg, .png, .webp");
+            return;
+        }
+      
         setFormData((prev) => ({
             ...prev,
             images: [...(prev.images || []), image],
