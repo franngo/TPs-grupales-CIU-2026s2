@@ -14,3 +14,4 @@ export { default as ProductSummary } from "./product-summary/ProductSummary.tsx"
 export { default as ProductCharacteristics } from "./product-characteristics/ProductCharacteristics.tsx";
 export { default as ProductDescription } from "./product-description/ProductDescription.tsx";
 export { default as AuthForm } from "./auth-form/AuthForm.tsx";
+export { default as Error } from "./error/Error.tsx";

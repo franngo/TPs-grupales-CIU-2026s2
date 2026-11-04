@@ -8,10 +8,12 @@ import {
     Pagination,
     BlueButton,
     NoResults,
-    Loading
+    Loading,
+    Error
 } from '../../components/';
 import "./UserProfile.css"
-import { toast } from 'react-toastify/unstyled';
+import { toast } from 'react-toastify';
+
 
 interface UserProfileProps {
     user: Usuario | null;
@@ -42,12 +44,22 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
     setIsLoadingTabContent(true);
     
     try {
+        console.log("Actualizando tab a: ", estado);
         const usuarioActualizado = await getUser();
         setUser(usuarioActualizado);
         setProfile(usuarioActualizado);
         setActiveTab(estado);
+
     } catch (error) {
-      toast.error("Error al actualizar el perfil del usuario");
+        
+      if (error.response) {
+                const errorMessage = error.response.data.error;
+                toast.error(errorMessage);                                  
+                return;
+     }
+       
+      toast.error("Hubo un error al obtener el producto");       
+               
     } finally {
      
         setIsLoadingTabContent(false);
