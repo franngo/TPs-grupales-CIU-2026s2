@@ -7,9 +7,11 @@ import {
     ProductGrid,
     Pagination,
     BlueButton,
-    NoResults
+    NoResults,
+    Loading
 } from '../../components/';
 import "./UserProfile.css"
+import { toast } from 'react-toastify/unstyled';
 
 interface UserProfileProps {
     user: Usuario | null;
@@ -28,6 +30,7 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
 
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
+    const [isLoadingTabContent, setIsLoadingTabContent] = useState<boolean>(false);
 
     const [profile, setProfile] = useState<Usuario | SimpleUser | null>(null);
     const [activeTab, setActiveTab] = useState<'liked' | 'sales' | 'purchases' | 'myProducts'>('liked');
@@ -35,13 +38,21 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
     const [userProductsData, setUserProductsData] = useState<PaginatedResponse<SimpleProduct> | null>(null); //los productos del usuario, ya sea dueño o no dueño
     
 
-    const updateTab = async (estado:'liked' | 'sales' | 'purchases' | 'myProducts') => {
-        const usuarioActualizado = await getUser()
+   const updateTab = async (estado: 'liked' | 'sales' | 'purchases' | 'myProducts') => {
+    setIsLoadingTabContent(true);
+    
+    try {
+        const usuarioActualizado = await getUser();
         setUser(usuarioActualizado);
-        
+        setProfile(usuarioActualizado);
         setActiveTab(estado);
-       
+    } catch (error) {
+      toast.error("Error al actualizar el perfil del usuario");
+    } finally {
+     
+        setIsLoadingTabContent(false);
     }
+    };
 
     useEffect(() => {
         const fetchUser = async () => {
@@ -90,7 +101,7 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
         }
     };
 
-    if (isLoading) return <p>Cargando usuarios...</p>;
+    if (isLoading) return <Loading/>
 
     if (error) {
         return (
@@ -177,75 +188,82 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
                 </button>
             </div>
 
-            <div className="tab-content">
-                {activeTab === 'liked' && (
-                    <ProductGrid products={profile.likedProducts || []} user={user} setUser={setUser}/>
-                )}
+            
 
-                {activeTab === 'myProducts' && (
-                    <div>
-                    <h2 className="section-title">Publicaciones del usuario</h2>
-                    {userProductsData && userProductsData.items.length > 0 ? (
-                        <>
-                        <ProductGrid products={userProductsData.items} user={user} setUser={setUser} />
-                        <Pagination
-                            currentPage={currentPage}
-                            totalPages={userProductsData.amountOfPages}
-                            onPrevPage={() => handlePrevPage(currentPage)}
-                            onNextPage={() => handleNextPage(userProductsData, currentPage)}
-                        />
-                        </>
-                    ) : (
-                        <p className="empty-message">Este usuario no tiene productos publicados.</p>
-                    )}
-                    </div>
-                )}
+            {isLoadingTabContent ? (
+            
+            <Loading/>
+) : (
+    <div className="tab-content">
+        {activeTab === 'liked' && (
+            <ProductGrid products={profile.likedProducts || []} user={user} setUser={setUser}/>
+        )}
 
-                {activeTab === 'sales' && (
-                <div>
-                    <h2 className="section-title">Historial de Ventas</h2>
-                    {profile.salesHistory && profile.salesHistory.length > 0 ? (
-                    <div className="history-list">
-                        {profile.salesHistory.map((sale, index) => (
-                        <div key={index} className="history-item">
-                            <div className="history-item-details">
-                            <p className="history-item-title">{sale.product.title}</p>
-                            <p className="history-item-subtitle">Cantidad: {sale.amount} | Fecha: {new Date(sale.date).toLocaleDateString()}</p>
-                            <p className="history-item-subtitle">Comprador: {sale.user.name}</p>
-                            </div>
-                            <span className="history-item-price">${sale.product.price}</span>
-                        </div>
-                        ))}
-                    </div>
-                    ) : (
-                    <p className="empty-message">No tienes ventas registradas.</p>
-                    )}
-                </div>
-                )}
-
-                {activeTab === 'purchases' && (
-                <div>
-                    <h2 className="section-title">Historial de Compras</h2>
-                    {profile.purchaseHistory && profile.purchaseHistory.length > 0 ? (
-                    <div>
-                        {profile.purchaseHistory.map((purchase, index) => (
-                        <div key={index} className="purchase-card">
-                            <p className="purchase-date">Fecha: {new Date(purchase.date).toLocaleDateString()}</p>
-                            {purchase.items.map((item, i) => (
-                            <div key={i} className="purchase-subitem">
-                                <span>{item.product.title} (x{item.amount})</span>
-                                <span className="history-item-price">${item.product.price * item.amount}</span>
-                            </div>
-                            ))}
-                        </div>
-                        ))}
-                    </div>
-                    ) : (
-                    <p className="empty-message">No tienes compras registradas.</p>
-                    )}
-                </div>
-                )}
+        {activeTab === 'myProducts' && (
+            <div>
+            <h2 className="section-title">Publicaciones del usuario</h2>
+            {userProductsData && userProductsData.items.length > 0 ? (
+                <>
+                <ProductGrid products={userProductsData.items} user={user} setUser={setUser} />
+                <Pagination
+                    currentPage={currentPage}
+                    totalPages={userProductsData.amountOfPages}
+                    onPrevPage={() => handlePrevPage(currentPage)}
+                    onNextPage={() => handleNextPage(userProductsData, currentPage)}
+                />
+                </>
+            ) : (
+                <p className="empty-message">Este usuario no tiene productos publicados.</p>
+            )}
             </div>
+        )}
+
+        {activeTab === 'sales' && (
+        <div>
+            <h2 className="section-title">Historial de Ventas</h2>
+            {profile.salesHistory && profile.salesHistory.length > 0 ? (
+            <div className="history-list">
+                {profile.salesHistory.map((sale, index) => (
+                <div key={index} className="history-item">
+                    <div className="history-item-details">
+                    <p className="history-item-title">{sale.product.title}</p>
+                    <p className="history-item-subtitle">Cantidad: {sale.amount} | Fecha: {new Date(sale.date).toLocaleDateString()}</p>
+                    <p className="history-item-subtitle">Comprador: {sale.user.name}</p>
+                    </div>
+                    <span className="history-item-price">${sale.product.price}</span>
+                </div>
+                ))}
+            </div>
+            ) : (
+            <p className="empty-message">No tienes ventas registradas.</p>
+            )}
+        </div>
+        )}
+
+        {activeTab === 'purchases' && (
+        <div>
+            <h2 className="section-title">Historial de Compras</h2>
+            {profile.purchaseHistory && profile.purchaseHistory.length > 0 ? (
+            <div>
+                {profile.purchaseHistory.map((purchase, index) => (
+                <div key={index} className="purchase-card">
+                    <p className="purchase-date">Fecha: {new Date(purchase.date).toLocaleDateString()}</p>
+                    {purchase.items.map((item, i) => (
+                    <div key={i} className="purchase-subitem">
+                        <span>{item.product.title} (x{item.amount})</span>
+                        <span className="history-item-price">${item.product.price * item.amount}</span>
+                    </div>
+                    ))}
+                </div>
+                ))}
+            </div>
+            ) : (
+            <p className="empty-message">No tienes compras registradas.</p>
+            )}
+        </div>
+        )}
+    </div>
+)}
         </div>
         ) : (
             <div>
