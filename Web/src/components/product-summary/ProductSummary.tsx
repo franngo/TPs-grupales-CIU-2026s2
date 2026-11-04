@@ -43,7 +43,6 @@ const ProductSummary = ({ product, user, isFavorite, setIsFavorite, isOwner, set
                 return;
             }
 
-            //default:
             toast.error("Error al actualizar favorito");
         }
     };
@@ -74,7 +73,6 @@ const ProductSummary = ({ product, user, isFavorite, setIsFavorite, isOwner, set
                 return;
             }
 
-            //default:
             toast.error("Error al agregar al carrito.");
         };
     }

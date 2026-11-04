@@ -40,30 +40,24 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
     const [userProductsData, setUserProductsData] = useState<PaginatedResponse<SimpleProduct> | null>(null); //los productos del usuario, ya sea dueño o no dueño
     
 
-   const updateTab = async (estado: 'liked' | 'sales' | 'purchases' | 'myProducts') => {
-    setIsLoadingTabContent(true);
-    
-    try {
-        console.log("Actualizando tab a: ", estado);
-        const usuarioActualizado = await getUser();
-        setUser(usuarioActualizado);
-        setProfile(usuarioActualizado);
-        setActiveTab(estado);
-
-    } catch (error) {
-        
-      if (error.response) {
+    const updateTab = async (estado: 'liked' | 'sales' | 'purchases' | 'myProducts') => {
+        setIsLoadingTabContent(true);
+              
+        try {
+            const usuarioActualizado = await getUser();
+            setUser(usuarioActualizado);
+            setProfile(usuarioActualizado);
+            setActiveTab(estado);
+        } catch (error) {          
+            if (error.response) {
                 const errorMessage = error.response.data.error;
                 toast.error(errorMessage);                                  
                 return;
-     }
-       
-      toast.error("Hubo un error al obtener el producto");       
-               
-    } finally {
-     
-        setIsLoadingTabContent(false);
-    }
+            }      
+            toast.error("Hubo un error al obtener el producto");                     
+        } finally {  
+            setIsLoadingTabContent(false);
+        }
     };
 
     useEffect(() => {
@@ -100,7 +94,7 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
     }, [id, esPerfilPropio, currentPage]); 
     // id y esPerfilPropio las tenemos en el array de dependencias para cubrir el caso de que estoy en un perfil de usuario y le doy a "mi perfil" en el navbar, lo cual hace que id y, por ende, esPerfilPropio cambien, por lo que deberíamos volver a ejecutar el efecto.
 
-    // Estos son los handlers de paginación para el perfil ajeno (no para el propio porque en ese no usamos paginación) (Pensar si está bien eso)
+    // Estos son los handlers de paginación para el perfil ajeno (no para el propio porque en ese no usamos paginación) 
     const handlePrevPage = (paginaAct) => {
         if (paginaAct > 1) {
         setSearchParams({ page: (paginaAct - 1).toString() });
@@ -205,7 +199,7 @@ const UserProfile = ({user, setUser} : UserProfileProps) => {
             {isLoadingTabContent ? (
             
             <Loading/>
-) : (
+    ) : (
     <div className="tab-content">
         {activeTab === 'liked' && (
             <ProductGrid products={profile.likedProducts || []} user={user} setUser={setUser}/>
