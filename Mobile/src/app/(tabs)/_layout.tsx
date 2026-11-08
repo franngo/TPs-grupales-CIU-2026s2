@@ -1,7 +1,5 @@
 import { Tabs } from 'expo-router';
-import React from 'react';
-
-
+import HomeIcon from '../../../assets/home.svg'; // Asegúrate de que la ruta sea correcta
 import CategoryIcon from '../../../assets/categories.svg';
 import SearchIcon from '../../../assets/search.svg'; // Este archivo está en tu proyecto
 import CartIcon from '../../../assets/shopping-cart.svg'; // Este también
