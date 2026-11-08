@@ -1,5 +1,5 @@
 import axios from "axios";
-import { TOKEN_KEY } from "../storage";
+import {TOKEN_KEY} from "./storage";
 
 const axiosInstance = axios.create({ baseURL: "http://localhost:3000/" });
 

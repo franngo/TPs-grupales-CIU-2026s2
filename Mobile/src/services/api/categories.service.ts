@@ -1,5 +1,5 @@
 import { AxiosError } from "axios";
-import { ConnectionError } from "../errores/error";
+import { ConnectionError } from "./error";
 import axiosInstance from "./axios";
 
 export const getCategories = async () => {

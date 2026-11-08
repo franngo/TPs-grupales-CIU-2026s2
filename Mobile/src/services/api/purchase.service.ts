@@ -1,6 +1,6 @@
 import type { PurchaseBody } from "../../types/types";
 import { AxiosError } from "axios";
-import { ConnectionError } from "../errores/error";
+import { ConnectionError } from "./error";
 import axiosInstance from "./axios";
 
 const url = "http://localhost:3000/purchase";

@@ -1,8 +1,8 @@
 import Axios from "axios";
 import type { DraftProduct } from "../../types/types";
-import type { ProductBody } from "../../types/types.ts";
-import { API_URL } from "../config";
-import { getToken } from "../storage";
+import type { ProductBody } from "../../types/types";
+import { API_URL } from "./config";
+import {getToken} from "./storage";
 
 const url = API_URL;
 

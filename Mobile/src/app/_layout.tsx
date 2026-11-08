@@ -18,9 +18,7 @@ const RootLayout = () => {
           <Stack.Screen
           name="categories-id"
           options={{ headerShown: false }}
-        />
-        
-         
+        />     
       </Stack>
     
   );
