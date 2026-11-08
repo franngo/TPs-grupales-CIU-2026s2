@@ -1,9 +1,10 @@
 import { Tabs } from 'expo-router';
-import HomeIcon from '../../../assets/home.svg'; // Asegúrate de que la ruta sea correcta
-import CategoryIcon from '../../../assets/categories.svg';
-import SearchIcon from '../../../assets/search.svg'; // Este archivo está en tu proyecto
-import CartIcon from '../../../assets/shopping-cart.svg'; // Este también
-import ProfileIcon from '../../../assets/profile.svg';
+
+import HomeIcon from '../../../assets/Home.svg'; // Asegúrate de que la ruta sea correcta
+import CategoryIcon from '../../../assets/Categories.svg';
+import SearchIcon from '../../../assets/Search.svg'; // Este archivo está en tu proyecto
+import CartIcon from '../../../assets/Shopping-cart.svg'; // Este también
+import ProfileIcon from '../../../assets/Profile.svg';
 
 export default function TabLayout() {
   return (
