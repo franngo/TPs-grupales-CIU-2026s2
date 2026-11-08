@@ -1,9 +1,8 @@
 import { Tabs } from 'expo-router';
-
-import HomeIcon from '../../../assets/Home.svg'; // Asegúrate de que la ruta sea correcta
-import CategoryIcon from '../../../assets/Categories.svg';
-import SearchIcon from '../../../assets/Search.svg'; // Este archivo está en tu proyecto
-import CartIcon from '../../../assets/Shopping-cart.svg'; // Este también
+import HomeIcon from '../../../assets/Home.svg';
+import CategoryIcon from '../../../assets/Category.svg';
+import SearchIcon from '../../../assets/Search.svg';
+import CartIcon from '../../../assets/Shopping-Cart.svg';
 import ProfileIcon from '../../../assets/Profile.svg';
 
 export default function TabLayout() {
@@ -26,8 +25,8 @@ export default function TabLayout() {
         name="index"
         options={{
           title: 'Inicio',
-          tabBarIcon: ({ color, size }) => (
-            <HomeIcon width={size} height={size} color={color} />
+          tabBarIcon: ({ size }) => (
+            <HomeIcon width={size} height={size}/>
           ),
         }}
       />
@@ -35,8 +34,8 @@ export default function TabLayout() {
         name="categories"
         options={{
           title: 'Categorías',
-          tabBarIcon: ({ color, size }) => (
-            <CategoryIcon width={size} height={size} color={color} />
+          tabBarIcon: ({ size }) => (
+            <CategoryIcon width={size} height={size}/>
           ),
         }}
       />
@@ -44,8 +43,8 @@ export default function TabLayout() {
         name="search"
         options={{
           title: 'Buscar',
-          tabBarIcon: ({ color, size }) => (
-            <SearchIcon width={size} height={size} color={color} />
+          tabBarIcon: ({ size }) => (
+            <SearchIcon width={size} height={size}/>
           ),
         }}
       />
@@ -53,8 +52,8 @@ export default function TabLayout() {
         name="cart"
         options={{
           title: 'Carrito',
-          tabBarIcon: ({ color, size }) => (
-            <CartIcon width={size} height={size} color={color} />
+          tabBarIcon: ({ size }) => (
+            <CartIcon width={size} height={size}/>
           ),
         }}
       />
@@ -62,8 +61,8 @@ export default function TabLayout() {
         name="profile"
         options={{
           title: 'Mi Perfil',
-          tabBarIcon: ({ color, size }) => (
-            <ProfileIcon width={size} height={size} color={color} />
+          tabBarIcon: ({ size }) => (
+            <ProfileIcon width={size} height={size}/>
           ),
         }}
       />
