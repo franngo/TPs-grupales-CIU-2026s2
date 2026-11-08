@@ -42,8 +42,8 @@ export default function ProfileStackLayout() {
         options={{ title: 'Sales' }} 
       />
       <Stack.Screen 
-        name="purchases" 
-        options={{ title: 'Purchases' }} 
+        name="my-purchases" 
+        options={{ title: 'My Purchases' }} 
       />
       <Stack.Screen 
         name="my-products" 

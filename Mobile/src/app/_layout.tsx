@@ -7,6 +7,19 @@ const RootLayout = () => {
           name="(tabs)"
           options={{ headerShown: false }}
         />
+        <Stack.Screen
+          name="product"
+          options={{ headerShown: false }}
+        />
+         <Stack.Screen
+          name="purchase"
+          options={{ headerShown: false }}
+        />
+          <Stack.Screen
+          name="categories-id"
+          options={{ headerShown: false }}
+        />
+        
          
       </Stack>
     
