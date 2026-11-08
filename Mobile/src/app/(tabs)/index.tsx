@@ -10,19 +10,17 @@ export default function Home() {
     try {
       setStatus('Consultando al backend...');
       const response = await axiosInstance.get('/categories'); 
-      setStatus('¡Éxito! Mirá la terminal.');
-      console.log('✅ DATOS:', response.data);
+      setStatus('¡Éxito! Mirá la terminal.');    
     } catch (error: any) {
       setStatus('Error de red. Revisá la terminal.');
-      console.log('❌ ERROR:', error.message);
+  
     }
   };
 
   return (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
       <Text style={{ marginBottom: 20 }}>{status}</Text>
-      {/* ESTE ES EL BOTÓN */}
-      <Button title="Probar conexión a Spring Boot" onPress={probarConexion} />
+      <Button title="Probar conexión a backend" onPress={probarConexion} />
     </View>
   );
 }

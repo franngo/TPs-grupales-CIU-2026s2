@@ -3,8 +3,6 @@ import { AxiosError } from "axios";
 import { ConnectionError } from "./error";
 import axiosInstance from "./axios";
 
-const url = "http://localhost:3000/purchase";
-
 export const purchase = async (data: PurchaseBody) => {
 	try {
 		const response = await axiosInstance.post("/purchase", data);
@@ -15,7 +13,6 @@ export const purchase = async (data: PurchaseBody) => {
 				throw new ConnectionError();
 			}
 		}
-
 		throw error;
 	}
 };

@@ -1,13 +1,15 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 export const TOKEN_KEY = "auth-token-ml";
 
-export const getToken = (): string | null => {
-	return localStorage.getItem(TOKEN_KEY);
+export const getToken = async (): Promise<string | null> => {
+	return await AsyncStorage.getItem(TOKEN_KEY);
 };
 
-export const setToken = (token: string): void => {
-	localStorage.setItem(TOKEN_KEY, token);
+export const setToken = async (token: string): Promise<void> => {
+	await AsyncStorage.setItem(TOKEN_KEY, token);
 };
 
-export const removeToken = (): void => {
-	localStorage.removeItem(TOKEN_KEY);
+export const removeToken = async (): Promise<void> => {
+	await AsyncStorage.removeItem(TOKEN_KEY);
 };
