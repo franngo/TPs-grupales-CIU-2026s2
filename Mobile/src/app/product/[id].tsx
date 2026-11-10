@@ -27,7 +27,7 @@ export default function ProductDetail() {
       </View>
 
       <ScrollView>
-        {/* INFO PRINCIPAL Y GALERÍA */}
+        {/* INFO PRINCIPAL Y GALERÍA Y PROBAMOS EL ARCHIVO*/}
         <View style={styles.whiteCard}>
           <Text style={styles.title}>{mockProduct.title}</Text>
           <Text style={styles.seller}>Por {mockProduct.owner.name}</Text>
