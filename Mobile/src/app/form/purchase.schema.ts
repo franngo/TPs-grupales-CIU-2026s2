@@ -1,3 +1,4 @@
+/*
 import { z } from "zod";
 
 export const purchaseSchema = z.object({
@@ -21,3 +22,4 @@ export const purchaseSchema = z.object({
 }).strict();
 
 export type PurchaseFormValues = z.infer<typeof purchaseSchema>;
+*/
