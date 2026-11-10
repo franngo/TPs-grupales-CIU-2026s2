@@ -1,6 +1,7 @@
-import { View, Text, StyleSheet, Image } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
-import BlueButton from '../BlueButton'; // Ajustá según tu ruta real
+import BlueButton from '../BlueButton'; 
+import ShoppingBasket from '../../../assets/Shopping-basket.svg';
 
 const CartEmpty = () => {
   const router = useRouter();
@@ -8,11 +9,8 @@ const CartEmpty = () => {
   return (
     <View style={styles.background}>
       <View style={styles.container}>
-        <Image 
-          source={require('../../assets/Shopping-basket.svg')} 
-          style={styles.image}
-          resizeMode="contain"
-        />
+        <ShoppingBasket width={120} height={120} style={styles.image} />
+        
         <Text style={styles.title}>Empezá un carrito de compras!</Text>
         <BlueButton title="Descubrir productos" onPress={() => router.push('/')} />
       </View>
@@ -25,20 +23,18 @@ export default CartEmpty;
 const styles = StyleSheet.create({
   background: {
     flex: 1,
-    backgroundColor: '#f5f5f5', // El fondo gris claro de la pantalla
+    backgroundColor: '#f5f5f5', 
     padding: 16,
   },
   container: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'white', // La tarjeta blanca del Figma
+    backgroundColor: 'white', 
     borderRadius: 8,
     padding: 24,
   },
   image: {
-    width: 120, // Ajustá según qué tan grande sea tu imagen original
-    height: 120,
     marginBottom: 24,
   },
   title: {
@@ -47,6 +43,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: '#111',
     marginBottom: 24,
-    paddingHorizontal: 20, // Para que el texto baje de línea si es muy largo
+    paddingHorizontal: 20, 
   },
 });
