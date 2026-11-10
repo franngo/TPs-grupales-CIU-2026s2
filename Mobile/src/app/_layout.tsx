@@ -8,7 +8,7 @@ const RootLayout = () => {
           options={{ headerShown: false }}
         />
         <Stack.Screen
-          name="product"
+          name="product/[id]" 
           options={{ headerShown: false }}
         />
          <Stack.Screen
@@ -18,9 +18,7 @@ const RootLayout = () => {
           <Stack.Screen
           name="categories-id"
           options={{ headerShown: false }}
-        />
-        
-         
+        />     
       </Stack>
     
   );

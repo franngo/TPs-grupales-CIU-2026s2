@@ -1,12 +1,12 @@
 import { AxiosError } from "axios";
-import { ConnectionError } from "../errores/error";
-import { setToken } from "../storage";
-import type { LoginBody, RegisterBody } from "../../types/types";
+import { ConnectionError } from "./error";
 import axiosInstance from "./axios";
+import { setToken } from "./storage";
+import type { LoginBody, RegisterBody } from "../../types/types";
 
 export const register = async (registerData: RegisterBody) => {
 	try {
-		const response = await axiosInstance.post("register", registerData);
+		const response = await axiosInstance.post("/register", registerData);
 		return response.data;
 	} catch (error) {
 		if (error instanceof AxiosError) {
@@ -20,10 +20,8 @@ export const register = async (registerData: RegisterBody) => {
 
 export const login = async (loginData: LoginBody) => {
 	try {
-		const response = await axiosInstance.post("login", loginData);
-
-		setToken(response.headers["authorization"]);
-
+		const response = await axiosInstance.post("/login", loginData);
+		await setToken(response.headers["authorization"]);
 		return response.data;
 	} catch (error) {
 		if (error instanceof AxiosError) {
@@ -31,7 +29,6 @@ export const login = async (loginData: LoginBody) => {
 				throw new ConnectionError();
 			}
 		}
-
 		throw error;
 	}
 };
