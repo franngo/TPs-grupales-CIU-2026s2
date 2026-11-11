@@ -1,20 +1,39 @@
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import ProductGallery from '../../components/ProductGallery';
-import BlueButton from '../../components/BlueButton';
 
-export default function ProductDetail() {
+import React, { useState } from 'react';
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Alert } from 'react-native';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { updateUserCart } from '../../services/api/cart.service';
+import BlueButton from '../../components/BlueButton'; 
+import ProductGallery from '../../components/ProductGallery'; // Importación agregada
+
+const ProductDetail = () => {
   const { id } = useLocalSearchParams();
   const router = useRouter();
+  const [amount, setAmount] = useState(1);
 
+  // Mock temporal. Acá luego deberías hacer el fetch con getProductById(id)
   const mockProduct = {
+    id: id as string,
     title: 'Green and Black Glasses',
     owner: { name: 'Emily Johnson' },
     price: 65.16,
     shipping: 55.19,
     images: ['https://placehold.co/400', 'https://placehold.co/401', 'https://placehold.co/402'],
-    characteristics: [{ name: 'KEY1', value: 'Value' }, { name: 'KEY2', value: 'Value' }],
+    characteristics: [{ name: 'Brand', value: 'RayBan' }, { name: 'Color', value: 'Green' }],
     description: 'The Green and Black Glasses feature a bold combination of green and black colors...'
+  };
+
+  const handleAddToCart = async () => {
+    try {
+      await updateUserCart({ productId: mockProduct.id, amount: amount });
+      
+      Alert.alert('¡Éxito!', 'Producto agregado al carrito', [
+        { text: 'Seguir comprando', style: 'cancel' },
+        { text: 'Ir al carrito', onPress: () => router.push('/cart') }
+      ]);
+    } catch (error) {
+      Alert.alert('Error', 'Hubo un problema al agregar al carrito.');
+    }
   };
 
   return (
@@ -26,79 +45,55 @@ export default function ProductDetail() {
         <Text style={styles.headerTitle} numberOfLines={1}>{mockProduct.title}</Text>
       </View>
 
-      <ScrollView>
-        {/* INFO PRINCIPAL Y GALERÍA */}
+      <ScrollView contentContainerStyle={styles.scrollPadding}>
         <View style={styles.whiteCard}>
           <Text style={styles.title}>{mockProduct.title}</Text>
           <Text style={styles.seller}>Por {mockProduct.owner.name}</Text>
+          
+          {/* Componente ProductGallery implementado */}
           <ProductGallery images={mockProduct.images} />
           
           <Text style={styles.price}>$ {mockProduct.price.toLocaleString('es-AR')}</Text>
           <Text style={styles.installments}>En 12 cuotas de $ {(mockProduct.price/12).toFixed(2)}</Text>
           <Text style={styles.shipping}>Shipping: $ {mockProduct.shipping}</Text>
           
+          <View style={styles.amountContainer}>
+            <Text style={styles.amountText}>Amount:</Text>
+            <View style={styles.amountControls}>
+              <TouchableOpacity onPress={() => setAmount(a => Math.max(1, a - 1))} style={styles.qtyBtn}><Text>-</Text></TouchableOpacity>
+              <Text style={styles.qtyValue}>{amount} unit</Text>
+              <TouchableOpacity onPress={() => setAmount(a => a + 1)} style={styles.qtyBtn}><Text>+</Text></TouchableOpacity>
+            </View>
+          </View>
+          
           <View style={styles.actionContainer}>
-            <BlueButton title="Add to cart" onPress={() => alert('Agregado!')} />
+            <BlueButton title="Add to cart" onPress={handleAddToCart} />
           </View>
         </View>
-
-        {/* CARACTERÍSTICAS */}
-        <View style={styles.whiteCard}>
-          <Text style={styles.sectionTitle}>Characteristics</Text>
-          <View style={styles.grid}>
-            {mockProduct.characteristics.map((c, i) => (
-              <View key={i} style={styles.gridItem}>
-                <Text style={styles.charKey}>[{c.name}]</Text>
-                <Text style={styles.charValue}>[{c.value}]</Text>
-              </View>
-            ))}
-          </View>
-        </View>
-
-        {/* DESCRIPCIÓN */}
-        <View style={styles.whiteCard}>
-          <Text style={styles.sectionTitle}>Description</Text>
-          <Text style={styles.descriptionText}>{mockProduct.description}</Text>
-        </View>
-
-        {/* PREGUNTAS (Simplificado para el layout) */}
-        <View style={styles.whiteCard}>
-          <Text style={styles.sectionTitle}>Question</Text>
-          <View style={styles.askBox}>
-            <Text style={styles.askText}>The Green and Black glasses feature...</Text>
-            <TouchableOpacity style={styles.askBtn}><Text style={styles.askBtnText}>Ask</Text></TouchableOpacity>
-          </View>
-          <Text style={styles.sectionTitle}>Last questions</Text>
-          <Text style={styles.noQuestions}>No questions there</Text>
-        </View>
-
       </ScrollView>
     </View>
   );
-}
+};
+
+export default ProductDetail;
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#f5f5f5' },
   header: { backgroundColor: '#FFD700', padding: 15, paddingTop: 40, flexDirection: 'row', alignItems: 'center' },
-  backBtn: { marginRight: 15 },
-  backIcon: { fontSize: 20, fontWeight: 'bold' },
-  headerTitle: { fontWeight: 'bold', fontSize: 18, flex: 1 },
-  whiteCard: { backgroundColor: 'white', padding: 20, marginBottom: 10 },
-  title: { fontSize: 20, fontWeight: 'bold', marginBottom: 5 },
-  seller: { fontSize: 14, color: '#666', marginBottom: 15 },
-  price: { fontSize: 24, fontWeight: 'bold', marginTop: 15 },
-  installments: { color: '#00a650', fontSize: 14, marginTop: 5 },
-  shipping: { color: '#666', fontSize: 14, marginTop: 5 },
-  actionContainer: { marginTop: 20 },
-  sectionTitle: { fontSize: 16, fontWeight: 'bold', marginBottom: 15 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap' },
-  gridItem: { width: '50%', marginBottom: 10 },
-  charKey: { fontWeight: 'bold', color: '#333' },
-  charValue: { color: '#666' },
-  descriptionText: { color: '#444', lineHeight: 20 },
-  askBox: { borderWidth: 1, borderColor: '#ddd', borderRadius: 8, padding: 15, marginBottom: 20 },
-  askText: { color: '#666', marginBottom: 10 },
-  askBtn: { backgroundColor: '#3b82f6', alignSelf: 'flex-end', paddingHorizontal: 20, paddingVertical: 8, borderRadius: 4 },
-  askBtnText: { color: 'white', fontWeight: 'bold' },
-  noQuestions: { color: '#999', textAlign: 'center', marginTop: 10 }
+  backBtn: { marginRight: 15, paddingHorizontal: 10 },
+  backIcon: { fontSize: 22, fontWeight: 'bold' },
+  headerTitle: { fontWeight: '400', fontSize: 16, flex: 1, color: '#333' },
+  scrollPadding: { paddingBottom: 40 },
+  whiteCard: { backgroundColor: 'white', padding: 16, marginBottom: 10 },
+  title: { fontSize: 16, fontWeight: '400', color: '#333' },
+  seller: { fontSize: 12, color: '#999', marginBottom: 15 },
+  price: { fontSize: 24, fontWeight: '400', marginTop: 10 },
+  installments: { color: '#00a650', fontSize: 12, marginTop: 4 },
+  shipping: { color: '#333', fontSize: 12, marginTop: 4 },
+  amountContainer: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#f5f5f5', borderRadius: 4, padding: 12, marginTop: 15 },
+  amountText: { marginRight: 10, color: '#333' },
+  amountControls: { flexDirection: 'row', alignItems: 'center', flex: 1, justifyContent: 'flex-end' },
+  qtyBtn: { paddingHorizontal: 15, paddingVertical: 5, backgroundColor: '#ddd', borderRadius: 4 },
+  qtyValue: { marginHorizontal: 15, fontWeight: 'bold' },
+  actionContainer: { marginTop: 15 },
 });

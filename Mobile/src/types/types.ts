@@ -160,3 +160,11 @@ export interface Usuario {
 	purchaseHistory?: PurchaseHistory[]; 
 	salesHistory?: SaleHistory[];
 }
+
+export interface ProductMobileProps {
+  id: string | number;
+  image: string;
+  title: string;
+  author: string;
+  price: number;
+}
