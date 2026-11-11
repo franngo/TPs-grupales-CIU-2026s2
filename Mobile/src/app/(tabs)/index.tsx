@@ -16,21 +16,25 @@ const Home = () => {
   useEffect(() => {
     cargarProductos(1);
   }, []);
-
-  const cargarProductos = async (page: number) => {
+const cargarProductos = async (page: number) => {
     if (page === 1) setIsLoading(true);
     else setIsFetchingMore(true);
 
     try {
       const response = await getProducts(page);
+      
+  
+      const dataRoot = response?.data || response;
+      const nuevosProductos = dataRoot?.items || [];
+      const totalPaginas = dataRoot?.amountOfPages || 1;
+
       if (page === 1) {
-        setProducts(response.products);
+        setProducts(nuevosProductos);
       } else {
-        setProducts(prev => [...prev, ...response.products]);
+        setProducts(prev => [...prev, ...nuevosProductos]);
       }
-      setAmountOfPages(response.amountOfPages);
+      setAmountOfPages(totalPaginas);
     } catch (error) {
-      setError("Error cargando productos");
     } finally {
       setIsLoading(false);
       setIsFetchingMore(false);

@@ -14,15 +14,16 @@ const ProductDetail = () => {
   const [loading, setLoading] = useState(true);
   const [amount, setAmount] = useState(1);
 
-  useEffect(() => {
+useEffect(() => {
     if (id) {
       setLoading(true);
       getProductById(id as string)
-        .then((data) => {
-          setProduct(data);
+        .then((response: any) => {
+         
+          const productData = response?.data || response;
+          setProduct(productData);
         })
         .catch((error) => {
-          console.error('Error al cargar el producto:', error);
           Alert.alert('Error', 'No se pudo cargar la información del producto.');
         })
         .finally(() => {
@@ -35,7 +36,6 @@ const ProductDetail = () => {
 
   const handleAddToCart = async () => {
     try {
-      // Llama a la API con el id del producto y la cantidad seleccionada
       await updateUserCart({ productId: product.id, amount: amount });
       
       Alert.alert('¡Éxito!', 'Producto agregado al carrito', [
@@ -141,14 +141,13 @@ const ProductDetail = () => {
           
           <Text style={styles.sectionTitle}>Last questions</Text>
           
-          {/* Renderizado de la lista de preguntas que trae tu DTO */}
           {product.questions && product.questions.length > 0 ? (
             product.questions.map((q: any, i: number) => (
               <View key={i} style={styles.questionItem}>
                 {/* Asumo que el DTO de preguntas tiene una propiedad "text" o "question", ajustá el nombre si es distinto */}
                 <Text style={styles.qText}>{q.text}</Text>
                 
-                {/* Si la pregunta tiene respuesta, dibujamos la flechita y el texto */}
+     
                 {q.answer && (
                   <View style={styles.answerBox}>
                     <Text style={styles.answerIcon}>↳</Text>
