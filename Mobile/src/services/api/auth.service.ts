@@ -1,13 +1,15 @@
 import { AxiosError } from "axios";
 import { ConnectionError } from "../errores/error";
-import { setToken } from "../storage";
-import type { LoginBody, RegisterBody } from "../../types/types";
+import type {LoginBody, RegisterBody} from "../../types/types";
 import axiosInstance from "./axios";
 
 export const register = async (registerData: RegisterBody) => {
 	try {
 		const response = await axiosInstance.post("register", registerData);
-		return response.data;
+		return {
+			user: response.data,
+            token: response.headers["authorization"],
+		}
 	} catch (error) {
 		if (error instanceof AxiosError) {
 			if (["ERR_NETWORK", "ERR_BAD_REQUEST"].includes(error.code ?? "")) {
@@ -21,10 +23,10 @@ export const register = async (registerData: RegisterBody) => {
 export const login = async (loginData: LoginBody) => {
 	try {
 		const response = await axiosInstance.post("login", loginData);
-
-		setToken(response.headers["authorization"]);
-
-		return response.data;
+		return {
+            user: response.data,
+            token: response.headers["authorization"],
+        };
 	} catch (error) {
 		if (error instanceof AxiosError) {
 			if (["ERR_NETWORK", "ERR_BAD_REQUEST"].includes(error.code ?? "")) {

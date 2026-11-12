@@ -1,19 +1,19 @@
 import axios from "axios";
-import { TOKEN_KEY } from "../storage";
+import { getToken } from "./storage";
 
-const axiosInstance = axios.create({ baseURL: "http://localhost:3000/" });
+const axiosInstance = axios.create({ baseURL: 'http://192.168.1.37:3000' });
 
 axiosInstance.interceptors.request.use(
-	(config) => {
-		const token = localStorage.getItem(TOKEN_KEY);
-		if (token) {
-			config.headers.Authorization = token;
-		}
-		return config;
-	},
-	(error) => {
-		return Promise.reject(error);
-	},
+	async (config:any) => {
+			const token = await getToken();
+			if (token) {
+				config.headers.Authorization = token;
+			}
+			return config;
+		},
+		(error:any) => {
+			return Promise.reject(error);
+		},
 );
 
 export default axiosInstance;
