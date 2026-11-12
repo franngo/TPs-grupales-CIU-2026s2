@@ -1,9 +1,7 @@
 import type { PurchaseBody } from "../../types/types";
 import { AxiosError } from "axios";
-import { ConnectionError } from "../errores/error";
+import { ConnectionError } from "./error";
 import axiosInstance from "./axios";
-
-const url = "http://localhost:3000/purchase";
 
 export const purchase = async (data: PurchaseBody) => {
 	try {
@@ -15,7 +13,6 @@ export const purchase = async (data: PurchaseBody) => {
 				throw new ConnectionError();
 			}
 		}
-
 		throw error;
 	}
 };

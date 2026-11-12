@@ -1,10 +1,7 @@
-import Axios from "axios";
-import { API_URL } from "../config";
-
-const url = API_URL;
+import axiosInstance from "./axios";
 
 export const searchProducts = (query: string, pageId: number) => {
-	return Axios.get(`${url}/search`, {
+	return axiosInstance.get(`/search`, {
 		params: {
 			q: query,
 			page: pageId,

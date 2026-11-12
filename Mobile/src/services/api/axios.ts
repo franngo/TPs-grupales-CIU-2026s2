@@ -1,7 +1,8 @@
 import axios from "axios";
+import { API_URL } from "./config";
 import { getToken } from "./storage";
 
-const axiosInstance = axios.create({ baseURL: 'http://192.168.1.37:3000' });
+const axiosInstance = axios.create({ baseURL: API_URL });
 
 axiosInstance.interceptors.request.use(
 	async (config:any) => {
