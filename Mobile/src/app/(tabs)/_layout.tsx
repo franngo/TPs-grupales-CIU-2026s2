@@ -62,6 +62,7 @@ export default function TabLayout() {
         options={{
           title: 'Mi Perfil',
           headerShown: false, 
+          popToTopOnBlur: true,
           tabBarIcon: ({ size }) => (
             <ProfileIcon width={size} height={size}/>
           ),

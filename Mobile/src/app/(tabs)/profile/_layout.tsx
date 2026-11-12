@@ -19,17 +19,17 @@ export default function ProfileStackLayout() {
       {/* La pantalla principal del perfil (El menú con los 4 botones o la vista para loguearse) */}
       <Stack.Screen 
         name="index" 
-        options={{ title: 'Mi Perfil' }} 
+        options={{ title: 'Mi Perfil', headerShown: false }} 
       />
       
       <Stack.Screen 
         name="login" 
-        options={{ title: 'Login' }} 
+        options={{ title: 'Login', headerShown: false }} 
       />
-      
+
       <Stack.Screen 
         name="register" 
-        options={{ title: 'Register' }} 
+        options={{ title: 'Register', headerShown: false}} 
       />
 
       {/* Las 4 pantallas de listas con sus títulos exactos */}
