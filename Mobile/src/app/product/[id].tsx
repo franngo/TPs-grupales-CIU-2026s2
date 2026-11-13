@@ -5,10 +5,12 @@ import { updateUserCart } from '../../services/api/cart.service';
 import { getProductById } from '../../services/api/product.service';
 import BlueButton from '../../components/BlueButton'; 
 import ProductGallery from '../../components/ProductGallery';
+import { useAuth } from '../../context/AuthContext';
 
 const ProductDetail = () => {
   const { id } = useLocalSearchParams();
   const router = useRouter();
+  const { isAuthenticated } = useAuth();
   
   const [product, setProduct] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -35,6 +37,19 @@ useEffect(() => {
 
 
   const handleAddToCart = async () => {
+    if (!isAuthenticated) {
+      Alert.alert(
+        'Iniciá sesión', 
+        'Necesitás estar logueado para agregar productos al carrito.',
+        [
+          { text: 'Cancelar', style: 'cancel' },
+          { text: 'Ir al Login', onPress: () => router.push('/profile/login') }
+        ]
+      );
+      return; 
+    }
+
+   
     try {
       await updateUserCart({ productId: product.id, amount: amount });
       
@@ -43,7 +58,7 @@ useEffect(() => {
         { text: 'Ir al carrito', onPress: () => router.push('/cart') }
       ]);
     } catch (error) {
-      Alert.alert('Error', 'Hubo un problema al agregar al carrito. ¿Iniciaste sesión?');
+      Alert.alert('Error', 'Hubo un problema al agregar al carrito.');
     }
   };
 
