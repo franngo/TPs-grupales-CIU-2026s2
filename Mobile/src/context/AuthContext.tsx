@@ -1,0 +1,48 @@
+import { createContext, useState, useEffect , useContext } from "react";
+import { getToken, setToken, removeUserToken }from "../services/api/storage"
+import type { AuthContextType }  from "../types/types"
+
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+export const AuthProvider =  ({ children }) => {
+    const [token, setTokenState] = useState<string | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
+
+    useEffect(() => {
+        const loadToken = async () => {
+            try {
+                const savedToken = await getToken();
+                if (savedToken) {
+                    setTokenState(savedToken);
+                }
+            } finally {
+                setIsLoading(false);
+            }
+        }
+        loadToken();
+    }, []);
+
+    const loginContext  = async (newToken: string) => {
+        await setToken(newToken);
+        setTokenState(newToken);
+    };
+
+    const logoutContext = async () => {
+        await removeUserToken();
+        setTokenState(null);
+    };
+
+    return (
+        <AuthContext.Provider value={{ token, isAuthenticated: !!token, isLoading, loginContext, logoutContext }}> 
+            {children}
+        </AuthContext.Provider>
+    )
+} 
+
+export const useAuth = () => {
+    const context = useContext(AuthContext);
+    if (!context) {
+        throw new Error('useAuth debe ser usado dentro de un AuthProvider');
+    }
+    return context;
+};
