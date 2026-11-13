@@ -6,6 +6,7 @@ export const colors = {
   primary: '#FFE600',
   info: '#3483FA',
   infoHover: '#26559C',
+  actionButton: '#2563EB',
   success: '#00A650',
   successContainer: '#00A6501A',
   outline: '#00000040',
