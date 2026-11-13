@@ -6,7 +6,7 @@ import { getProductById, getRelatedProducts, askQuestion, answerQuestion } from 
 import BlueButton from '../../components/BlueButton'; 
 import ProductGallery from '../../components/ProductGallery';
 import { useAuth } from '../../context/AuthContext';
-import { styles } from './idProduct.style';
+import { styles } from '../../styles/productDetails.style';
 
 const ProductDetail = () => {
   const { id } = useLocalSearchParams();
