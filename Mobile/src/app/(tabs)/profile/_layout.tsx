@@ -16,7 +16,6 @@ export default function ProfileStackLayout() {
         // headerBackTitleVisible: false, // Opcional: oculta el texto "Atrás" en iOS
       }}
     >
-      {/* La pantalla principal del perfil (El menú con los 4 botones o la vista para loguearse) */}
       <Stack.Screen 
         name="index" 
         options={{ title: 'Mi Perfil' }} 
@@ -32,7 +31,6 @@ export default function ProfileStackLayout() {
         options={{ title: 'Register' }} 
       />
 
-      {/* Las 4 pantallas de listas con sus títulos exactos */}
       <Stack.Screen 
         name="liked" 
         options={{ title: 'Liked' }} 
