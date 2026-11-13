@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Alert, ActivityIndicator, TextInput, Image } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { updateUserCart } from '../../services/api/cart.service'; 
-import { getProductById } from '../../services/api/product.service';
+import { getProductById, getRelatedProducts, askQuestion, answerQuestion } from '../../services/api/product.service';
 import BlueButton from '../../components/BlueButton'; 
 import ProductGallery from '../../components/ProductGallery';
 import { useAuth } from '../../context/AuthContext';
+import { styles } from './idProduct.style';
 
 const ProductDetail = () => {
   const { id } = useLocalSearchParams();
@@ -13,28 +14,40 @@ const ProductDetail = () => {
   const { isAuthenticated } = useAuth();
   
   const [product, setProduct] = useState<any>(null);
+  const [relatedProducts, setRelatedProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [amount, setAmount] = useState(1);
 
-useEffect(() => {
-    if (id) {
+  // Estados para las preguntas
+  const [newQuestion, setNewQuestion] = useState('');
+  const [answers, setAnswers] = useState<{ [key: string]: string }>({});
+
+  const fetchProductData = async () => {
+    try {
       setLoading(true);
-      getProductById(id as string)
-        .then((response: any) => {
-         
-          const productData = response?.data || response;
-          setProduct(productData);
-        })
-        .catch((error) => {
-          Alert.alert('Error', 'No se pudo cargar la información del producto.');
-        })
-        .finally(() => {
-          setLoading(false);
-        });
+      // Traemos el producto y los relacionados en paralelo
+      const [productRes, relatedRes] = await Promise.all([
+        getProductById(id as string),
+        getRelatedProducts(id as string)
+      ]);
+      
+      const productData = (productRes as any)?.data || productRes;
+      setProduct(productData);
+
+      const relatedData = (relatedRes as any)?.data || relatedRes;
+      setRelatedProducts(relatedData?.items || relatedData || []);
+    } catch (error) {
+      Alert.alert('Error', 'No se pudo cargar la información del producto.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (id) {
+      fetchProductData();
     }
   }, [id]);
-
-
 
   const handleAddToCart = async () => {
     if (!isAuthenticated) {
@@ -48,17 +61,42 @@ useEffect(() => {
       );
       return; 
     }
-
-   
     try {
       await updateUserCart({ productId: product.id, amount: amount });
-      
       Alert.alert('¡Éxito!', 'Producto agregado al carrito', [
         { text: 'Seguir comprando', style: 'cancel' },
         { text: 'Ir al carrito', onPress: () => router.push('/cart') }
       ]);
     } catch (error) {
       Alert.alert('Error', 'Hubo un problema al agregar al carrito.');
+    }
+  };
+
+
+  const handleAskQuestion = async () => {
+    if (!isAuthenticated) return Alert.alert('Error', 'Debes iniciar sesión para preguntar.');
+    if (!newQuestion.trim()) return;
+
+    try {
+      await askQuestion(product.id, newQuestion);
+      setNewQuestion(''); 
+      fetchProductData(); 
+    } catch (error) {
+      Alert.alert('Error', 'No se pudo enviar la pregunta.');
+    }
+  };
+
+  const handleAnswerQuestion = async (questionId: string) => {
+    const text = answers[questionId];
+    if (!text || !text.trim()) return;
+
+    try {
+      await answerQuestion(product.id, questionId, text);
+      setAnswers(prev => ({ ...prev, [questionId]: '' }));
+      fetchProductData(); 
+    } catch (error: any) {
+      // Si la API rechaza porque no sos el dueño (403 o similar)
+      Alert.alert('Error', 'No se pudo enviar la respuesta. ¿Eres el dueño del producto?');
     }
   };
 
@@ -70,16 +108,7 @@ useEffect(() => {
     );
   }
 
-  if (!product) {
-    return (
-      <View style={styles.center}>
-        <Text>Producto no encontrado.</Text>
-        <TouchableOpacity onPress={() => router.back()} style={{ marginTop: 20 }}>
-          <Text style={{ color: '#3483FA' }}>Volver</Text>
-        </TouchableOpacity>
-      </View>
-    );
-  }
+  if (!product) return null;
 
   return (
     <View style={styles.container}>
@@ -119,21 +148,21 @@ useEffect(() => {
           </View>
         </View>
 
-     
+       
         {product.characteristics && product.characteristics.length > 0 && (
           <View style={styles.whiteCard}>
             <Text style={styles.sectionTitle}>Characteristics</Text>
             <View style={styles.grid}>
               {product.characteristics.map((c: any, i: number) => (
                 <View key={i} style={styles.gridItem}>
-                  <Text style={styles.charKey}>[{c.name}]</Text>
-                  <Text style={styles.charValue}>[{c.value}]</Text>
+                  <Text style={styles.charKey}>[{c.name}]: <Text style={styles.charValue}>[{c.value}]</Text></Text>
                 </View>
               ))}
             </View>
           </View>
         )}
-        {/* DESCRIPCIÓN */}
+
+        
         {product.description ? (
           <View style={styles.whiteCard}>
             <Text style={styles.sectionTitle}>Description</Text>
@@ -141,15 +170,44 @@ useEffect(() => {
           </View>
         ) : null}
 
+        
+        {relatedProducts && relatedProducts.length > 0 && (
+          <View style={styles.whiteCard}>
+            <Text style={styles.sectionTitle}>Related Products</Text>
+            <View style={styles.relatedGrid}>
+              {relatedProducts.map((rp: any) => (
+                <TouchableOpacity 
+                  key={rp.id} 
+                  style={styles.relatedCard}
+                  onPress={() => router.push(`/product/${rp.id}`)}
+                >
+                  {rp.images && rp.images[0] && (
+                    <Image source={{ uri: rp.images[0] }} style={styles.relatedImg} />
+                  )}
+                  <Text style={styles.relatedTitle} numberOfLines={1}>{rp.title}</Text>
+                  <Text style={styles.relatedSeller} numberOfLines={1}>Por {rp.owner?.name}</Text>
+                  <Text style={styles.relatedPrice}>$ {rp.price?.toLocaleString('es-AR')}</Text>
+                  <Text style={styles.relatedInstallments}>En 12 cuotas de $ {(rp.price/12).toFixed(2)}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </View>
+        )}
+
         {/* PREGUNTAS */}
         <View style={styles.whiteCard}>
           <Text style={styles.sectionTitle}>Question</Text>
           
-          {/* Caja para hacer una nueva pregunta */}
           <View style={styles.askBox}>
-            {/* Si querés hacerlo funcional luego, cambiá este Text por un TextInput de React Native */}
-            <Text style={styles.askText}>The Green and Black glasses feature...</Text>
-            <TouchableOpacity style={styles.askBtn}>
+            <TextInput 
+              style={styles.askInput}
+              placeholder="Escribe tu pregunta..."
+              placeholderTextColor="#999"
+              value={newQuestion}
+              onChangeText={setNewQuestion}
+              multiline
+            />
+            <TouchableOpacity style={styles.askBtn} onPress={handleAskQuestion}>
               <Text style={styles.askBtnText}>Ask</Text>
             </TouchableOpacity>
           </View>
@@ -157,16 +215,28 @@ useEffect(() => {
           <Text style={styles.sectionTitle}>Last questions</Text>
           
           {product.questions && product.questions.length > 0 ? (
-            product.questions.map((q: any, i: number) => (
-              <View key={i} style={styles.questionItem}>
-                {/* Asumo que el DTO de preguntas tiene una propiedad "text" o "question", ajustá el nombre si es distinto */}
+            product.questions.map((q: any) => (
+              <View key={q.id || Math.random()} style={styles.questionItem}>
                 <Text style={styles.qText}>{q.text}</Text>
                 
-     
-                {q.answer && (
+                {q.answer ? (
                   <View style={styles.answerBox}>
                     <Text style={styles.answerIcon}>↳</Text>
                     <Text style={styles.aText}>{q.answer}</Text>
+                  </View>
+                ) : (
+               
+                  <View style={styles.replyBox}>
+                    <Text style={styles.answerIcon}>↳</Text>
+                    <TextInput 
+                      style={styles.replyInput}
+                      placeholder="Answer"
+                      value={answers[q.id] || ''}
+                      onChangeText={(text) => setAnswers(prev => ({ ...prev, [q.id]: text }))}
+                    />
+                    <TouchableOpacity style={styles.replyBtn} onPress={() => handleAnswerQuestion(q.id)}>
+                      <Text style={styles.replyBtnText}>Answer</Text>
+                    </TouchableOpacity>
                   </View>
                 )}
               </View>
@@ -181,41 +251,3 @@ useEffect(() => {
 };
 
 export default ProductDetail;
-
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f5f5f5' },
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  header: { backgroundColor: '#FFD700', padding: 15, paddingTop: 40, flexDirection: 'row', alignItems: 'center' },
-  backBtn: { marginRight: 15, paddingHorizontal: 10 },
-  backIcon: { fontSize: 22, fontWeight: 'bold' },
-  headerTitle: { fontWeight: '400', fontSize: 16, flex: 1, color: '#333' },
-  scrollPadding: { paddingBottom: 40 },
-  whiteCard: { backgroundColor: 'white', padding: 16, marginBottom: 10 },
-  title: { fontSize: 16, fontWeight: '400', color: '#333' },
-  seller: { fontSize: 12, color: '#999', marginBottom: 15 },
-  price: { fontSize: 24, fontWeight: '400', marginTop: 10 },
-  installments: { color: '#00a650', fontSize: 12, marginTop: 4 },
-  shipping: { color: '#333', fontSize: 12, marginTop: 4 },
-  amountContainer: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#f5f5f5', borderRadius: 4, padding: 12, marginTop: 15 },
-  amountText: { marginRight: 10, color: '#333' },
-  amountControls: { flexDirection: 'row', alignItems: 'center', flex: 1, justifyContent: 'flex-end' },
-  qtyBtn: { paddingHorizontal: 15, paddingVertical: 5, backgroundColor: '#ddd', borderRadius: 4 },
-  qtyValue: { marginHorizontal: 15, fontWeight: 'bold' },
-  actionContainer: { marginTop: 15 },
-  sectionTitle: { fontSize: 16, fontWeight: 'bold', marginBottom: 15, color: '#333' },
-    grid: { flexDirection: 'row', flexWrap: 'wrap' },
-    gridItem: { width: '50%', marginBottom: 10, paddingRight: 10 },
-    charKey: { fontWeight: 'bold', color: '#333', fontSize: 13 },
-    charValue: { color: '#666', fontSize: 13 },
-    descriptionText: { color: '#444', lineHeight: 20 },
-  askBox: { borderWidth: 1, borderColor: '#e5e5e5', borderRadius: 8, padding: 15, marginBottom: 20 },
-  askText: { color: '#999', marginBottom: 10 },
-  askBtn: { backgroundColor: '#3b82f6', alignSelf: 'flex-end', paddingHorizontal: 20, paddingVertical: 8, borderRadius: 4 },
-  askBtnText: { color: 'white', fontWeight: 'bold' },
-  noQuestions: { color: '#999', textAlign: 'center', marginTop: 10 },
-  questionItem: { marginBottom: 15 },
-  qText: { color: '#333', fontWeight: '500', fontSize: 14 },
-  answerBox: { flexDirection: 'row', marginTop: 5, paddingLeft: 10 },
-  answerIcon: { color: '#999', marginRight: 5, fontSize: 14 },
-  aText: { color: '#666', flex: 1, fontSize: 13 },
-});
