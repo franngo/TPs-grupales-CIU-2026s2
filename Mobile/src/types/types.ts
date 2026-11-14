@@ -5,6 +5,7 @@ export interface AuthContextType {
     isLoading: boolean;
     loginContext: (response: AuthResponse) => Promise<void>; 
     logoutContext: () => Promise<void>;
+	refreshUser: () => Promise<void>;
 }
 
 export interface AuthResponse {

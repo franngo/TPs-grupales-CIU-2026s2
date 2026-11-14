@@ -12,7 +12,7 @@ interface ProductCardProps {
 
 const ProductCard = ({ product }: ProductCardProps) => {
   const router = useRouter();
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated, user, refreshUser } = useAuth();
   const [isFavorite, setIsFavorite] = useState(false);
 
   useEffect(() => {
@@ -36,6 +36,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
     try {
       await updateProductLike(product.id);
+      await refreshUser();
     } catch (error) {
       console.error('Error al actualizar favorito', error);
       setIsFavorite(previousState);
