@@ -1,7 +1,6 @@
 import { AxiosError } from "axios";
 import { ConnectionError } from "./error";
 import axiosInstance from "./axios";
-import { setToken } from "./storage";
 import type { LoginBody, RegisterBody } from "../../types/types";
 
 export const register = async (registerData: RegisterBody) => {

@@ -1,11 +1,12 @@
 import { createContext, useState, useEffect , useContext } from "react";
-import { getToken, setToken, removeUserToken }from "../services/api/storage"
-import type { AuthContextType }  from "../types/types"
+import { getToken, setToken, removeUserToken }from "../services/api/storage";
+import type { AuthContextType, AuthResponse, Usuario }  from "../types/types";
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider =  ({ children }) => {
     const [token, setTokenState] = useState<string | null>(null);
+    const [user, setUser] = useState<Usuario | null>(null);
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
@@ -22,18 +23,20 @@ export const AuthProvider =  ({ children }) => {
         loadToken();
     }, []);
 
-    const loginContext  = async (newToken: string) => {
-        await setToken(newToken);
-        setTokenState(newToken);
+    const loginContext  = async (response: AuthResponse) => {
+        await setToken(response.token);
+        setTokenState(response.token);
+        setUser(response.user);
     };
 
     const logoutContext = async () => {
         await removeUserToken();
         setTokenState(null);
+        setUser(null);
     };
 
     return (
-        <AuthContext.Provider value={{ token, isAuthenticated: !!token, isLoading, loginContext, logoutContext }}> 
+        <AuthContext.Provider value={{ token, user, isAuthenticated: !!token, isLoading, loginContext, logoutContext }}> 
             {children}
         </AuthContext.Provider>
     )
