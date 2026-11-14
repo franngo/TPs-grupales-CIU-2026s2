@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { colors } from '../../../constants/colors';
 import { getUserProducts } from '../../../services/api/user.service';
 import type { Usuario, SimpleUser, SimpleProduct, PaginatedResponse } from "../../../types/types.ts";
+import ProductGrid from '@/components/products/ProductGrid';
 
 export default function MyProducts() {
 const router = useRouter();
@@ -20,9 +21,9 @@ const router = useRouter();
     setLoading(true);
     try {
       const response = await getUserProducts(userId, pageToFetch);
-      // response es un PaginatedResponse<SimpleProduct> que trae { items, amountOfPages }
+      //response es un PaginatedResponse<SimpleProduct> que trae { items, amountOfPages }
       
-      setProducts(prev => [...prev, ...response.items]); // Acumulamos los productos de la nueva página
+      setProducts(prev => [...prev, ...response.items]); //Acumulamos los productos de la nueva página
       setTotalPages(response.amountOfPages);
       setPage(pageToFetch);
     } catch (error) {
@@ -33,36 +34,12 @@ const router = useRouter();
   };
 
   useEffect(() => {
-    loadMoreProducts(1); // Carga inicial de la primera página
+    loadMoreProducts(1); //Carga inicial de la primera página
   }, []);
 
   return (
     <View style={styles.container}>
-      <FlatList
-        data={products}
-        keyExtractor={(item, index) => `${item.id}-${index}`}
-        numColumns={2}
-        contentContainerStyle={styles.gridContainer}
-        columnWrapperStyle={styles.row}
-        renderItem={({ item }) => (
-          <TouchableOpacity 
-            style={styles.card} 
-            onPress={() => router.push(`/product/${item.id}`)}
-          >
-            <Image 
-              source={{ uri: item.images?.[0] || 'https://placehold.co/150' }} 
-              style={styles.productImage} 
-              resizeMode="contain"
-            />
-            <Text numberOfLines={2} style={styles.title}>{item.title}</Text>
-            <Text style={styles.price}>$ {item.price.toLocaleString('es-AR')}</Text>
-          </TouchableOpacity>
-        )}
-        // ── AQUÍ SUCEDE LA MAGIA DEL SCROLL INFINITO ──
-        onEndReached={() => loadMoreProducts(page + 1)}
-        onEndReachedThreshold={0.5} 
-        ListFooterComponent={loading ? <ActivityIndicator size="small" color={colors.primary} style={{ margin: 20 }} /> : null}
-      />
+      <ProductGrid products={products}/>
     </View>
   );
 }

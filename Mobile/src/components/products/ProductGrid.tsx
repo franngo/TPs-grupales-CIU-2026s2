@@ -5,17 +5,17 @@ import ProductCard from './ProductCard';
 
 interface ProductGridProps {
   products: Product[] | SimpleProduct[];
-  user: Usuario | null;
-  setUser: (user: Usuario | null) => void;
-  onEndReached?: () => void;      //Para el scroll infinito
-  loadingMore?: boolean;           //Indicador de carga abajo
+  //user: Usuario | null;
+  //setUser: (user: Usuario | null) => void;
+  onEndReached?: () => void; //Para el scroll infinito
+  loadingMore?: boolean; //Indicador de carga abajo
   emptyMessage?: string;           
 }
 
 export default function ProductGrid({
   products,
-  user,
-  setUser,
+  //user,
+  //setUser,
   onEndReached,
   loadingMore = false,
   emptyMessage = "No hay productos para mostrar."
@@ -37,7 +37,7 @@ export default function ProductGrid({
       columnWrapperStyle={styles.row}
       showsVerticalScrollIndicator={false}
       renderItem={({ item }) => (
-        <ProductCard product={item} user={user} setUser={setUser} />
+        <ProductCard product={item} />
       )}
       onEndReached={onEndReached}
       onEndReachedThreshold={0.5}

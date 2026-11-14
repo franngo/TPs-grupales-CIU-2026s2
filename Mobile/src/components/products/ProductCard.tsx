@@ -8,19 +8,26 @@ import type { Product, SimpleProduct, Usuario } from "../../types/types.ts";
 
 interface ProductCardProps {
   product: Product | SimpleProduct;
-  user: Usuario | null;
-  setUser: (user: Usuario | null) => void;
+  user?: Usuario | null; //PASAR A OBLIGATORIA DESPUÉS
+  setUser?: (user: Usuario | null) => void; //PASAR A OBLIGATORIA DESPUÉS
 }
 
-export default function ProductCard({ user, product, setUser }: ProductCardProps) {
+export default function ProductCard({ product }: ProductCardProps) {
+
   const router = useRouter();
 
+  {/*
   const [isFavorite, setIsFavorite] = useState(() => {
     if (!user || !user.likedProducts) return false;
     return user.likedProducts.some((fav) => fav.id === product.id);
   });
+  */}
+  const isFavorite = true; //momentáneo, para que no rompa
+
 
   const handleFavoriteClick = async () => {
+    console.log("FAVORITE CLICKEADO")
+    {/*
     if (!user) {
       router.push('/(tabs)/profile/login');
       return;
@@ -37,6 +44,7 @@ export default function ProductCard({ user, product, setUser }: ProductCardProps
       console.error("Error al actualizar favorito", error);
       setIsFavorite(previousState);
     }
+    */}
   };
 
   const handleCardClick = () => {
