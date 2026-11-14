@@ -8,7 +8,7 @@ interface ProductRelatedProps {
   relatedProducts: (Product | SimpleProduct)[];
 }
 
-export const ProductRelated = ({ relatedProducts }: ProductRelatedProps) => {
+const ProductRelated = ({ relatedProducts }: ProductRelatedProps) => {
   if (!relatedProducts || relatedProducts.length === 0) return null;
 
   return (
@@ -22,3 +22,5 @@ export const ProductRelated = ({ relatedProducts }: ProductRelatedProps) => {
     </View>
   );
 };
+
+export default ProductRelated;
