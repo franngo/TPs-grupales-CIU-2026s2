@@ -2,11 +2,11 @@ import { View, Text, StyleSheet, Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import BlueButton from '../BlueButton';
 import { useAuth } from '../../context/AuthContext';
+import { useState } from 'react';
 
 const ResumeBuyWith = ({ products }: any) => {
   const router = useRouter();
   const { user } = useAuth();
-
   const totalProducts = products.reduce((total: number, item: any) => total + item.product.price * item.amount,0);
   const totalShipping = products.reduce((total: number, item: any) => total + (item.product.shipping?.price || 0),0);
   const totalAmount = totalProducts + totalShipping;
