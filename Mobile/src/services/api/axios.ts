@@ -5,16 +5,16 @@ import { getToken } from "./storage";
 const axiosInstance = axios.create({ baseURL: API_URL });
 
 axiosInstance.interceptors.request.use(
-	async (config) => {
-		const token = await getToken();
-		if (token) {
-			config.headers.Authorization = token;
-		}
-		return config;
-	},
-	(error) => {
-		return Promise.reject(error);
-	},
+	async (config:any) => {
+			const token = await getToken();
+			if (token) {
+				config.headers.Authorization = token;
+			}
+			return config;
+		},
+		(error:any) => {
+			return Promise.reject(error);
+		},
 );
 
 export default axiosInstance;

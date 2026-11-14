@@ -1,3 +1,17 @@
+export interface AuthContextType {
+    token: string | null;
+	user: Usuario | null;
+    isAuthenticated: boolean;
+    isLoading: boolean;
+    loginContext: (response: AuthResponse) => Promise<void>; 
+    logoutContext: () => Promise<void>;
+}
+
+export interface AuthResponse {
+    user: Usuario;
+    token: string;
+}
+
 export interface CartItem {
     product : Product ;
     amount : number;
@@ -35,7 +49,7 @@ export interface FormField {
 	type: string;
 	placeholder?: string;
 	value: string;
-	onChange: (e: { target: { value: string } }) => void;
+	onChange: (value: string) => void;
 	error?: string;
 	required?: boolean;
 }
