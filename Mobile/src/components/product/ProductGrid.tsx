@@ -9,6 +9,7 @@ interface ProductGridProps {
   onEndReached?: () => void;
   loadingMore?: boolean;
   emptyMessage?: string;
+  footerComponent?: React.ReactElement; // <-- Agregamos esta prop
 }
 
 const ProductGrid = ({
@@ -16,6 +17,7 @@ const ProductGrid = ({
   onEndReached,
   loadingMore = false,
   emptyMessage = 'No hay productos para mostrar.',
+  footerComponent,
 }: ProductGridProps) => {
   if (!products || products.length === 0) {
     return (
@@ -25,7 +27,7 @@ const ProductGrid = ({
     );
   }
 
-  return (
+   return (
     <FlatList
       data={products}
       keyExtractor={(item, index) => `${item.id}-${index}`}
@@ -37,7 +39,9 @@ const ProductGrid = ({
       onEndReached={onEndReached}
       onEndReachedThreshold={0.5}
       ListFooterComponent={
-        loadingMore ? (
+        footerComponent ? (
+          footerComponent
+        ) : loadingMore ? (
           <ActivityIndicator size="small" color={colors.primary} style={{ margin: 20 }} />
         ) : undefined
       }

@@ -21,7 +21,7 @@ export default function TabLayout() {
         headerShadowVisible: false,
       }}
     >
-      <Tabs.Screen
+     <Tabs.Screen
         name="index"
         options={{
           title: 'Inicio',
