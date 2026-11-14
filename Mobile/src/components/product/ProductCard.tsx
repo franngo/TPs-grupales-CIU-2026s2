@@ -12,7 +12,7 @@ interface ProductCardProps {
   setUser?: (user: Usuario | null) => void; //PASAR A OBLIGATORIA DESPUÉS
 }
 
-export default function ProductCard({ product }: ProductCardProps) {
+const ProductCard = ({ product }: ProductCardProps) => {
 
   const router = useRouter();
 
@@ -89,6 +89,8 @@ export default function ProductCard({ product }: ProductCardProps) {
     </TouchableOpacity>
   );
 }
+
+export default ProductCard
 
 const styles = StyleSheet.create({
   card: {

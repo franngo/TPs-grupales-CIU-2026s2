@@ -1,71 +1,158 @@
-import { View, Text, FlatList, Image, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, Image, TouchableOpacity, StyleSheet, GestureResponderEvent } from 'react-native';
+import { useRouter } from 'expo-router';
 import { colors } from '../../constants/colors';
-import type { Usuario, Product, SimpleProduct } from "../../types/types.ts";
-import ProductCard from './ProductCard';
+import { updateProductLike } from '../../services/api/product.service';
+import { useAuth } from '../../context/AuthContext';
+import type { Product, SimpleProduct } from '../../types/types';
 
-interface ProductGridProps {
-  products: Product[] | SimpleProduct[];
-  //user: Usuario | null;
-  //setUser: (user: Usuario | null) => void;
-  onEndReached?: () => void; //Para el scroll infinito
-  loadingMore?: boolean; //Indicador de carga abajo
-  emptyMessage?: string;           
+interface ProductCardProps {
+  product: Product | SimpleProduct;
 }
 
-export default function ProductGrid({
-  products,
-  //user,
-  //setUser,
-  onEndReached,
-  loadingMore = false,
-  emptyMessage = "No hay productos para mostrar."
-}: ProductGridProps) {
-  if (!products || products.length === 0) {
-    return (
-      <View style={styles.emptyContainer}>
-        <Text style={styles.emptyText}>{emptyMessage}</Text>
-      </View>
-    );
-  }
+const ProductCard = ({ product }: ProductCardProps) => {
+  const router = useRouter();
+  const { isAuthenticated, user } = useAuth();
+
+  const [isFavorite, setIsFavorite] = useState(false);
+
+
+  useEffect(() => {
+    if (user?.likedProducts) {
+      setIsFavorite(user.likedProducts.some((fav) => fav.id === product.id));
+    } else {
+      setIsFavorite(false);
+    }
+  }, [user, product.id]);
+
+  const handleFavoriteClick = async (e: GestureResponderEvent) => {
+    e.stopPropagation(); 
+
+    if (!isAuthenticated || !user) {
+      router.push('/profile/login');
+      return;
+    }
+
+    const previousState = isFavorite;
+    setIsFavorite(!isFavorite);
+
+    try {
+      await updateProductLike(product.id);
+    } catch (error) {
+      console.error('Error al actualizar favorito', error);
+      setIsFavorite(previousState);
+    }
+  };
+
+  const handleCardClick = () => {
+    router.push(`/product/${product.id}`);
+  };
 
   return (
-    <FlatList
-      data={products}
-      keyExtractor={(item, index) => `${item.id}-${index}`}
-      numColumns={2}
-      contentContainerStyle={styles.gridContainer}
-      columnWrapperStyle={styles.row}
-      showsVerticalScrollIndicator={false}
-      renderItem={({ item }) => (
-        <ProductCard product={item} />
-      )}
-      onEndReached={onEndReached}
-      onEndReachedThreshold={0.5}
-      ListFooterComponent={
-        loadingMore ? (
-          <ActivityIndicator size="small" color={colors.primary} style={{ margin: 20 }} />
-        ) : null
-      }
-    />
+    <TouchableOpacity style={styles.card} onPress={handleCardClick} activeOpacity={0.9}>
+      <TouchableOpacity style={styles.favoriteIcon} onPress={handleFavoriteClick}>
+        <Text style={[styles.starText, isFavorite && styles.activeStar]}>
+          {isFavorite ? '★' : '☆'}
+        </Text>
+      </TouchableOpacity>
+
+      <Image
+        source={{ uri: product.images?.[0] }}
+        style={styles.productImage}
+        resizeMode="contain"
+      />
+
+      <View style={styles.productDetails}>
+        <Text style={styles.productTitle} numberOfLines={2}>
+          {product.title}
+        </Text>
+
+        {product.owner && (
+          <Text style={styles.productOwner}>Por {product.owner.name}</Text>
+        )}
+
+        <Text style={styles.productPrice}>
+          $ {product.price.toLocaleString('es-AR')}
+        </Text>
+
+        <Text style={styles.productInstallments}>
+          En 12 cuotas de ${' '}
+          {(product.price / 12).toLocaleString('es-AR', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })}
+        </Text>
+      </View>
+    </TouchableOpacity>
   );
-}
+};
+
+export default ProductCard;
 
 const styles = StyleSheet.create({
-  gridContainer: {
-    padding: 12,
+  card: {
+    backgroundColor: colors.surfaceContainer,
+    borderRadius: 10,
+    width: '48%',
+    marginBottom: 16,
+    position: 'relative',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+    elevation: 2,
+    overflow: 'hidden',
   },
-  row: {
-    justifyContent: 'space-between',
-  },
-  emptyContainer: {
-    flex: 1,
+  favoriteIcon: {
+    position: 'absolute',
+    top: 10,
+    right: 10,
+    backgroundColor: '#ffffff',
+    borderWidth: 1,
+    borderColor: colors.onSurfaceContainer,
+    borderRadius: 17.5,
+    width: 35,
+    height: 35,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 40,
+    zIndex: 10,
   },
-  emptyText: {
-    fontSize: 15,
+  starText: {
+    fontSize: 18,
+    color: colors.onSurfaceContainer,
+  },
+  activeStar: {
+    color: colors.info,
+  },
+  productImage: {
+    width: '100%',
+    height: 130,
+    borderBottomWidth: 1,
+    borderBottomColor: '#ebebeb',
+    backgroundColor: '#fff',
+  },
+  productDetails: {
+    padding: 12,
+  },
+  productTitle: {
+    fontSize: 13,
+    color: colors.onSurface,
+    marginBottom: 4,
+    height: 36,
+  },
+  productOwner: {
+    fontSize: 11,
     color: colors.surfaceContainerAlternative,
-    textAlign: 'center',
+    marginBottom: 8,
+  },
+  productPrice: {
+    fontSize: 18,
+    fontWeight: '300',
+    color: colors.onSurfaceContainer,
+    marginBottom: 2,
+  },
+  productInstallments: {
+    fontSize: 11,
+    color: colors.success,
   },
 });
