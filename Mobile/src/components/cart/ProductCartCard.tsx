@@ -23,9 +23,9 @@ const ProductCartCard = ({ productInfo, refreshCart }: any) => {
     if (isOwner) return;
     if (newAmount > 0) {
       try {
-        await updateUserCart({ productId: product.id, amount: newAmount });
+        const responseCarrito = await updateUserCart({ productId: product.id, amount: newAmount });
         setProductAmount(newAmount);
-        refreshCart();
+        refreshCart()
       } catch (error) {
         console.error('Error al actualizar cantidad', error);
       }
