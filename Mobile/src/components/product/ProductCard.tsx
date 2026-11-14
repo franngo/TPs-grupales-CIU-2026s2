@@ -1,35 +1,33 @@
-import React, { useState } from 'react';
-import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, Image, TouchableOpacity, StyleSheet, GestureResponderEvent } from 'react-native';
 import { useRouter } from 'expo-router';
 import { colors } from '../../constants/colors';
 import { updateProductLike } from '../../services/api/product.service';
-import { getUser } from '../../services/api/user.service';
-import type { Product, SimpleProduct, Usuario } from "../../types/types.ts";
+import { useAuth } from '../../context/AuthContext';
+import type { Product, SimpleProduct } from '../../types/types';
 
 interface ProductCardProps {
   product: Product | SimpleProduct;
-  user?: Usuario | null; //PASAR A OBLIGATORIA DESPUÉS
-  setUser?: (user: Usuario | null) => void; //PASAR A OBLIGATORIA DESPUÉS
 }
 
 const ProductCard = ({ product }: ProductCardProps) => {
-
   const router = useRouter();
+  const { isAuthenticated, user } = useAuth();
+  const [isFavorite, setIsFavorite] = useState(false);
 
-  {/*
-  const [isFavorite, setIsFavorite] = useState(() => {
-    if (!user || !user.likedProducts) return false;
-    return user.likedProducts.some((fav) => fav.id === product.id);
-  });
-  */}
-  const isFavorite = true; //momentáneo, para que no rompa
+  useEffect(() => {
+    if (user?.likedProducts) {
+      setIsFavorite(user.likedProducts.some((fav) => fav.id === product.id));
+    } else {
+      setIsFavorite(false);
+    }
+  }, [user, product.id]);
 
+  const handleFavoriteClick = async (e: GestureResponderEvent) => {
+    e.stopPropagation();
 
-  const handleFavoriteClick = async () => {
-    console.log("FAVORITE CLICKEADO")
-    {/*
-    if (!user) {
-      router.push('/(tabs)/profile/login');
+    if (!isAuthenticated || !user) {
+      router.push('/profile/login');
       return;
     }
 
@@ -38,13 +36,10 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
     try {
       await updateProductLike(product.id);
-      const actualizado = await getUser();
-      setUser(actualizado);
     } catch (error) {
-      console.error("Error al actualizar favorito", error);
+      console.error('Error al actualizar favorito', error);
       setIsFavorite(previousState);
     }
-    */}
   };
 
   const handleCardClick = () => {
@@ -53,10 +48,9 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
   return (
     <TouchableOpacity style={styles.card} onPress={handleCardClick} activeOpacity={0.9}>
-
       <TouchableOpacity style={styles.favoriteIcon} onPress={handleFavoriteClick}>
         <Text style={[styles.starText, isFavorite && styles.activeStar]}>
-          {isFavorite ? "★" : "☆"}
+          {isFavorite ? '★' : '☆'}
         </Text>
       </TouchableOpacity>
 
@@ -67,20 +61,21 @@ const ProductCard = ({ product }: ProductCardProps) => {
       />
 
       <View style={styles.productDetails}>
-        <Text style={styles.productTitle} numberOfLines={2}>{product.title}</Text>
-        
+        <Text style={styles.productTitle} numberOfLines={2}>
+          {product.title}
+        </Text>
+
         {product.owner && (
-          <Text style={styles.productOwner}>
-            Por {product.owner.name}
-          </Text>
+          <Text style={styles.productOwner}>Por {product.owner.name}</Text>
         )}
 
         <Text style={styles.productPrice}>
-          $ {product.price.toLocaleString("es-AR")}
+          $ {product.price.toLocaleString('es-AR')}
         </Text>
-        
+
         <Text style={styles.productInstallments}>
-          En 12 cuotas de $ {(product.price / 12).toLocaleString("es-AR", {
+          En 12 cuotas de ${' '}
+          {(product.price / 12).toLocaleString('es-AR', {
             minimumFractionDigits: 2,
             maximumFractionDigits: 2,
           })}
@@ -88,15 +83,15 @@ const ProductCard = ({ product }: ProductCardProps) => {
       </View>
     </TouchableOpacity>
   );
-}
+};
 
-export default ProductCard
+export default ProductCard;
 
 const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.surfaceContainer,
     borderRadius: 10,
-    width: '48%', 
+    width: '48%',
     marginBottom: 16,
     position: 'relative',
     shadowColor: '#000',
