@@ -1,6 +1,6 @@
 import { View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
-import { ProductMobileProps } from '../types/types';
+import { ProductMobileProps } from '../../types/types';
 
 
 const ProductMobile = ({ id, image, title, author, price }: ProductMobileProps) => {

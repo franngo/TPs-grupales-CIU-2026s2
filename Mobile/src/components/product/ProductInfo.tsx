@@ -1,0 +1,46 @@
+import React from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
+import ProductGallery from './ProductGallery';
+import BlueButton from '../BlueButton';
+import { styles } from '../../styles/productDetails.style';
+
+interface ProductInfoProps {
+  product: any;
+  amount: number;
+  setAmount: React.Dispatch<React.SetStateAction<number>>;
+  onAddToCart: () => void;
+}
+
+ const ProductInfo = ({ product, amount, setAmount, onAddToCart }: ProductInfoProps) => {
+  return (
+    <View style={styles.whiteCard}>
+      <Text style={styles.title}>{product.title}</Text>
+      <Text style={styles.seller}>Por {product.owner?.name}</Text>
+      
+      {product.images && product.images.length > 0 && (
+        <ProductGallery images={product.images} />
+      )}
+      
+      <Text style={styles.price}>$ {product.price?.toLocaleString('es-AR')}</Text>
+      <Text style={styles.installments}>En 12 cuotas de $ {(product.price / 12).toFixed(2)}</Text>
+      <Text style={styles.shipping}>
+        Envío: $ {product.shipping?.price ? product.shipping.price.toLocaleString('es-AR') : 'Gratis'}
+      </Text>
+      
+      <View style={styles.amountContainer}>
+        <Text style={styles.amountText}>Amount:</Text>
+        <View style={styles.amountControls}>
+          <TouchableOpacity onPress={() => setAmount(a => Math.max(1, a - 1))} style={styles.qtyBtn}><Text>-</Text></TouchableOpacity>
+          <Text style={styles.qtyValue}>{amount} unit</Text>
+          <TouchableOpacity onPress={() => setAmount(a => a + 1)} style={styles.qtyBtn}><Text>+</Text></TouchableOpacity>
+        </View>
+      </View>
+      
+      <View style={styles.actionContainer}>
+        <BlueButton title="Add to cart" onPress={onAddToCart} />
+      </View>
+    </View>
+  );
+};
+
+export default ProductInfo;

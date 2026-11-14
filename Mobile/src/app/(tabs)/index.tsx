@@ -3,7 +3,7 @@ import axiosInstance from '../../services/api/axios';
 import React, { useState, useEffect, useCallback } from 'react';
 import { View, Text, StyleSheet, FlatList, ActivityIndicator } from 'react-native';
 import { getProducts } from '../../services/api/product.service';
-import ProductMobile from '../../components/ProductMobile';
+import ProductMobile from '../../components/product/ProductMobile';
 
 const Home = () => {
   const [products, setProducts] = useState<any[]>([]);
