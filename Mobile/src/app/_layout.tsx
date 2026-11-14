@@ -1,36 +1,29 @@
 import { Stack } from "expo-router";
+import { AuthProvider } from "../context/AuthContext"
 
 const RootLayout = () => {
-    return (
-        <Stack
-            screenOptions={{
-                headerStyle: { backgroundColor: "#FFE600" },
-                headerTintColor: "#333333",
-                headerTitleStyle: { fontWeight: "600" },
-                headerShadowVisible: false,
-            }}
-        >
-            <Stack.Screen
-                name="(tabs)"
-                options={{ headerShown: false }}
-            />
-
-            <Stack.Screen
-                name="product/[id]"
-                options={{ headerShown: false }}
-            />
-
-            <Stack.Screen
-                name="categories/[id]"
-                options={{ title: "Categoría" }}
-            />
-
-            <Stack.Screen
-                name="purchase"
-                options={{ headerShown: false }}
-            />
-        </Stack>
-    );
+  return (
+    <AuthProvider>
+      <Stack>
+        <Stack.Screen
+          name="(tabs)"
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="product/[id]" 
+          options={{ headerShown: false }}
+        />
+         <Stack.Screen
+          name="purchase"
+          options={{ headerShown: false }}
+        />
+         <Stack.Screen
+          name="categories/[id]"
+          options={{ headerShown: false }}
+        />     
+      </Stack>
+    </AuthProvider>
+  );
 };
 
 export default RootLayout;
