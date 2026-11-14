@@ -41,9 +41,13 @@ export default function LoginScreen() {
                 setErrorMessage('No se obtuvo un token de autenticacion.');
             }
         } catch (error: any) {
-            setErrorMessage(
-                error.message
-            );
+            const backendMessage = 
+                error.response?.data?.error || 
+                error.response?.data?.message || 
+                error.message || 
+                'Ocurrió un error al iniciar sesión.';
+                
+            setErrorMessage(backendMessage);
         } finally {
             setLoading(false);
         }
