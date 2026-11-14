@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { isAxiosError } from 'axios';
-import ProductGrid from '../../components/products/ProductGrid';
+import ProductGrid from '../../components/product/ProductGrid';
 import { CATEGORY_ICONS } from '../../constants/categoryIcons';
 import { colors } from '../../constants/colors';
 import { getCategories, getCategoriesById } from '../../services/api/categories.service';

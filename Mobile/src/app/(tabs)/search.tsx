@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { isAxiosError } from 'axios';
-import ProductGrid from '../../../src/components/products/ProductGrid';
+import ProductGrid from '../../../src/components/product/ProductGrid';
 import { colors } from '@/constants/colors';
 import { searchProducts } from '@/services/api/search.service';
 import type { PaginatedResponse, Product, SimpleProduct } from '@/types/types';
