@@ -19,6 +19,7 @@ const ProductDetail = () => {
 
   const [newQuestion, setNewQuestion] = useState('');
   const [answers, setAnswers] = useState<{ [key: string]: string }>({});
+  const isOwner = Boolean(isAuthenticated && user && product.owner && user.id === product.owner.id);
 
   const fetchProductData = async () => {
     try {
@@ -57,6 +58,11 @@ const ProductDetail = () => {
         ]
       );
       return; 
+    }
+
+    if (isOwner) {
+      Alert.alert('Acción no permitida', 'No podés agregar tu propio producto al carrito.');
+      return;
     }
     try {
       await updateUserCart({ productId: product.id, amount: amount });
@@ -121,6 +127,7 @@ const ProductDetail = () => {
           amount={amount}
           setAmount={setAmount}
           onAddToCart={handleAddToCart}
+          isOwner={isOwner}
         />
 
        

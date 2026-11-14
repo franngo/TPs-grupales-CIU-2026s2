@@ -14,6 +14,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
   const router = useRouter();
   const { isAuthenticated, user, refreshUser } = useAuth();
   const [isFavorite, setIsFavorite] = useState(false);
+  const isOwner = Boolean(isAuthenticated && user && product.owner && user.id === product.owner.id);
 
   useEffect(() => {
     if (user?.likedProducts) {
