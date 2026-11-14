@@ -115,7 +115,7 @@ const ProductDetail = () => {
       </View>
 
       <ScrollView contentContainerStyle={styles.scrollPadding}>
-        {/* 1. Componente Principal (Arriba) */}
+        
         <ProductInfo 
           product={product}
           amount={amount}
@@ -123,10 +123,10 @@ const ProductDetail = () => {
           onAddToCart={handleAddToCart}
         />
 
-        {/* 2. Componente de Características */}
+       
         <ProductCharacteristics characteristics={product.characteristics} />
 
-        {/* DESCRIPCIÓN */}
+       
         {product.description ? (
           <View style={styles.whiteCard}>
             <Text style={styles.sectionTitle}>Description</Text>
@@ -134,10 +134,10 @@ const ProductDetail = () => {
           </View>
         ) : null}
 
-        {/* 3. Componente de Productos Relacionados */}
+        
         <ProductRelated relatedProducts={relatedProducts} />
 
-        {/* 4. Componente de Preguntas y Respuestas */}
+        
         <ProductQuestions 
           questions={product.questions}
           newQuestion={newQuestion}

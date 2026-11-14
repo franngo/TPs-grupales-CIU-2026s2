@@ -1,39 +1,24 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, Image } from 'react-native';
-import { useRouter } from 'expo-router';
+import { View, Text } from 'react-native';
 import { styles } from '../../styles/productDetails.style';
+import ProductCard from './ProductCard';
+import type { Product, SimpleProduct } from '../../types/types';
 
 interface ProductRelatedProps {
-  relatedProducts: any[];
+  relatedProducts: (Product | SimpleProduct)[];
 }
 
-const ProductRelated = ({ relatedProducts }: ProductRelatedProps) => {
-  const router = useRouter();
-
+export const ProductRelated = ({ relatedProducts }: ProductRelatedProps) => {
   if (!relatedProducts || relatedProducts.length === 0) return null;
 
   return (
     <View style={styles.whiteCard}>
       <Text style={styles.sectionTitle}>Related Products</Text>
       <View style={styles.relatedGrid}>
-        {relatedProducts.map((rp: any) => (
-          <TouchableOpacity 
-            key={rp.id} 
-            style={styles.relatedCard}
-            onPress={() => router.push(`/product/${rp.id}`)}
-          >
-            {rp.images && rp.images[0] && (
-              <Image source={{ uri: rp.images[0] }} style={styles.relatedImg} />
-            )}
-            <Text style={styles.relatedTitle} numberOfLines={1}>{rp.title}</Text>
-            <Text style={styles.relatedSeller} numberOfLines={1}>Por {rp.owner?.name}</Text>
-            <Text style={styles.relatedPrice}>$ {rp.price?.toLocaleString('es-AR')}</Text>
-            <Text style={styles.relatedInstallments}>En 12 cuotas de $ {(rp.price/12).toFixed(2)}</Text>
-          </TouchableOpacity>
+        {relatedProducts.map((rp) => (
+          <ProductCard key={rp.id} product={rp} />
         ))}
       </View>
     </View>
   );
 };
-
-export default ProductRelated;
