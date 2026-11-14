@@ -1,4 +1,5 @@
 import { View, Text } from 'react-native';
+import type { Usuario, SimpleUser, SimpleProduct } from "../../../types/types.ts";
 
 
 export default function Liked() {

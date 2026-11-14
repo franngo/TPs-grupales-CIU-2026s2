@@ -10,7 +10,6 @@ export default function UserProfile() {
     return <Redirect href="/(tabs)/profile/login"/>
   }
 
-  //remplazar lo que se retorna por la lista vertical de 4 botones a las 4 opciones del usuario.
   return (
     <View style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent} >

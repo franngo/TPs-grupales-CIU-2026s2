@@ -2,6 +2,7 @@ import { AxiosError } from "axios";
 import { ConnectionError } from "./error";
 import axiosInstance from "./axios";
 
+//Devuelve un Usuario
 export const getUser = async () => {
 	try {
 		const response = await axiosInstance.get("users");
@@ -31,6 +32,7 @@ export const getUserById = async (userId: string) => {
 	}
 };
 
+//devuelve un PaginatedResponse<SimpleProduct>
 export const getUserProducts = async (userId: string, currentPage: number) => {
 	try {
 		const response = await axiosInstance.get(
