@@ -2,7 +2,8 @@ import { useState } from "react";
 import { useRouter } from "expo-router";
 import { useAuth } from "../../../context/AuthContext";
 import { login as loginService } from "../../../services/api/auth.service";
-import { LoginBody, FormField } from "../../../types/types";
+import { FormField } from "../../../types/types";
+import { loginSchema , LoginFormValues } from "../../../form/login.schema"
 import AuthForm from "../../../components/AuthForm";
 
 export default function LoginScreen() {
@@ -10,22 +11,32 @@ export default function LoginScreen() {
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
+    const [errors, setErrors] = useState<Partial<LoginFormValues>>({});
     const { loginContext  } = useAuth();
     const router = useRouter();
 
     const handleLoginPress = async () => {
-        if (!email || !password) {
-            setErrorMessage('Por favor completa todos los campos.');
-            return;
-        }
         try {
             setLoading(true);
             setErrorMessage('');
-            const credentials: LoginBody = { email, password };
-            const response = await loginService(credentials);
+            const result = loginSchema.safeParse({ email, password }); 
+            if (!result.success) {
+            const newErrors = result.error.issues.reduce(
+                (acc, issue) => {
+                    const key = issue.path[0] as keyof LoginFormValues;
+                    acc[key] ??= issue.message;
+                    return acc;
+                },
+                {} as Partial<LoginFormValues>,
+            );
+            setErrors(newErrors);
+            return;
+        }
+        setErrors({});
+            const response = await loginService(result.data);
             if (response.token) {
                 router.replace('/(tabs)');
-                await loginContext(response.token);
+                await loginContext(response);
             } else {
                 setErrorMessage('No se obtuvo un token de autenticacion.');
             }
@@ -46,6 +57,7 @@ export default function LoginScreen() {
             value: email,
             onChange: setEmail,
             required: true,
+            error: errors.email,
         },
         {
             id: 'password',
@@ -55,6 +67,7 @@ export default function LoginScreen() {
             value: password,
             onChange: setPassword,
             required: true,
+            error: errors.password,
         },
     ];
 

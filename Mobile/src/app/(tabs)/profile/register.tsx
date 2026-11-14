@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { useAuth } from '../../../context/AuthContext';
 import { register as registerService } from '../../../services/api/auth.service';
 import { RegisterBody, FormField } from '../../../types/types';
+import { registerSchema, RegisterFormValues } from "../../../form/register.schema"
 import AuthForm from "../../../components/AuthForm"
 
 export default function RegisterScreen() {
@@ -10,17 +11,25 @@ export default function RegisterScreen() {
     const [email, setEmail] = useState('');
     const [image, setImage] = useState('');
     const [password, setPassword] = useState('');
-    
     const [loading, setLoading] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
-
     const { loginContext } = useAuth();
+    const [errors, setErrors] = useState<Partial<RegisterFormValues>>({});
     const router = useRouter();
 
     const handleRegisterPress = async () => {
-        if (!name || !email || !password) {
-            setErrorMessage('Por favor completa todos los campos obligatorios.');
-            return;
+        const result = registerSchema.safeParse({ name, email, password, image });
+        if (!result.success) {
+        const newErrors = result.error.issues.reduce(
+            (acc, issue) => {
+                const key = issue.path[0] as keyof RegisterFormValues;
+                acc[key] ??= issue.message;
+                return acc;
+            },
+            {} as Partial<RegisterFormValues>,
+        );
+        setErrors(newErrors);
+        return;
         }
         try {
             setLoading(true);
@@ -28,7 +37,7 @@ export default function RegisterScreen() {
             const registerData: RegisterBody = { name, email, password, image };
             const response = await registerService(registerData);
             if (response.token) {
-                await loginContext(response.token);
+                await loginContext(response);
                 router.replace('/(tabs)');
             } else {
                 setErrorMessage('No se obtuvo un token o ID valido tras el registro.');
@@ -49,6 +58,7 @@ export default function RegisterScreen() {
             value: name,
             onChange: setName,
             required: true,
+            error: errors.name,
         },
         {
             id: 'email',
@@ -58,6 +68,7 @@ export default function RegisterScreen() {
             value: email,
             onChange: setEmail,
             required: true,
+            error: errors.email,
         },
         {
             id: 'image',
@@ -66,6 +77,7 @@ export default function RegisterScreen() {
             placeholder: 'Ingresa la URL de tu imagen',
             value: image,
             onChange: setImage,
+            error: errors.image,
         },
         {
             id: 'password',
@@ -75,6 +87,7 @@ export default function RegisterScreen() {
             value: password,
             onChange: setPassword,
             required: true,
+            error: errors.password,
         },
     ];
 
