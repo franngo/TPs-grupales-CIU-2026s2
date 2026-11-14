@@ -19,7 +19,7 @@ const ProductDetail = () => {
 
   const [newQuestion, setNewQuestion] = useState('');
   const [answers, setAnswers] = useState<{ [key: string]: string }>({});
-  const isOwner = Boolean(isAuthenticated && user && product.owner && user.id === product.owner.id);
+  const isOwner = Boolean(isAuthenticated && user && product?.owner && user.id === product.owner.id);
 
   const fetchProductData = async () => {
     try {
