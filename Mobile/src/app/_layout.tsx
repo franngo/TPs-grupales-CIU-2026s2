@@ -17,8 +17,8 @@ const RootLayout = () => {
           name="purchase"
           options={{ headerShown: false }}
         />
-          <Stack.Screen
-          name="categories-id"
+         <Stack.Screen
+          name="categories/[id]"
           options={{ headerShown: false }}
         />     
       </Stack>
@@ -27,4 +27,3 @@ const RootLayout = () => {
 };
 
 export default RootLayout;
-
