@@ -1,9 +1,15 @@
 export interface AuthContextType {
     token: string | null;
+	user: Usuario | null;
     isAuthenticated: boolean;
     isLoading: boolean;
-    loginContext: (newToken: string) => Promise<void>; 
+    loginContext: (response: AuthResponse) => Promise<void>; 
     logoutContext: () => Promise<void>;
+}
+
+export interface AuthResponse {
+    user: Usuario;
+    token: string;
 }
 
 export interface CartItem {
