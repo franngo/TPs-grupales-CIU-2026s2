@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { View, Text, Image, StyleSheet, TouchableOpacity, ToastAndroid } from 'react-native';
 import { updateUserCart, deleteProductUserCart } from '../../services/api/cart.service';
-
+import { useAuth } from '../../context/AuthContext';
 
 const ProductCartCard = ({ productInfo, refreshCart }: any) => {
   const { product, amount } = productInfo;
   const [productAmount, setProductAmount] = useState(amount);
+  const { user } = useAuth();
+
+  const isOwner = Boolean(user && product?.owner?.id === user.id);
 
   const handleDeleteItem = async () => {
     try {
@@ -17,13 +20,14 @@ const ProductCartCard = ({ productInfo, refreshCart }: any) => {
   };
 
   const handleUpdateAmount = async (newAmount: number) => {
+    if (isOwner) return;
     if (newAmount > 0) {
       try {
         await updateUserCart({ productId: product.id, amount: newAmount });
         setProductAmount(newAmount);
         refreshCart();
       } catch (error) {
-        console.error("Error al actualizar cantidad", error);
+        console.error('Error al actualizar cantidad', error);
       }
     }
   };

@@ -1,6 +1,7 @@
 import { createContext, useState, useEffect , useContext } from "react";
 import { getToken, setToken, removeUserToken }from "../services/api/storage";
 import type { AuthContextType, AuthResponse, Usuario }  from "../types/types";
+import { getUser } from '../services/api/user.service';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -35,8 +36,18 @@ export const AuthProvider =  ({ children }) => {
         setUser(null);
     };
 
+    const refreshUser = async () => {
+    try {
+        const updatedUser = await getUser();
+        const userData = (updatedUser as any)?.data || updatedUser;
+        setUser(userData);
+    } catch (error) {
+        console.error('Error al refrescar el usuario:', error);
+    }
+    };
+
     return (
-        <AuthContext.Provider value={{ token, user, isAuthenticated: !!token, isLoading, loginContext, logoutContext }}> 
+        <AuthContext.Provider value={{ token, user, isAuthenticated: !!token, isLoading, loginContext, logoutContext, refreshUser}}> 
             {children}
         </AuthContext.Provider>
     )

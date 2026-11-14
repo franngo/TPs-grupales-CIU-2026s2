@@ -5,6 +5,7 @@ export interface AuthContextType {
     isLoading: boolean;
     loginContext: (response: AuthResponse) => Promise<void>; 
     logoutContext: () => Promise<void>;
+	refreshUser: () => Promise<void>;
 }
 
 export interface AuthResponse {
@@ -173,4 +174,12 @@ export interface Usuario {
 	products?: SimpleProduct[];
 	purchaseHistory?: PurchaseHistory[]; 
 	salesHistory?: SaleHistory[];
+}
+
+export interface ProductMobileProps {
+  id: string | number;
+  image: string;
+  title: string;
+  author: string;
+  price: number;
 }

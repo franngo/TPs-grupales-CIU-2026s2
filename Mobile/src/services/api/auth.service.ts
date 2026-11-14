@@ -8,12 +8,16 @@ export const register = async (registerData: RegisterBody) => {
 		const response = await axiosInstance.post("register", registerData);
 		return {
 			user: response.data,
-            token: response.headers["authorization"],
-		}
+			token: response.headers["authorization"],
+		};
 	} catch (error) {
 		if (error instanceof AxiosError) {
-			if (["ERR_NETWORK", "ERR_BAD_REQUEST"].includes(error.code ?? "")) {
+			if (error.code === "ERR_NETWORK") {
 				throw new ConnectionError();
+			}
+			const serverMessage = error.response?.data?.error || error.response?.data?.message;
+			if (serverMessage) {
+				throw new Error(serverMessage);
 			}
 		}
 		throw error;
@@ -24,13 +28,18 @@ export const login = async (loginData: LoginBody) => {
 	try {
 		const response = await axiosInstance.post("login", loginData);
 		return {
-            user: response.data,
-            token: response.headers["authorization"],
-        };
+			user: response.data,
+			token: response.headers["authorization"],
+		};
 	} catch (error) {
 		if (error instanceof AxiosError) {
-			if (["ERR_NETWORK", "ERR_BAD_REQUEST"].includes(error.code ?? "")) {
+			if (error.code === "ERR_NETWORK") {
 				throw new ConnectionError();
+			}
+			
+			const serverMessage = error.response?.data?.error || error.response?.data?.message;
+			if (serverMessage) {
+				throw new Error(serverMessage);
 			}
 		}
 		throw error;

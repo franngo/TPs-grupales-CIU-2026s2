@@ -1,21 +1,115 @@
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, ScrollView, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import ProductGallery from '../../components/ProductGallery';
-import BlueButton from '../../components/BlueButton';
+import { updateUserCart } from '../../services/api/cart.service'; 
+import { getProductById, getRelatedProducts, askQuestion, answerQuestion } from '../../services/api/product.service';
+import { useAuth } from '../../context/AuthContext';
+import { styles } from '../../styles/productDetails.style';
+import { ProductInfo, ProductCharacteristics, ProductRelated, ProductQuestions } from '../../components/product';
 
-export default function ProductDetail() {
+const ProductDetail = () => {
   const { id } = useLocalSearchParams();
   const router = useRouter();
+  const { isAuthenticated, user } = useAuth();
+  
+  const [product, setProduct] = useState<any>(null);
+  const [relatedProducts, setRelatedProducts] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [amount, setAmount] = useState(1);
 
-  const mockProduct = {
-    title: 'Green and Black Glasses',
-    owner: { name: 'Emily Johnson' },
-    price: 65.16,
-    shipping: 55.19,
-    images: ['https://placehold.co/400', 'https://placehold.co/401', 'https://placehold.co/402'],
-    characteristics: [{ name: 'KEY1', value: 'Value' }, { name: 'KEY2', value: 'Value' }],
-    description: 'The Green and Black Glasses feature a bold combination of green and black colors...'
+  const [newQuestion, setNewQuestion] = useState('');
+  const [answers, setAnswers] = useState<{ [key: string]: string }>({});
+  const isOwner = Boolean(isAuthenticated && user && product?.owner && user.id === product.owner.id);
+
+  const fetchProductData = async () => {
+    try {
+      setLoading(true);
+      const [productRes, relatedRes] = await Promise.all([
+        getProductById(id as string),
+        getRelatedProducts(id as string)
+      ]);
+      
+      const productData = (productRes as any)?.data || productRes;
+      setProduct(productData);
+
+      const relatedData = (relatedRes as any)?.data || relatedRes;
+      setRelatedProducts(relatedData?.items || relatedData || []);
+    } catch (error) {
+      Alert.alert('Error', 'No se pudo cargar la información del producto.');
+    } finally {
+      setLoading(false);
+    }
   };
+
+  useEffect(() => {
+    if (id) {
+      fetchProductData();
+    }
+  }, [id]);
+
+  const handleAddToCart = async () => {
+    if (!isAuthenticated) {
+      Alert.alert(
+        'Iniciá sesión', 
+        'Necesitás estar logueado para agregar productos al carrito.',
+        [
+          { text: 'Cancelar', style: 'cancel' },
+          { text: 'Ir al Login', onPress: () => router.push('/profile/login') }
+        ]
+      );
+      return; 
+    }
+
+    if (isOwner) {
+      Alert.alert('Acción no permitida', 'No podés agregar tu propio producto al carrito.');
+      return;
+    }
+    try {
+      await updateUserCart({ productId: product.id, amount: amount });
+      Alert.alert('¡Éxito!', 'Producto agregado al carrito', [
+        { text: 'Seguir comprando', style: 'cancel' },
+        { text: 'Ir al carrito', onPress: () => router.push('/cart') }
+      ]);
+    } catch (error) {
+      Alert.alert('Error', 'Hubo un problema al agregar al carrito.');
+    }
+  };
+
+  const handleAskQuestion = async () => {
+    if (!isAuthenticated) return Alert.alert('Error', 'Debes iniciar sesión para preguntar.');
+    if (!newQuestion.trim()) return;
+
+    try {
+      await askQuestion(product.id, newQuestion);
+      setNewQuestion(''); 
+      fetchProductData(); 
+    } catch (error) {
+      Alert.alert('Error', 'No se pudo enviar la pregunta.');
+    }
+  };
+
+  const handleAnswerQuestion = async (questionId: string) => {
+    const text = answers[questionId];
+    if (!text || !text.trim()) return;
+
+    try {
+      await answerQuestion(product.id, questionId, text);
+      setAnswers(prev => ({ ...prev, [questionId]: '' }));
+      fetchProductData(); 
+    } catch (error: any) {
+      Alert.alert('Error', 'No se pudo enviar la respuesta. ¿Eres el dueño del producto?');
+    }
+  };
+
+  if (loading) {
+    return (
+      <View style={styles.center}>
+        <ActivityIndicator size="large" color="#3483FA" />
+      </View>
+    );
+  }
+
+  if (!product) return null;
 
   return (
     <View style={styles.container}>
@@ -23,82 +117,49 @@ export default function ProductDetail() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
           <Text style={styles.backIcon}>{"<"}</Text>
         </TouchableOpacity>
-        <Text style={styles.headerTitle} numberOfLines={1}>{mockProduct.title}</Text>
+        <Text style={styles.headerTitle} numberOfLines={1}>{product.title}</Text>
       </View>
 
-      <ScrollView>
-        {/* INFO PRINCIPAL Y GALERÍA */}
-        <View style={styles.whiteCard}>
-          <Text style={styles.title}>{mockProduct.title}</Text>
-          <Text style={styles.seller}>Por {mockProduct.owner.name}</Text>
-          <ProductGallery images={mockProduct.images} />
-          
-          <Text style={styles.price}>$ {mockProduct.price.toLocaleString('es-AR')}</Text>
-          <Text style={styles.installments}>En 12 cuotas de $ {(mockProduct.price/12).toFixed(2)}</Text>
-          <Text style={styles.shipping}>Shipping: $ {mockProduct.shipping}</Text>
-          
-          <View style={styles.actionContainer}>
-            <BlueButton title="Add to cart" onPress={() => alert('Agregado!')} />
+      <ScrollView contentContainerStyle={styles.scrollPadding}>
+        
+        <ProductInfo 
+          product={product}
+          amount={amount}
+          setAmount={setAmount}
+          onAddToCart={handleAddToCart}
+          isOwner={isOwner}
+        />
+
+       
+        <ProductCharacteristics characteristics={product.characteristics} />
+
+       
+        {product.description ? (
+          <View style={styles.whiteCard}>
+            <Text style={styles.sectionTitle}>Description</Text>
+            <Text style={styles.descriptionText}>{product.description}</Text>
           </View>
-        </View>
+        ) : null}
 
-        {/* CARACTERÍSTICAS */}
-        <View style={styles.whiteCard}>
-          <Text style={styles.sectionTitle}>Characteristics</Text>
-          <View style={styles.grid}>
-            {mockProduct.characteristics.map((c, i) => (
-              <View key={i} style={styles.gridItem}>
-                <Text style={styles.charKey}>[{c.name}]</Text>
-                <Text style={styles.charValue}>[{c.value}]</Text>
-              </View>
-            ))}
-          </View>
-        </View>
+        
+        <ProductRelated relatedProducts={relatedProducts} />
 
-        {/* DESCRIPCIÓN */}
-        <View style={styles.whiteCard}>
-          <Text style={styles.sectionTitle}>Description</Text>
-          <Text style={styles.descriptionText}>{mockProduct.description}</Text>
-        </View>
-
-        {/* PREGUNTAS (Simplificado para el layout) */}
-        <View style={styles.whiteCard}>
-          <Text style={styles.sectionTitle}>Question</Text>
-          <View style={styles.askBox}>
-            <Text style={styles.askText}>The Green and Black glasses feature...</Text>
-            <TouchableOpacity style={styles.askBtn}><Text style={styles.askBtnText}>Ask</Text></TouchableOpacity>
-          </View>
-          <Text style={styles.sectionTitle}>Last questions</Text>
-          <Text style={styles.noQuestions}>No questions there</Text>
-        </View>
-
+        
+        <ProductQuestions 
+          questions={product.questions}
+          newQuestion={newQuestion}
+          setNewQuestion={setNewQuestion}
+          onAskQuestion={handleAskQuestion}
+          answers={answers}
+          setAnswers={setAnswers}
+          onAnswerQuestion={handleAnswerQuestion}
+          isAuthenticated={isAuthenticated}
+          user={user}
+          productOwner={product.owner}
+        />
       </ScrollView>
     </View>
   );
-}
+};
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f5f5f5' },
-  header: { backgroundColor: '#FFD700', padding: 15, paddingTop: 40, flexDirection: 'row', alignItems: 'center' },
-  backBtn: { marginRight: 15 },
-  backIcon: { fontSize: 20, fontWeight: 'bold' },
-  headerTitle: { fontWeight: 'bold', fontSize: 18, flex: 1 },
-  whiteCard: { backgroundColor: 'white', padding: 20, marginBottom: 10 },
-  title: { fontSize: 20, fontWeight: 'bold', marginBottom: 5 },
-  seller: { fontSize: 14, color: '#666', marginBottom: 15 },
-  price: { fontSize: 24, fontWeight: 'bold', marginTop: 15 },
-  installments: { color: '#00a650', fontSize: 14, marginTop: 5 },
-  shipping: { color: '#666', fontSize: 14, marginTop: 5 },
-  actionContainer: { marginTop: 20 },
-  sectionTitle: { fontSize: 16, fontWeight: 'bold', marginBottom: 15 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap' },
-  gridItem: { width: '50%', marginBottom: 10 },
-  charKey: { fontWeight: 'bold', color: '#333' },
-  charValue: { color: '#666' },
-  descriptionText: { color: '#444', lineHeight: 20 },
-  askBox: { borderWidth: 1, borderColor: '#ddd', borderRadius: 8, padding: 15, marginBottom: 20 },
-  askText: { color: '#666', marginBottom: 10 },
-  askBtn: { backgroundColor: '#3b82f6', alignSelf: 'flex-end', paddingHorizontal: 20, paddingVertical: 8, borderRadius: 4 },
-  askBtnText: { color: 'white', fontWeight: 'bold' },
-  noQuestions: { color: '#999', textAlign: 'center', marginTop: 10 }
-});
+export default ProductDetail;
