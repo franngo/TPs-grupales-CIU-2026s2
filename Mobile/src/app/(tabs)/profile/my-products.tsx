@@ -4,23 +4,23 @@ import { useState, useEffect } from 'react';
 import { colors } from '../../../constants/colors';
 import { getUserProducts } from '../../../services/api/user.service';
 import type { Usuario, SimpleUser, SimpleProduct, PaginatedResponse } from "../../../types/types.ts";
-import ProductGrid from '@/components/products/ProductGrid';
+import ProductGrid from '@/components/product/ProductGrid';
+import { useAuth } from '../../../context/AuthContext';
 
 export default function MyProducts() {
-const router = useRouter();
+  const router = useRouter();
+  const { user } = useAuth();
   const [products, setProducts] = useState<SimpleProduct[]>([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(false);
-
-  const userId = "u_1"; //HARDCODEADO HASTA QUE TENGAMOS EL USER MEDIANTE EL CONTEXTO O PROP DRILLING (Es el de Emily Johnson)
 
   const loadMoreProducts = async (pageToFetch: number) => {
     if (loading || pageToFetch > totalPages) return;
 
     setLoading(true);
     try {
-      const response = await getUserProducts(userId, pageToFetch);
+      const response = await getUserProducts(user.id, pageToFetch);
       //response es un PaginatedResponse<SimpleProduct> que trae { items, amountOfPages }
       
       setProducts(prev => [...prev, ...response.items]); //Acumulamos los productos de la nueva página

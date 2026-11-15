@@ -9,7 +9,7 @@ interface ProductGridProps {
   onEndReached?: () => void;
   loadingMore?: boolean;
   emptyMessage?: string;
-  footerComponent?: React.ReactElement; // <-- Agregamos esta prop
+  footerComponent?: React.ReactElement;
 }
 
 const ProductGrid = ({
@@ -39,9 +39,7 @@ const ProductGrid = ({
       onEndReached={onEndReached}
       onEndReachedThreshold={0.5}
       ListFooterComponent={
-        footerComponent ? (
-          footerComponent
-        ) : loadingMore ? (
+        loadingMore ? (
           <ActivityIndicator size="small" color={colors.primary} style={{ margin: 20 }} />
         ) : undefined
       }

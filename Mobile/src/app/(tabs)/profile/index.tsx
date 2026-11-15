@@ -1,13 +1,21 @@
-<<<<<<< HEAD
 import { Redirect, useRouter } from 'expo-router';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native';
 import { colors } from '../../../constants/colors';
+import { useAuth } from '../../../context/AuthContext';
 
 export default function UserProfile() {
   const router = useRouter();
-  const user = { email: "emily.johnson@gmail.com", password: "emilyspass" }; //usuario temporalmente hardcodeado
+  const { user , isAuthenticated, isLoading, logoutContext } = useAuth();
 
-  if(!user) {
+  if (isLoading) {
+    return (
+      <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
+        <ActivityIndicator size="large" color={colors.primary} />
+      </View>
+    );
+  }
+
+  if(!isAuthenticated) {
     return <Redirect href="/(tabs)/profile/login"/>
   }
 
@@ -28,7 +36,7 @@ export default function UserProfile() {
           </TouchableOpacity>
       </ScrollView>
 
-      <TouchableOpacity onPress={() => console.log("Acá va la redirección a login y hacer un removeToken")} style={styles.logoutButton}>
+      <TouchableOpacity onPress={() => logoutContext()} style={styles.logoutButton}>
         <Text style={styles.logoutText}> Logout </Text>
       </TouchableOpacity>
     </View>
@@ -76,36 +84,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-=======
-import { useEffect } from "react";
-import { View, ActivityIndicator } from "react-native";
-import { useNavigation } from "expo-router";
-import { useAuth } from "../../../context/AuthContext";
-import LoginScreen from "./login";
-import UserMenuScreen from "./userMenu";
-
-export default function ProfileScreen() {
-    const { isAuthenticated, isLoading } = useAuth();
-    const navigation = useNavigation();
-
-    useEffect(() => {
-        navigation.setOptions({
-            headerShown: isAuthenticated,
-            title: 'Mi Perfil',
-        });
-    }, [isAuthenticated, navigation]);
-
-    if ( isLoading) {
-        return (
-            <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-                <ActivityIndicator size="large" color="#2979ff" />
-            </View>
-        );
-    }
-    if (!isAuthenticated) {
-        return <LoginScreen />;
-    }
-    
-    return <UserMenuScreen />;
-}
->>>>>>> develop
