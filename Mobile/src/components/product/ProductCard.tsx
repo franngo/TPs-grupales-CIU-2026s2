@@ -50,6 +50,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
   return (
     <TouchableOpacity style={styles.card} onPress={handleCardClick} activeOpacity={0.9}>
+      
       <TouchableOpacity style={styles.favoriteIcon} onPress={handleFavoriteClick}>
         <Text style={[styles.starText, isFavorite && styles.activeStar]}>
           {isFavorite ? '★' : '☆'}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useRouter } from "expo-router";
+import { Redirect, useRouter } from "expo-router";
 import { useAuth } from "../../../context/AuthContext";
 import { login as loginService } from "../../../services/api/auth.service";
 import { FormField } from "../../../types/types";
@@ -12,7 +12,7 @@ export default function LoginScreen() {
     const [loading, setLoading] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
     const [errors, setErrors] = useState<Partial<LoginFormValues>>({});
-    const { loginContext  } = useAuth();
+    const { isAuthenticated, loginContext } = useAuth();
     const router = useRouter();
 
     const handleLoginPress = async () => {
@@ -31,8 +31,8 @@ export default function LoginScreen() {
             );
             setErrors(newErrors);
             return;
-        }
-        setErrors({});
+            }
+            setErrors({});
             const response = await loginService(result.data);
             if (response.token) {
                 router.replace('/(tabs)');
@@ -74,6 +74,10 @@ export default function LoginScreen() {
             error: errors.password,
         },
     ];
+
+    if (isAuthenticated) {
+      return <Redirect href="/(tabs)/profile" />;
+    }
 
     return (
         <AuthForm

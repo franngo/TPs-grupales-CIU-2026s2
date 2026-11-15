@@ -16,6 +16,8 @@ export const AuthProvider =  ({ children }) => {
                 const savedToken = await getToken();
                 if (savedToken) {
                     setTokenState(savedToken);
+                    const tokenUser = await getUser();
+                    setUser(tokenUser);
                 }
             } finally {
                 setIsLoading(false);

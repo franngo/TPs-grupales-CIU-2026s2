@@ -8,25 +8,32 @@ import type { Product } from '../../types/types';
 const Home = () => {
   const navigation = useNavigation();
   const [products, setProducts] = useState<Product[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false); //si se está cargando por primera vez el componente
+  const [loadingMore, setLoadingMore] = useState(false); //si se están cargando más páginas
   const [currentPage, setCurrentPage] = useState(1);
   const [amountOfPages, setAmountOfPages] = useState(1);
 
   const cargarProductos = async (page: number) => {
-    setIsLoading(true);
+    if (page === 1) {
+      setIsLoading(true);
+    } else {
+      setLoadingMore(true);
+    }
+
     try {
       const response = await getProducts(page);
       const dataRoot = response?.data || response;
       const nuevosProductos = dataRoot?.items || [];
       const totalPaginas = dataRoot?.amountOfPages || 1;
 
-      setProducts(nuevosProductos);
+      setProducts(prev => [...prev, ...nuevosProductos]);
       setAmountOfPages(totalPaginas);
       setCurrentPage(page);
     } catch (error) {
       console.error("Error al cargar productos:", error);
     } finally {
       setIsLoading(false);
+      setLoadingMore(false);
     }
   };
 
@@ -48,6 +55,7 @@ const Home = () => {
     return unsubscribe;
   }, [navigation, currentPage]);
 
+  //¿no lo usamos más porque usamos scroll infinito?
   const renderPagination = () => {
     if (amountOfPages <= 1) return undefined;
 
@@ -93,7 +101,8 @@ const Home = () => {
       ) : (
         <ProductGrid 
           products={products}
-          footerComponent={renderPagination()}
+          onEndReached={() => cargarProductos(currentPage + 1)} 
+          loadingMore={loadingMore}
         />
       )}
     </View>
