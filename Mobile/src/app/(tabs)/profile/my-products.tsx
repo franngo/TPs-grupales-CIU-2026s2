@@ -39,7 +39,7 @@ const router = useRouter();
 
   return (
     <View style={styles.container}>
-      <ProductGrid products={products}/>
+      <ProductGrid products={products} onEndReached={() => loadMoreProducts(page + 1)} loadingMore={loading}/>
     </View>
   );
 }
