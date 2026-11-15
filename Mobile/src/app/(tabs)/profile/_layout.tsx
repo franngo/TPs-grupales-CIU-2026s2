@@ -18,17 +18,17 @@ export default function ProfileStackLayout() {
     >
       <Stack.Screen 
         name="index" 
-        options={{ title: 'Mi Perfil' }} 
+        options={{ title: 'Mi Perfil', headerShown: false }} 
       />
       
       <Stack.Screen 
         name="login" 
-        options={{ title: 'Login' }} 
+        options={{ title: 'Login', headerShown: false }} 
       />
-      
+
       <Stack.Screen 
         name="register" 
-        options={{ title: 'Register' }} 
+        options={{ title: 'Register', headerShown: false}} 
       />
 
       <Stack.Screen 

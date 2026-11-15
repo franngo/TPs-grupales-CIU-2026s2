@@ -6,7 +6,7 @@ const CartWithProducts = ({ products, refreshCart }: any) => {
   return (
     <View style={styles.container}>
       <ListProducts products={products} refreshCart={refreshCart} />
-      <ResumeBuyWith products={products} />
+      <ResumeBuyWith products={products}  />
     </View>
   );
 }

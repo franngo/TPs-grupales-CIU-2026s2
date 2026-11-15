@@ -1,26 +1,143 @@
-import { View, Text, Button } from 'react-native';
-import { useState } from 'react';
-// Asegurate de importar tu instancia de Axios
-import axiosInstance from '../../services/api/axios'; 
+import React, { useState, useEffect, useCallback } from 'react';
+import { View, Text, StyleSheet, ActivityIndicator, TouchableOpacity } from 'react-native';
+import { useNavigation, useFocusEffect } from 'expo-router';
+import { getProducts } from '../../services/api/product.service';
+import ProductGrid from '../../components/product/ProductGrid';
+import type { Product } from '../../types/types';
 
-export default function Home() {
-  const [status, setStatus] = useState('Esperando prueba...');
+const Home = () => {
+  const navigation = useNavigation();
+  const [products, setProducts] = useState<Product[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [amountOfPages, setAmountOfPages] = useState(1);
 
-  const probarConexion = async () => {
+  const cargarProductos = async (page: number) => {
+    setIsLoading(true);
     try {
-      setStatus('Consultando al backend...');
-      const response = await axiosInstance.get('/categories'); 
-      setStatus('¡Éxito! Mirá la terminal.');    
-    } catch (error: any) {
-      setStatus('Error de red. Revisá la terminal.');
-  
+      const response = await getProducts(page);
+      const dataRoot = response?.data || response;
+      const nuevosProductos = dataRoot?.items || [];
+      const totalPaginas = dataRoot?.amountOfPages || 1;
+
+      setProducts(nuevosProductos);
+      setAmountOfPages(totalPaginas);
+      setCurrentPage(page);
+    } catch (error) {
+      console.error("Error al cargar productos:", error);
+    } finally {
+      setIsLoading(false);
     }
   };
 
+  // Se ejecuta cada vez que entras a la pestaña Home desde otra vista
+  useFocusEffect(
+    useCallback(() => {
+      cargarProductos(1);
+    }, [])
+  );
+
+  // Se ejecuta si ya estás en Home (ej. página 40) y volvés a tocar el tab "Inicio"
+  useEffect(() => {
+    const unsubscribe = (navigation as any).addListener('tabPress', () => {
+      if (currentPage !== 1) {
+        cargarProductos(1);
+      }
+    });
+
+    return unsubscribe;
+  }, [navigation, currentPage]);
+
+  const renderPagination = () => {
+    if (amountOfPages <= 1) return undefined;
+
+    return (
+      <View style={styles.paginationContainer}>
+        <TouchableOpacity
+          style={[styles.pageBtn, currentPage === 1 && styles.pageBtnDisabled]}
+          disabled={currentPage === 1}
+          onPress={() => cargarProductos(currentPage - 1)}
+        >
+          <Text style={[styles.pageBtnText, currentPage === 1 && styles.pageBtnTextDisabled]}>
+            {"< Anterior"}
+          </Text>
+        </TouchableOpacity>
+
+        <Text style={styles.pageInfo}>
+          Página {currentPage} de {amountOfPages}
+        </Text>
+
+        <TouchableOpacity
+          style={[styles.pageBtn, currentPage === amountOfPages && styles.pageBtnDisabled]}
+          disabled={currentPage === amountOfPages}
+          onPress={() => cargarProductos(currentPage + 1)}
+        >
+          <Text style={[styles.pageBtnText, currentPage === amountOfPages && styles.pageBtnTextDisabled]}>
+            {"Siguiente >"}
+          </Text>
+        </TouchableOpacity>
+      </View>
+    );
+  };
+
   return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Text style={{ marginBottom: 20 }}>{status}</Text>
-      <Button title="Probar conexión a backend" onPress={probarConexion} />
+    <View style={styles.container}>
+      <View style={styles.yellowHeader}>
+        <Text style={styles.headerText}>Latest updated products</Text>
+      </View>
+      
+      {isLoading ? (
+        <View style={styles.center}>
+          <ActivityIndicator size="large" color="#3483FA" />
+        </View>
+      ) : (
+        <ProductGrid 
+          products={products}
+          footerComponent={renderPagination()}
+        />
+      )}
     </View>
   );
-}
+};
+
+export default Home;
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#f5f5f5' },
+  center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  yellowHeader: { backgroundColor: '#FFD700', paddingVertical: 12, paddingHorizontal: 16 },
+  headerText: { fontSize: 16, color: '#333' },
+  
+  // Estilos del paginador
+  paginationContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 16,
+    paddingHorizontal: 8,
+    marginTop: 8,
+    marginBottom: 20,
+  },
+  pageBtn: {
+    backgroundColor: '#3483FA',
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+    borderRadius: 6,
+  },
+  pageBtnDisabled: {
+    backgroundColor: '#e0e0e0',
+  },
+  pageBtnText: {
+    color: '#fff',
+    fontWeight: '600',
+    fontSize: 13,
+  },
+  pageBtnTextDisabled: {
+    color: '#999',
+  },
+  pageInfo: {
+    fontSize: 14,
+    color: '#333',
+    fontWeight: '500',
+  },
+});
