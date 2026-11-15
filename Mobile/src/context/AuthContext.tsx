@@ -1,6 +1,6 @@
 import { createContext, useState, useEffect , useContext } from "react";
-import { getToken, setToken, removeUserToken }from "../services/api/storage";
 import type { AuthContextType, AuthResponse, Usuario }  from "../types/types";
+import { getToken, setToken, removeUserToken }from "../services/api/storage";
 import { getUser } from '../services/api/user.service';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -19,6 +19,10 @@ export const AuthProvider =  ({ children }) => {
                     const tokenUser = await getUser();
                     setUser(tokenUser);
                 }
+            } catch (error) {
+                await removeUserToken();
+                setTokenState(null);
+                setUser(null);
             } finally {
                 setIsLoading(false);
             }
@@ -39,17 +43,26 @@ export const AuthProvider =  ({ children }) => {
     };
 
     const refreshUser = async () => {
-    try {
-        const updatedUser = await getUser();
-        const userData = (updatedUser as any)?.data || updatedUser;
-        setUser(userData);
-    } catch (error) {
-        console.error('Error al refrescar el usuario:', error);
-    }
+        try {
+            const updatedUser = await getUser();
+            const userData = (updatedUser as any)?.data || updatedUser;
+            setUser(userData);
+        } catch (error) {
+            console.error('Error al refrescar el usuario:', error);
+        }
     };
 
     return (
-        <AuthContext.Provider value={{ token, user, isAuthenticated: !!token, isLoading, loginContext, logoutContext, refreshUser}}> 
+        <AuthContext.Provider
+            value={{
+                token,
+                user,
+                isAuthenticated: Boolean(token && user),
+                isLoading,
+                loginContext,
+                logoutContext,
+                refreshUser
+            }}>
             {children}
         </AuthContext.Provider>
     )

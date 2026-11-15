@@ -16,7 +16,7 @@ export default function TabLayout() {
         },
         headerTintColor: '#333333',
         headerTitleStyle: {
-          fontWeight: '600',
+          fontWeight: '400',
         },
         headerShadowVisible: false,
       }}

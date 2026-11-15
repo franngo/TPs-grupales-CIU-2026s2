@@ -28,14 +28,19 @@ export default function SearchScreen() {
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
     const isFetchingMoreRef = useRef<boolean>(false);
+    const latestRequestIdRef = useRef<number>(0);
 
     useEffect(() => {
         const trimmed = query.trim();
 
         if (!trimmed) {
+            latestRequestIdRef.current += 1;
             setDebouncedQuery('');
             setProducts([]);
             setErrorMessage(null);
+            setIsLoading(false);
+            setLoadingMore(false);
+            isFetchingMoreRef.current = false;
             return;
         }
 
@@ -50,6 +55,8 @@ export default function SearchScreen() {
         async (searchTerm: string, pageToLoad: number, isLoadMore = false) => {
             if (!searchTerm) return;
 
+            const requestId = ++latestRequestIdRef.current;
+
             if (isLoadMore) {
                 isFetchingMoreRef.current = true;
                 setLoadingMore(true);
@@ -60,14 +67,24 @@ export default function SearchScreen() {
 
             try {
                 const response = await searchProducts(searchTerm, pageToLoad);
+
+                if (requestId !== latestRequestIdRef.current) return;
+
                 const paginatedData: PaginatedResponse<Product> = response.data;
 
-                setProducts((prev) =>
-                    isLoadMore ? [...prev, ...paginatedData.items] : paginatedData.items
-                );
+                setProducts((prev) => {
+                    if (!isLoadMore) return paginatedData.items;
+                    const existingIds = new Set(prev.map((p) => p.id));
+                    const uniqueNewItems = paginatedData.items.filter(
+                        (item) => !existingIds.has(item.id)
+                    );
+                    return [...prev, ...uniqueNewItems];
+                });
                 setAmountOfPages(paginatedData.amountOfPages);
                 setCurrentPage(pageToLoad);
             } catch (err) {
+                if (requestId !== latestRequestIdRef.current) return;
+
                 if (!isLoadMore) {
                     if (isAxiosError<{ error?: string }>(err) && err.response?.data?.error) {
                         setErrorMessage(err.response.data.error);
@@ -76,9 +93,11 @@ export default function SearchScreen() {
                     }
                 }
             } finally {
-                setIsLoading(false);
-                setLoadingMore(false);
-                isFetchingMoreRef.current = false;
+                if (requestId === latestRequestIdRef.current) {
+                    setIsLoading(false);
+                    setLoadingMore(false);
+                    isFetchingMoreRef.current = false;
+                }
             }
         },
         []
@@ -92,7 +111,7 @@ export default function SearchScreen() {
         fetchSearchResults(debouncedQuery, 1, false);
     }, [debouncedQuery, fetchSearchResults]);
 
-    const handleLoadMore = () => {
+    const handleLoadMore = useCallback(() => {
         if (
             !debouncedQuery ||
             isLoading ||
@@ -103,14 +122,18 @@ export default function SearchScreen() {
             return;
         }
         fetchSearchResults(debouncedQuery, currentPage + 1, true);
-    };
+    }, [debouncedQuery, isLoading, loadingMore, currentPage, amountOfPages, fetchSearchResults]);
 
-    const handleClearSearch = () => {
+    const handleClearSearch = useCallback(() => {
+        latestRequestIdRef.current += 1;
         setQuery('');
         setDebouncedQuery('');
         setProducts([]);
         setErrorMessage(null);
-    };
+        setIsLoading(false);
+        setLoadingMore(false);
+        isFetchingMoreRef.current = false;
+    }, []);
 
     return (
         <View style={styles.container}>
@@ -154,6 +177,7 @@ export default function SearchScreen() {
                 </View>
             ) : (
                 <ProductGrid
+                    key={debouncedQuery}
                     products={products}
                     onEndReached={handleLoadMore}
                     loadingMore={loadingMore}

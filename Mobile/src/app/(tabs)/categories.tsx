@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
-import { getCategories } from '../../services/api/categories.service';
-import { CATEGORY_ICONS } from '../../constants/categoryIcons';
-import { Category } from '../../types/types';
+import { getCategories } from '@/services/api/categories.service';
+import { CATEGORY_ICONS } from '@/constants/categoryIcons';
+import { Category } from '@/types/types';
 
 export default function CategoriesScreen() {
     const [categories, setCategories] = useState<Category[]>([]);
@@ -23,8 +23,6 @@ export default function CategoriesScreen() {
                 setLoading(false);
             }
         };
-
-        console.log(categories[0])
 
         fetchCategories();
     }, []);
@@ -53,7 +51,7 @@ export default function CategoriesScreen() {
     }
 
     const renderCategoryCard = ({ item }: { item: Category }) => {
-        const IconComponent = CATEGORY_ICONS[item.id];
+        const iconSource = CATEGORY_ICONS[item.id];
 
         return (
             <Pressable
@@ -64,8 +62,12 @@ export default function CategoriesScreen() {
                 ]}
             >
                 <View style={styles.iconWrapper}>
-                    {IconComponent ? (
-                        <IconComponent width={42} height={42} color="#3483FA" />
+                    {iconSource ? (
+                        <Image
+                            source={iconSource}
+                            style={styles.categoryIcon}
+                            resizeMode="contain"
+                        />
                     ) : null}
                 </View>
                 <Text style={styles.categoryName} numberOfLines={2}>
@@ -134,12 +136,17 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
     },
+    categoryIcon: {
+        width: 40,
+        height: 40,
+        tintColor: '#3483FA',
+    },
     categoryName: {
         fontSize: 14,
         fontWeight: '400',
         color: '#333333',
         textAlign: 'center',
-        textTransform: 'capitalize'
+        textTransform: 'capitalize',
     },
     errorText: {
         fontSize: 15,

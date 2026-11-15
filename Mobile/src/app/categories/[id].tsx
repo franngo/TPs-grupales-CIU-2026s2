@@ -1,12 +1,12 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, Image, StyleSheet, Text, View } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { isAxiosError } from 'axios';
 import ProductGrid from '../../components/product/ProductGrid';
-import { CATEGORY_ICONS } from '../../constants/categoryIcons';
-import { colors } from '../../constants/colors';
-import { getCategories, getCategoriesById } from '../../services/api/categories.service';
-import type { Category, PaginatedResponse, Product } from '../../types/types';
+import { CATEGORY_ICONS } from '@/constants/categoryIcons';
+import { colors } from '@/constants/colors';
+import { getCategories, getCategoriesById } from '@/services/api/categories.service';
+import type { Category, PaginatedResponse, Product } from '@/types/types';
 
 export default function CategoriesByIdScreen() {
     const { id, name } = useLocalSearchParams<{ id: string; name?: string }>();
@@ -27,10 +27,15 @@ export default function CategoriesByIdScreen() {
             ? categoryName.charAt(0).toUpperCase() + categoryName.slice(1)
             : 'Categoría';
 
-    const IconComponent = id ? CATEGORY_ICONS[id] : undefined;
+    const iconSource = id ? CATEGORY_ICONS[id] : undefined;
 
     useEffect(() => {
-        if (!id || name) return;
+        if (!id) return;
+
+        if (name) {
+            setCategoryName(name);
+            return;
+        }
 
         const fetchCategoryName = async () => {
             try {
@@ -65,9 +70,14 @@ export default function CategoriesByIdScreen() {
                 const response = await getCategoriesById(id, pageToLoad);
                 const paginatedData: PaginatedResponse<Product> = response.data;
 
-                setProducts((prev) =>
-                    isLoadMore ? [...prev, ...paginatedData.items] : paginatedData.items
-                );
+                setProducts((prev) => {
+                    if (!isLoadMore) return paginatedData.items;
+                    const existingIds = new Set(prev.map((p) => p.id));
+                    const uniqueNewItems = paginatedData.items.filter(
+                        (item) => !existingIds.has(item.id)
+                    );
+                    return [...prev, ...uniqueNewItems];
+                });
                 setAmountOfPages(paginatedData.amountOfPages);
                 setCurrentPage(pageToLoad);
             } catch (err) {
@@ -88,12 +98,12 @@ export default function CategoriesByIdScreen() {
     );
 
     useEffect(() => {
-        setCurrentPage(1);
         setProducts([]);
+        setCurrentPage(1);
         fetchCategoryData(1, false);
     }, [fetchCategoryData]);
 
-    const handleLoadMore = () => {
+    const handleLoadMore = useCallback(() => {
         if (
             isLoading ||
             loadingMore ||
@@ -103,15 +113,22 @@ export default function CategoriesByIdScreen() {
             return;
         }
         fetchCategoryData(currentPage + 1, true);
-    };
+    }, [isLoading, loadingMore, currentPage, amountOfPages, fetchCategoryData]);
 
-    const CategoryBanner = (
-        <View style={styles.bannerCard}>
-            {IconComponent ? (
-                <IconComponent width={36} height={36} color="#3483FA" />
-            ) : null}
-            <Text style={styles.bannerTitle}>{formattedName}</Text>
-        </View>
+    const CategoryBanner = useMemo(
+        () => (
+            <View style={styles.bannerCard}>
+                {iconSource ? (
+                    <Image
+                        source={iconSource}
+                        style={styles.bannerIcon}
+                        resizeMode="contain"
+                    />
+                ) : null}
+                <Text style={styles.bannerTitle}>{formattedName}</Text>
+            </View>
+        ),
+        [iconSource, formattedName]
     );
 
     return (
@@ -137,6 +154,7 @@ export default function CategoriesByIdScreen() {
                 </View>
             ) : (
                 <ProductGrid
+                    key={id}
                     products={products}
                     headerComponent={CategoryBanner}
                     onEndReached={handleLoadMore}
@@ -174,6 +192,11 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.08,
         shadowRadius: 2,
         elevation: 2,
+    },
+    bannerIcon: {
+        width: 28,
+        height: 28,
+        tintColor: '#3483FA'
     },
     bannerTitle: {
         fontSize: 16,
