@@ -9,7 +9,6 @@ interface ProductGridProps {
   onEndReached?: () => void;
   loadingMore?: boolean;
   emptyMessage?: string;
-  footerComponent?: React.ReactElement;
 }
 
 const ProductGrid = ({
@@ -17,7 +16,6 @@ const ProductGrid = ({
   onEndReached,
   loadingMore = false,
   emptyMessage = 'No hay productos para mostrar.',
-  footerComponent,
 }: ProductGridProps) => {
   if (!products || products.length === 0) {
     return (
