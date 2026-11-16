@@ -1,15 +1,15 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Image, StyleSheet, Text, View } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { isAxiosError } from 'axios';
-import ProductGrid from '../../components/product/ProductGrid';
+import type { Category, PaginatedResponse, Product } from '@/types/types';
 import { CATEGORY_ICONS } from '@/constants/categoryIcons';
 import { colors } from '@/constants/colors';
+import { styles } from '@/styles/categories-id.style';
 import { getCategories, getCategoriesById } from '@/services/api/categories.service';
-import type { Category, PaginatedResponse, Product } from '@/types/types';
+import ProductGrid from '../../components/product/ProductGrid';
 
 export default function CategoriesByIdScreen() {
-    const { id, name } = useLocalSearchParams<{ id: string; name?: string }>();
+    const {id, name} = useLocalSearchParams<{ id: string; name?: string }>();
 
     const [categoryName, setCategoryName] = useState<string>(name ?? 'Categoría');
     const [products, setProducts] = useState<Product[]>([]);
@@ -44,10 +44,8 @@ export default function CategoriesByIdScreen() {
                 if (foundCategory) {
                     setCategoryName(foundCategory.name);
                 }
-            } catch (err) {
-                if (isAxiosError<{ error?: string }>(err) && err.response?.data?.error) {
-                    setErrorMessage(err.response.data.error);
-                }
+            } catch {
+                setErrorMessage('Error al cargar el nombre de la categoría.');
             }
         };
 
@@ -82,11 +80,7 @@ export default function CategoriesByIdScreen() {
                 setCurrentPage(pageToLoad);
             } catch (err) {
                 if (!isLoadMore) {
-                    if (isAxiosError<{ error?: string }>(err) && err.response?.data?.error) {
-                        setErrorMessage(err.response.data.error);
-                    } else {
-                        setErrorMessage('Error al cargar categoría');
-                    }
+                    setErrorMessage('Error al cargar categoría.');
                 }
             } finally {
                 setIsLoading(false);
@@ -137,16 +131,16 @@ export default function CategoriesByIdScreen() {
                 options={{
                     headerShown: true,
                     title: formattedName,
-                    headerStyle: { backgroundColor: '#FFE600' },
+                    headerStyle: {backgroundColor: '#FFE600'},
                     headerTintColor: '#333333',
-                    headerTitleStyle: { fontWeight: '600' },
+                    headerTitleStyle: {fontWeight: '600'},
                     headerShadowVisible: false,
                 }}
             />
 
             {isLoading ? (
                 <View style={styles.centerContainer}>
-                    <ActivityIndicator size="large" color={colors.primary} />
+                    <ActivityIndicator size="large" color={colors.primary}/>
                 </View>
             ) : errorMessage ? (
                 <View style={styles.centerContainer}>
@@ -165,48 +159,3 @@ export default function CategoriesByIdScreen() {
         </View>
     );
 }
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: '#EBEBEB',
-    },
-    centerContainer: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: 24,
-    },
-    bannerCard: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: colors.surfaceContainer,
-        borderRadius: 10,
-        paddingVertical: 14,
-        paddingHorizontal: 16,
-        marginBottom: 14,
-        gap: 12,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.08,
-        shadowRadius: 2,
-        elevation: 2,
-    },
-    bannerIcon: {
-        width: 28,
-        height: 28,
-        tintColor: '#3483FA'
-    },
-    bannerTitle: {
-        fontSize: 16,
-        fontWeight: '400',
-        color: colors.onSurface,
-    },
-    errorTitle: {
-        fontSize: 16,
-        fontWeight: '500',
-        color: colors.onSurface,
-        textAlign: 'center',
-    },
-});
