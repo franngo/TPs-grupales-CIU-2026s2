@@ -65,7 +65,7 @@ export default function LoginScreen() {
         },
         {
             id: 'password',
-            label: 'Password',
+            label: 'Contraseña',
             type: 'password',
             placeholder: 'Ingresa tu contraseña',
             value: password,
@@ -81,14 +81,14 @@ export default function LoginScreen() {
 
     return (
         <AuthForm
-            title="Login"
+            title="Iniciar sesión"
             fields={fields}
             onSubmit={handleLoginPress}
-            submitText="Login"
+            submitText="Iniciar sesión"
             globalError={errorMessage}
             loading={loading}
             bottomLink={{
-                text: 'Register',
+                text: 'Registrarse',
                 onClick: () => router.push('/profile/register'),
             }}
         />
