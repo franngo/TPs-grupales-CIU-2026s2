@@ -1,7 +1,10 @@
 import { Stack } from 'expo-router';
 import {colors} from '../../../constants/colors';
+import { useAuth } from '../../../context/AuthContext';
 
 export default function ProfileStackLayout() {
+  const { user } = useAuth();
+
   return (
     <Stack
       screenOptions={{
@@ -18,7 +21,7 @@ export default function ProfileStackLayout() {
     >
       <Stack.Screen 
         name="index" 
-        options={{ title: 'Mi Perfil', headerShown: false }} 
+        options={{ title: user.name ?? 'Mi Perfil' }} 
       />
       
       <Stack.Screen 
