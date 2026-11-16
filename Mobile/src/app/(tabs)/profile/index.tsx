@@ -5,7 +5,7 @@ import { useAuth } from '../../../context/AuthContext';
 
 export default function UserProfile() {
   const router = useRouter();
-  const { user , isAuthenticated, isLoading, logoutContext } = useAuth();
+  const { isAuthenticated, isLoading, logoutContext } = useAuth();
 
   if (isLoading) {
     return (

@@ -1,14 +1,12 @@
-import { View, Text, FlatList, Image, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native';
-import { useRouter } from 'expo-router';
+import { View, StyleSheet } from 'react-native';
 import { useState, useEffect } from 'react';
 import { colors } from '../../../constants/colors';
 import { getUserProducts } from '../../../services/api/user.service';
-import type { Usuario, SimpleUser, SimpleProduct, PaginatedResponse } from "../../../types/types.ts";
+import type { SimpleProduct } from "../../../types/types.ts";
 import ProductGrid from '@/components/product/ProductGrid';
 import { useAuth } from '../../../context/AuthContext';
 
 export default function MyProducts() {
-  const router = useRouter();
   const { user } = useAuth();
   const [products, setProducts] = useState<SimpleProduct[]>([]);
   const [page, setPage] = useState(1);

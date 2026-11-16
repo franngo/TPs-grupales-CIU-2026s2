@@ -5,7 +5,7 @@ import type { Product, SimpleProduct } from '../../types/types';
 import ProductCard from './ProductCard';
 
 interface ProductGridProps {
-  products: (Product | SimpleProduct)[];
+  products: SimpleProduct[];
   onEndReached?: () => void;
   loadingMore?: boolean;
   emptyMessage?: string;
