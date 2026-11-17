@@ -66,6 +66,13 @@ const ProductDetail = () => {
             Alert.alert('Acción no permitida', 'No podés agregar tu propio producto al carrito.');
             return;
         }
+        if (product.stock !== undefined && amount > product.stock) {
+            Alert.alert(
+                'Stock insuficiente',
+                `Solo hay ${product.stock} unidades disponibles.`
+            );
+            return;
+        }
         try {
             await updateUserCart({ productId: product.id, amount: amount });
             await refreshCart(true);
