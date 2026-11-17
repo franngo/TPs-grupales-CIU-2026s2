@@ -27,56 +27,64 @@ const ProductQuestions = ({
   user,
   productOwner,
 }: ProductQuestionsProps) => {
+  const isOwner = Boolean(
+    isAuthenticated &&
+    user?.id &&
+    productOwner?.id &&
+    String(user.id) === String(productOwner.id)
+  );
+
   return (
     <View style={styles.whiteCard}>
-      <Text style={styles.sectionTitle}>Question</Text>
-      
-      <View style={styles.askBox}>
-        <TextInput 
-          style={styles.askInput}
-          placeholder="Escribe tu pregunta..."
-          placeholderTextColor="#999"
-          value={newQuestion}
-          onChangeText={setNewQuestion}
-          multiline
-        />
-        <TouchableOpacity style={styles.askBtn} onPress={onAskQuestion}>
-          <Text style={styles.askBtnText}>Ask</Text>
-        </TouchableOpacity>
-      </View>
-      
-      <Text style={styles.sectionTitle}>Last questions</Text>
-      
+      <Text style={styles.sectionTitle}>Preguntas</Text>
+
+      {/* Ocultamos la caja para preguntar si el usuario logueado es el dueño */}
+      {!isOwner && (
+        <View style={styles.askBox}>
+          <TextInput
+            style={styles.askInput}
+            placeholder="Escribe tu pregunta..."
+            placeholderTextColor="#999"
+            value={newQuestion}
+            onChangeText={setNewQuestion}
+            multiline
+          />
+          <TouchableOpacity style={styles.askBtn} onPress={onAskQuestion}>
+            <Text style={styles.askBtnText}>Preguntar</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+
+      <Text style={styles.sectionTitle}>Últimas preguntas</Text>
+
       {questions && questions.length > 0 ? (
         questions.map((q: any) => (
           <View key={q.id || Math.random()} style={styles.questionItem}>
             <Text style={styles.qText}>{q.text}</Text>
-            
+
             {q.answer ? (
               <View style={styles.answerBox}>
                 <Text style={styles.answerIcon}>↳</Text>
                 <Text style={styles.aText}>{q.answer}</Text>
               </View>
-            ) : (
-              isAuthenticated && user && productOwner && user.id === productOwner.id ? (
-                <View style={styles.replyBox}>
-                  <Text style={styles.answerIcon}>↳</Text>
-                  <TextInput 
-                    style={styles.replyInput}
-                    placeholder="Answer"
-                    value={answers[q.id] || ''}
-                    onChangeText={(text) => setAnswers(prev => ({ ...prev, [q.id]: text }))}
-                  />
-                  <TouchableOpacity style={styles.replyBtn} onPress={() => onAnswerQuestion(q.id)}>
-                    <Text style={styles.replyBtnText}>Answer</Text>
-                  </TouchableOpacity>
-                </View>
-              ) : null
-            )}
+            ) : isOwner ? (
+              <View style={styles.replyBox}>
+                <Text style={styles.answerIcon}>↳</Text>
+                <TextInput
+                  style={styles.replyInput}
+                  placeholder="Responder..."
+                  value={answers[q.id] || ''}
+                  onChangeText={(text) => setAnswers((prev) => ({ ...prev, [q.id]: text }))}
+                />
+                <TouchableOpacity style={styles.replyBtn} onPress={() => onAnswerQuestion(q.id)}>
+                  <Text style={styles.replyBtnText}>Responder</Text>
+                </TouchableOpacity>
+              </View>
+            ) : null}
           </View>
         ))
       ) : (
-        <Text style={styles.noQuestions}>No questions there</Text>
+        <Text style={styles.noQuestions}>No hay preguntas para este producto</Text>
       )}
     </View>
   );
