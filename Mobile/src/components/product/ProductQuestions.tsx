@@ -41,11 +41,11 @@ const ProductQuestions = ({
           multiline
         />
         <TouchableOpacity style={styles.askBtn} onPress={onAskQuestion}>
-          <Text style={styles.askBtnText}>Ask</Text>
+          <Text style={styles.askBtnText}>Preguntar</Text>
         </TouchableOpacity>
       </View>
       
-      <Text style={styles.sectionTitle}>Last questions</Text>
+      <Text style={styles.sectionTitle}>Ultimas preguntas</Text>
       
       {questions && questions.length > 0 ? (
         questions.map((q: any) => (
@@ -68,7 +68,7 @@ const ProductQuestions = ({
                     onChangeText={(text) => setAnswers(prev => ({ ...prev, [q.id]: text }))}
                   />
                   <TouchableOpacity style={styles.replyBtn} onPress={() => onAnswerQuestion(q.id)}>
-                    <Text style={styles.replyBtnText}>Answer</Text>
+                    <Text style={styles.replyBtnText}>Responder</Text>
                   </TouchableOpacity>
                 </View>
               ) : null
@@ -76,7 +76,7 @@ const ProductQuestions = ({
           </View>
         ))
       ) : (
-        <Text style={styles.noQuestions}>No questions there</Text>
+        <Text style={styles.noQuestions}>No hay preguntas para este producto</Text>
       )}
     </View>
   );

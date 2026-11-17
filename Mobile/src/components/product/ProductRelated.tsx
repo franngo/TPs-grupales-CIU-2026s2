@@ -13,7 +13,7 @@ const ProductRelated = ({ relatedProducts }: ProductRelatedProps) => {
 
   return (
     <View style={styles.whiteCard}>
-      <Text style={styles.sectionTitle}>Related Products</Text>
+      <Text style={styles.sectionTitle}>Productos relacionados</Text>
       <View style={styles.relatedGrid}>
         {relatedProducts.map((rp) => (
           <ProductCard key={rp.id} product={rp} />

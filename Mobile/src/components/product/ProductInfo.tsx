@@ -56,7 +56,7 @@ const ProductInfo = ({
           </View>
 
           <View style={styles.actionContainer}>
-            <BlueButton title="Add to cart" onPress={onAddToCart} />
+            <BlueButton title="Agregar al carrito" onPress={onAddToCart} />
           </View>
         </>
       )}

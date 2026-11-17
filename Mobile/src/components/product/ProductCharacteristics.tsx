@@ -11,7 +11,7 @@ interface ProductCharacteristicsProps {
 
   return (
     <View style={styles.whiteCard}>
-      <Text style={styles.sectionTitle}>Characteristics</Text>
+      <Text style={styles.sectionTitle}>Caracteristicas</Text>
       <View style={styles.grid}>
         {characteristics.map((c: any, i: number) => (
           <View key={i} style={styles.gridItem}>
