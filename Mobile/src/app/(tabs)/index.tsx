@@ -90,9 +90,7 @@ const Home = () => {
 
   return (
     <View style={styles.container}>
-      <View style={styles.yellowHeader}>
-        <Text style={styles.headerText}>Latest updated products</Text>
-      </View>
+      
       
       {isLoading ? (
         <View style={styles.center}>

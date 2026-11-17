@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -30,9 +30,12 @@ export default function Purchase() {
   const [errors, setErrors] = useState<Partial<Record<keyof PurchaseFormValues, string>>>({});
   const [submitting, setSubmitting] = useState(false);
 
+  const purchaseCompletedRef = useRef(false); // ESta bandera es porque al comprar se me refrescaba el carrito luego de comprar 
+  //                                             y el componente figuraba con envio 0 y tiraba el error de carrito vacio. 
+  //                                            ES para cuando yo le doy comprar solo ponga la alerta de exito
 
   useEffect(() => {
-    if (authLoading || cartLoading) return;
+    if (authLoading || cartLoading || purchaseCompletedRef.current) return;
 
     if (!isAuthenticated) {
       router.replace('/profile/login');
@@ -91,18 +94,15 @@ export default function Purchase() {
 
     try {
       await purchase(result.data);
+      purchaseCompletedRef.current = true;
       clearCart();         
       await refreshUser();  
-
-      Alert.alert(
+      
+      router.replace('/(tabs)');
+     Alert.alert(
         '¡Compra realizada con éxito!',
         'Tu pedido fue procesado correctamente.',
-        [
-          {
-            text: 'Ir al inicio',
-            onPress: () => router.replace('/(tabs)'),
-          },
-        ]
+        [{ text: 'Aceptar' }]
       );
     } catch (error: any) {
       const serverMsg =

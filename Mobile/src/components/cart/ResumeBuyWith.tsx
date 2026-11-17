@@ -2,18 +2,21 @@ import { View, Text, StyleSheet, Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import BlueButton from '../BlueButton';
 import { useAuth } from '../../context/AuthContext';
-import { useState } from 'react';
+import { useCart } from '../../context/CartContext';
 
-const ResumeBuyWith = ({ products }: any) => {
+const ResumeBuyWith = () => {
   const router = useRouter();
-  const { user } = useAuth();
-  const totalProducts = products.reduce((total: number, item: any) => total + item.product.price * item.amount,0);
-  const totalShipping = products.reduce((total: number, item: any) => total + (item.product.shipping?.price || 0),0);
-  const totalAmount = totalProducts + totalShipping;
+  const { isAuthenticated, user } = useAuth();
+  const { cartItems, totalShipping, totalAmount } = useCart();
 
   const handleBuyPress = () => {
-    const hasOwnProduct = products.some(
-      (item: any) => user && item.product?.owner?.id === user.id
+    if (!isAuthenticated) {
+      router.push('/profile/login');
+      return;
+    }
+
+    const hasOwnProduct = cartItems.some(
+      (item) => user && item.product?.owner?.id && String(item.product.owner.id) === String(user.id)
     );
 
     if (hasOwnProduct) {
@@ -30,7 +33,7 @@ const ResumeBuyWith = ({ products }: any) => {
   return (
     <View style={styles.summaryContainer}>
       <View style={styles.summaryRow}>
-        <Text style={styles.summaryText}>Envíos ({products.length})</Text>
+        <Text style={styles.summaryText}>Envíos ({cartItems.length})</Text>
         <Text style={styles.summaryText}>$ {totalShipping.toLocaleString('es-AR')}</Text>
       </View>
       <View style={styles.summaryRowTotal}>
