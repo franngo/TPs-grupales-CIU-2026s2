@@ -1,19 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import {
-    ActivityIndicator,
-    Keyboard,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
-} from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { isAxiosError } from 'axios';
-import ProductGrid from '../../../src/components/product/ProductGrid';
-import { colors } from '@/constants/colors';
-import { searchProducts } from '@/services/api/search.service';
+import { ActivityIndicator, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import type { PaginatedResponse, Product, SimpleProduct } from '@/types/types';
+import { Ionicons } from '@expo/vector-icons';
+import { colors } from '@/constants/colors';
+import { styles } from '@/styles/search.style';
+import { searchProducts } from '@/services/api/search.service';
+import ProductGrid from '../../../src/components/product/ProductGrid';
 
 export default function SearchScreen() {
     const [query, setQuery] = useState<string>('');
@@ -28,14 +20,19 @@ export default function SearchScreen() {
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
     const isFetchingMoreRef = useRef<boolean>(false);
+    const latestRequestIdRef = useRef<number>(0);
 
     useEffect(() => {
         const trimmed = query.trim();
 
         if (!trimmed) {
+            latestRequestIdRef.current += 1;
             setDebouncedQuery('');
             setProducts([]);
             setErrorMessage(null);
+            setIsLoading(false);
+            setLoadingMore(false);
+            isFetchingMoreRef.current = false;
             return;
         }
 
@@ -50,6 +47,8 @@ export default function SearchScreen() {
         async (searchTerm: string, pageToLoad: number, isLoadMore = false) => {
             if (!searchTerm) return;
 
+            const requestId = ++latestRequestIdRef.current;
+
             if (isLoadMore) {
                 isFetchingMoreRef.current = true;
                 setLoadingMore(true);
@@ -60,25 +59,35 @@ export default function SearchScreen() {
 
             try {
                 const response = await searchProducts(searchTerm, pageToLoad);
+
+                if (requestId !== latestRequestIdRef.current) return;
+
                 const paginatedData: PaginatedResponse<Product> = response.data;
 
-                setProducts((prev) =>
-                    isLoadMore ? [...prev, ...paginatedData.items] : paginatedData.items
-                );
+                setProducts((prev) => {
+                    if (!isLoadMore) return paginatedData.items;
+
+                    const existingIds = new Set(prev.map((p) => p.id));
+                    const uniqueNewItems = paginatedData.items.filter(
+                        (item) => !existingIds.has(item.id)
+                    );
+
+                    return [...prev, ...uniqueNewItems];
+                });
                 setAmountOfPages(paginatedData.amountOfPages);
                 setCurrentPage(pageToLoad);
-            } catch (err) {
+            } catch {
+                if (requestId !== latestRequestIdRef.current) return;
+
                 if (!isLoadMore) {
-                    if (isAxiosError<{ error?: string }>(err) && err.response?.data?.error) {
-                        setErrorMessage(err.response.data.error);
-                    } else {
-                        setErrorMessage('Error al buscar productos.');
-                    }
+                    setErrorMessage('Error al buscar productos.');
                 }
             } finally {
-                setIsLoading(false);
-                setLoadingMore(false);
-                isFetchingMoreRef.current = false;
+                if (requestId === latestRequestIdRef.current) {
+                    setIsLoading(false);
+                    setLoadingMore(false);
+                    isFetchingMoreRef.current = false;
+                }
             }
         },
         []
@@ -92,7 +101,7 @@ export default function SearchScreen() {
         fetchSearchResults(debouncedQuery, 1, false);
     }, [debouncedQuery, fetchSearchResults]);
 
-    const handleLoadMore = () => {
+    const handleLoadMore = useCallback(() => {
         if (
             !debouncedQuery ||
             isLoading ||
@@ -103,14 +112,18 @@ export default function SearchScreen() {
             return;
         }
         fetchSearchResults(debouncedQuery, currentPage + 1, true);
-    };
+    }, [debouncedQuery, isLoading, loadingMore, currentPage, amountOfPages, fetchSearchResults]);
 
-    const handleClearSearch = () => {
+    const handleClearSearch = useCallback(() => {
+        latestRequestIdRef.current += 1;
         setQuery('');
         setDebouncedQuery('');
         setProducts([]);
         setErrorMessage(null);
-    };
+        setIsLoading(false);
+        setLoadingMore(false);
+        isFetchingMoreRef.current = false;
+    }, []);
 
     return (
         <View style={styles.container}>
@@ -154,6 +167,7 @@ export default function SearchScreen() {
                 </View>
             ) : (
                 <ProductGrid
+                    key={debouncedQuery}
                     products={products}
                     onEndReached={handleLoadMore}
                     loadingMore={loadingMore}
@@ -163,59 +177,3 @@ export default function SearchScreen() {
         </View>
     );
 }
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: '#EBEBEB',
-    },
-    searchHeader: {
-        backgroundColor: '#FFE600',
-        paddingHorizontal: 14,
-        paddingBottom: 12,
-        paddingTop: 4,
-    },
-    inputWrapper: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        backgroundColor: '#FFFFFF',
-        borderRadius: 20,
-        paddingHorizontal: 14,
-        height: 40,
-        gap: 8,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.08,
-        shadowRadius: 2,
-        elevation: 2,
-    },
-    input: {
-        flex: 1,
-        fontSize: 15,
-        color: colors.onSurface,
-        paddingVertical: 0,
-    },
-    centerContainer: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: 32,
-    },
-    initialTitle: {
-        fontSize: 17,
-        fontWeight: '500',
-        color: colors.onSurface,
-        marginTop: 12,
-        marginBottom: 4,
-    },
-    initialSubtitle: {
-        fontSize: 14,
-        color: colors.surfaceContainerAlternative,
-        textAlign: 'center',
-    },
-    errorText: {
-        fontSize: 15,
-        color: colors.surfaceContainerAlternative,
-        textAlign: 'center',
-    },
-});
