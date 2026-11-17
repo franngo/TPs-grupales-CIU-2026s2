@@ -1,6 +1,5 @@
 import { View, StyleSheet } from 'react-native';
 import { useAuth } from '../../../context/AuthContext';
-import ProductGrid from '@/components/product/ProductGrid';
 import { colors } from '../../../constants/colors';
 
 export default function Sales() {
