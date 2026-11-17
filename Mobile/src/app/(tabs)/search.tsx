@@ -7,7 +7,7 @@ import { styles } from '@/styles/search.style';
 import { searchProducts } from '@/services/api/search.service';
 import ProductGrid from '../../../src/components/product/ProductGrid';
 
-export default function SearchScreen() {
+const SearchScreen = () => {
     const [query, setQuery] = useState<string>('');
     const [debouncedQuery, setDebouncedQuery] = useState<string>('');
 
@@ -177,3 +177,5 @@ export default function SearchScreen() {
         </View>
     );
 }
+
+export default SearchScreen;

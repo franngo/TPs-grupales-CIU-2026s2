@@ -8,7 +8,7 @@ import { styles } from '@/styles/categories-id.style';
 import { getCategories, getCategoriesById } from '@/services/api/categories.service';
 import ProductGrid from '../../components/product/ProductGrid';
 
-export default function CategoriesByIdScreen() {
+const CategoriesByIdScreen = () => {
     const {id, name} = useLocalSearchParams<{ id: string; name?: string }>();
 
     const [categoryName, setCategoryName] = useState<string>(name ?? 'Categoría');
@@ -159,3 +159,5 @@ export default function CategoriesByIdScreen() {
         </View>
     );
 }
+
+export default CategoriesByIdScreen;
