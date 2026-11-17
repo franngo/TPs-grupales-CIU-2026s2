@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, Image, Pressable, Text, View } from 'react-native';
 import { router } from 'expo-router';
-import { getCategories } from '../../services/api/categories.service';
-import { CATEGORY_ICONS } from '../../constants/categoryIcons';
-import { Category } from '../../types/types';
+import { getCategories } from '@/services/api/categories.service';
+import { CATEGORY_ICONS } from '@/constants/categoryIcons';
+import { styles } from '@/styles/categories.style';
+import { Category } from '@/types/types';
 
-export default function CategoriesScreen() {
+const CategoriesScreen = () => {
     const [categories, setCategories] = useState<Category[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
@@ -17,14 +18,12 @@ export default function CategoriesScreen() {
                 setError(null);
                 const data = await getCategories();
                 setCategories(data);
-            } catch (err) {
+            } catch {
                 setError('No se pudieron cargar las categorías.');
             } finally {
                 setLoading(false);
             }
         };
-
-        console.log(categories[0])
 
         fetchCategories();
     }, []);
@@ -53,7 +52,7 @@ export default function CategoriesScreen() {
     }
 
     const renderCategoryCard = ({ item }: { item: Category }) => {
-        const IconComponent = CATEGORY_ICONS[item.id];
+        const iconSource = CATEGORY_ICONS[item.id];
 
         return (
             <Pressable
@@ -64,8 +63,12 @@ export default function CategoriesScreen() {
                 ]}
             >
                 <View style={styles.iconWrapper}>
-                    {IconComponent ? (
-                        <IconComponent width={42} height={42} color="#3483FA" />
+                    {iconSource ? (
+                        <Image
+                            source={iconSource}
+                            style={styles.categoryIcon}
+                            resizeMode="contain"
+                        />
                     ) : null}
                 </View>
                 <Text style={styles.categoryName} numberOfLines={2}>
@@ -90,60 +93,4 @@ export default function CategoriesScreen() {
     );
 }
 
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: '#EBEBEB',
-    },
-    centerContainer: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: '#EBEBEB',
-        padding: 16,
-    },
-    listContent: {
-        padding: 16,
-        gap: 12,
-    },
-    row: {
-        justifyContent: 'space-between',
-        gap: 12,
-    },
-    card: {
-        flex: 1,
-        maxWidth: '48.5%',
-        backgroundColor: '#FFFFFF',
-        borderRadius: 8,
-        paddingVertical: 20,
-        paddingHorizontal: 12,
-        alignItems: 'center',
-        justifyContent: 'center',
-        shadowColor: '#000000',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.08,
-        shadowRadius: 3,
-        elevation: 2,
-    },
-    cardPressed: {
-        opacity: 0.8,
-        transform: [{ scale: 0.98 }],
-    },
-    iconWrapper: {
-        marginBottom: 10,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-    categoryName: {
-        fontSize: 14,
-        fontWeight: '400',
-        color: '#333333',
-        textAlign: 'center',
-        textTransform: 'capitalize'
-    },
-    errorText: {
-        fontSize: 15,
-        color: '#666666',
-        textAlign: 'center',
-    },
-});
+export default CategoriesScreen;

@@ -90,9 +90,7 @@ const Home = () => {
 
   return (
     <View style={styles.container}>
-      <View style={styles.yellowHeader}>
-        <Text style={styles.headerText}>Latest updated products</Text>
-      </View>
+      
       
       {isLoading ? (
         <View style={styles.center}>
@@ -114,7 +112,7 @@ export default Home;
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#f5f5f5' },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  yellowHeader: { backgroundColor: '#FFD700', paddingVertical: 12, paddingHorizontal: 16 },
+  yellowHeader: { backgroundColor: '#FFE600', paddingVertical: 12, paddingHorizontal: 16 },
   headerText: { fontSize: 16, color: '#333' },
   
   // Estilos del paginador

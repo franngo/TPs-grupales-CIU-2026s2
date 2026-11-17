@@ -10,15 +10,16 @@ const CartEmpty = () => {
     <View style={styles.background}>
       <View style={styles.container}>
         <ShoppingBasket width={120} height={120} style={styles.image} />
-        
+
         <Text style={styles.title}>Empezá un carrito de compras!</Text>
         <BlueButton title="Descubrir productos" onPress={() => router.push('/')} />
       </View>
     </View>
   );
-}
+};
 
 export default CartEmpty;
+
 
 const styles = StyleSheet.create({
   background: {

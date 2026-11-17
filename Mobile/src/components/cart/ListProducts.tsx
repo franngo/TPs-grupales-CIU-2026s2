@@ -1,22 +1,24 @@
 import { View, Text, StyleSheet, FlatList } from 'react-native';
 import ProductCartCard from './ProductCartCard';
+import { useCart } from '../../context/CartContext';
 
-const ListProducts = ({ products, refreshCart }: any) => {
+const ListProducts = () => {
+  const { cartItems } = useCart();
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Productos</Text>
       <FlatList
-        data={products}
+        data={cartItems}
         keyExtractor={(item) => item.product.id.toString()}
-        renderItem={({ item }) => (
-          <ProductCartCard productInfo={item} refreshCart={refreshCart} />
-        )}
+        renderItem={({ item }) => <ProductCartCard productInfo={item} />}
         contentContainerStyle={styles.listContainer}
         showsVerticalScrollIndicator={false}
       />
     </View>
   );
-}
+};
+
 export default ListProducts;
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#f5f5f5' },

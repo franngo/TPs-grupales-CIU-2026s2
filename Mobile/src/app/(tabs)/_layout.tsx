@@ -16,7 +16,7 @@ export default function TabLayout() {
         },
         headerTintColor: '#333333',
         headerTitleStyle: {
-          fontWeight: '600',
+          fontWeight: '400',
         },
         headerShadowVisible: false,
       }}
@@ -24,7 +24,7 @@ export default function TabLayout() {
      <Tabs.Screen
         name="index"
         options={{
-          title: 'Inicio',
+          title: 'Ultimos productos actualizados',
           tabBarIcon: ({ size }) => (
             <HomeIcon width={size} height={size}/>
           ),

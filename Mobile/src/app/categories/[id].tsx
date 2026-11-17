@@ -1,15 +1,15 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, Image, StyleSheet, Text, View } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { isAxiosError } from 'axios';
+import type { Category, PaginatedResponse, Product } from '@/types/types';
+import { CATEGORY_ICONS } from '@/constants/categoryIcons';
+import { colors } from '@/constants/colors';
+import { styles } from '@/styles/categories-id.style';
+import { getCategories, getCategoriesById } from '@/services/api/categories.service';
 import ProductGrid from '../../components/product/ProductGrid';
-import { CATEGORY_ICONS } from '../../constants/categoryIcons';
-import { colors } from '../../constants/colors';
-import { getCategories, getCategoriesById } from '../../services/api/categories.service';
-import type { Category, PaginatedResponse, Product } from '../../types/types';
 
-export default function CategoriesByIdScreen() {
-    const { id, name } = useLocalSearchParams<{ id: string; name?: string }>();
+const CategoriesByIdScreen = () => {
+    const {id, name} = useLocalSearchParams<{ id: string; name?: string }>();
 
     const [categoryName, setCategoryName] = useState<string>(name ?? 'Categoría');
     const [products, setProducts] = useState<Product[]>([]);
@@ -27,10 +27,15 @@ export default function CategoriesByIdScreen() {
             ? categoryName.charAt(0).toUpperCase() + categoryName.slice(1)
             : 'Categoría';
 
-    const IconComponent = id ? CATEGORY_ICONS[id] : undefined;
+    const iconSource = id ? CATEGORY_ICONS[id] : undefined;
 
     useEffect(() => {
-        if (!id || name) return;
+        if (!id) return;
+
+        if (name) {
+            setCategoryName(name);
+            return;
+        }
 
         const fetchCategoryName = async () => {
             try {
@@ -39,10 +44,8 @@ export default function CategoriesByIdScreen() {
                 if (foundCategory) {
                     setCategoryName(foundCategory.name);
                 }
-            } catch (err) {
-                if (isAxiosError<{ error?: string }>(err) && err.response?.data?.error) {
-                    setErrorMessage(err.response.data.error);
-                }
+            } catch {
+                setErrorMessage('Error al cargar el nombre de la categoría.');
             }
         };
 
@@ -65,18 +68,19 @@ export default function CategoriesByIdScreen() {
                 const response = await getCategoriesById(id, pageToLoad);
                 const paginatedData: PaginatedResponse<Product> = response.data;
 
-                setProducts((prev) =>
-                    isLoadMore ? [...prev, ...paginatedData.items] : paginatedData.items
-                );
+                setProducts((prev) => {
+                    if (!isLoadMore) return paginatedData.items;
+                    const existingIds = new Set(prev.map((p) => p.id));
+                    const uniqueNewItems = paginatedData.items.filter(
+                        (item) => !existingIds.has(item.id)
+                    );
+                    return [...prev, ...uniqueNewItems];
+                });
                 setAmountOfPages(paginatedData.amountOfPages);
                 setCurrentPage(pageToLoad);
             } catch (err) {
                 if (!isLoadMore) {
-                    if (isAxiosError<{ error?: string }>(err) && err.response?.data?.error) {
-                        setErrorMessage(err.response.data.error);
-                    } else {
-                        setErrorMessage('Error al cargar categoría');
-                    }
+                    setErrorMessage('Error al cargar categoría.');
                 }
             } finally {
                 setIsLoading(false);
@@ -88,12 +92,12 @@ export default function CategoriesByIdScreen() {
     );
 
     useEffect(() => {
-        setCurrentPage(1);
         setProducts([]);
+        setCurrentPage(1);
         fetchCategoryData(1, false);
     }, [fetchCategoryData]);
 
-    const handleLoadMore = () => {
+    const handleLoadMore = useCallback(() => {
         if (
             isLoading ||
             loadingMore ||
@@ -103,15 +107,22 @@ export default function CategoriesByIdScreen() {
             return;
         }
         fetchCategoryData(currentPage + 1, true);
-    };
+    }, [isLoading, loadingMore, currentPage, amountOfPages, fetchCategoryData]);
 
-    const CategoryBanner = (
-        <View style={styles.bannerCard}>
-            {IconComponent ? (
-                <IconComponent width={36} height={36} color="#3483FA" />
-            ) : null}
-            <Text style={styles.bannerTitle}>{formattedName}</Text>
-        </View>
+    const CategoryBanner = useMemo(
+        () => (
+            <View style={styles.bannerCard}>
+                {iconSource ? (
+                    <Image
+                        source={iconSource}
+                        style={styles.bannerIcon}
+                        resizeMode="contain"
+                    />
+                ) : null}
+                <Text style={styles.bannerTitle}>{formattedName}</Text>
+            </View>
+        ),
+        [iconSource, formattedName]
     );
 
     return (
@@ -120,16 +131,16 @@ export default function CategoriesByIdScreen() {
                 options={{
                     headerShown: true,
                     title: formattedName,
-                    headerStyle: { backgroundColor: '#FFE600' },
+                    headerStyle: {backgroundColor: '#FFE600'},
                     headerTintColor: '#333333',
-                    headerTitleStyle: { fontWeight: '600' },
+                    headerTitleStyle: {fontWeight: '600'},
                     headerShadowVisible: false,
                 }}
             />
 
             {isLoading ? (
                 <View style={styles.centerContainer}>
-                    <ActivityIndicator size="large" color={colors.primary} />
+                    <ActivityIndicator size="large" color={colors.primary}/>
                 </View>
             ) : errorMessage ? (
                 <View style={styles.centerContainer}>
@@ -137,6 +148,7 @@ export default function CategoriesByIdScreen() {
                 </View>
             ) : (
                 <ProductGrid
+                    key={id}
                     products={products}
                     headerComponent={CategoryBanner}
                     onEndReached={handleLoadMore}
@@ -148,42 +160,4 @@ export default function CategoriesByIdScreen() {
     );
 }
 
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: '#EBEBEB',
-    },
-    centerContainer: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: 24,
-    },
-    bannerCard: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: colors.surfaceContainer,
-        borderRadius: 10,
-        paddingVertical: 14,
-        paddingHorizontal: 16,
-        marginBottom: 14,
-        gap: 12,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.08,
-        shadowRadius: 2,
-        elevation: 2,
-    },
-    bannerTitle: {
-        fontSize: 16,
-        fontWeight: '400',
-        color: colors.onSurface,
-    },
-    errorTitle: {
-        fontSize: 16,
-        fontWeight: '500',
-        color: colors.onSurface,
-        textAlign: 'center',
-    },
-});
+export default CategoriesByIdScreen;

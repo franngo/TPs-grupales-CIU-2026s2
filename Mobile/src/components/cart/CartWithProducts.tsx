@@ -2,14 +2,14 @@ import { View, StyleSheet } from 'react-native';
 import ListProducts from './ListProducts';
 import ResumeBuyWith from './ResumeBuyWith';
 
-const CartWithProducts = ({ products, refreshCart }: any) => {
+const CartWithProducts = () => {
   return (
     <View style={styles.container}>
-      <ListProducts products={products} refreshCart={refreshCart} />
-      <ResumeBuyWith products={products}  />
+      <ListProducts />
+      <ResumeBuyWith />
     </View>
   );
-}
+};
 
 export default CartWithProducts;
 const styles = StyleSheet.create({
