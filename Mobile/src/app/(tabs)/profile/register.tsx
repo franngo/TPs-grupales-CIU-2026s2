@@ -52,7 +52,7 @@ export default function RegisterScreen() {
     const fields: FormField[] = [
         {
             id: 'name',
-            label: 'Name',
+            label: 'Nombre',
             type: 'text',
             placeholder: 'Ingresa tu nombre',
             value: name,
@@ -72,7 +72,7 @@ export default function RegisterScreen() {
         },
         {
             id: 'image',
-            label: 'Image',
+            label: 'Imagen',
             type: 'text',
             placeholder: 'Ingresa la URL de tu imagen',
             value: image,
@@ -81,7 +81,7 @@ export default function RegisterScreen() {
         },
         {
             id: 'password',
-            label: 'Password',
+            label: 'Contraseña',
             type: 'password',
             placeholder: 'Ingresa tu contraseña',
             value: password,
@@ -93,14 +93,14 @@ export default function RegisterScreen() {
 
     return (
         <AuthForm
-            title="Register"
+            title="Registrarse"
             fields={fields}
             onSubmit={handleRegisterPress}
-            submitText="Register"
+            submitText="Registrarse"
             globalError={errorMessage}
             loading={loading}
             bottomLink={{
-                text: 'Login',
+                text: 'Iniciar sesión',
                 onClick: () => router.push('/profile/login'),
             }}
         />
