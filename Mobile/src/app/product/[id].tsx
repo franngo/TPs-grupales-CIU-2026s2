@@ -75,8 +75,9 @@ const ProductDetail = () => {
     }
   };
 
-  const handleAskQuestion = async () => {
+ const handleAskQuestion = async () => {
     if (!isAuthenticated) return Alert.alert('Error', 'Debes iniciar sesión para preguntar.');
+    if (isOwner) return Alert.alert('Acción no permitida', 'No podés preguntar en tu propia publicación.');
     if (!newQuestion.trim()) return;
 
     try {
