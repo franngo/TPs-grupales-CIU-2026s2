@@ -1,6 +1,4 @@
 import { View, StyleSheet } from 'react-native';
-import { useState, useEffect } from 'react';
-import type { Usuario, SimpleUser, SimpleProduct } from "../../../types/types.ts";
 import { useAuth } from '../../../context/AuthContext';
 import ProductGrid from '@/components/product/ProductGrid';
 import { colors } from '../../../constants/colors';
@@ -8,24 +6,9 @@ import { colors } from '../../../constants/colors';
 
 export default function LikedProducts() {
   const { user } = useAuth();
-  const [ isLoading, setIsLoading ] = useState(false);
 
-  //ver si realmente me es necesario hacer peticiones, pues ya tengo al user actualizado (yo creo que no)
-  const recuperarInfo = async () => {
-    setIsLoading(true);
-    try {
-      //const response = await getUser();
-      
-    } catch (error) {
-      console.error("Error", error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    recuperarInfo();
-  }, []);
+  //Como el AuthContext tiene el usuario ACTUALIZADO (pues nos encargamos de que sea actualizado tras cada cambio en su estado), no es necesario que
+  //se haga ninguna petición a la API para traer el usuario actual.
 
   return (
     <View style={styles.container}>
