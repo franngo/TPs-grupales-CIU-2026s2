@@ -29,7 +29,7 @@ const ProductQuestions = ({
 }: ProductQuestionsProps) => {
   return (
     <View style={styles.whiteCard}>
-      <Text style={styles.sectionTitle}>Question</Text>
+      <Text style={styles.sectionTitle}>Preguntas</Text>
       
       <View style={styles.askBox}>
         <TextInput 

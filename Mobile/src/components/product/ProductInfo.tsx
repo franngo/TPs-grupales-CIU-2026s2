@@ -43,12 +43,12 @@ const ProductInfo = ({
       ) : (
         <>
           <View style={styles.amountContainer}>
-            <Text style={styles.amountText}>Amount:</Text>
+            <Text style={styles.amountText}>Cantidad:</Text>
             <View style={styles.amountControls}>
               <TouchableOpacity onPress={() => setAmount(a => Math.max(1, a - 1))} style={styles.qtyBtn}>
                 <Text>-</Text>
               </TouchableOpacity>
-              <Text style={styles.qtyValue}>{amount} unit</Text>
+              <Text style={styles.qtyValue}>{amount} unidades</Text>
               <TouchableOpacity onPress={() => setAmount(a => a + 1)} style={styles.qtyBtn}>
                 <Text>+</Text>
               </TouchableOpacity>

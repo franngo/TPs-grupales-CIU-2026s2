@@ -77,14 +77,22 @@ export default function Purchase() {
   }, [isAuthenticated]);
 
 
-  const handleExpirationChange = (text: string) => {
-    const cleaned = text.replace(/[^\d]/g, '');
-    if (cleaned.length <= 4) {
-      setExpirationDate(cleaned);
-    } else {
-      setExpirationDate(`${cleaned.slice(0, 4)}/${cleaned.slice(4, 6)}`);
-    }
-  };
+const handleExpirationChange = (text: string) => {
+  // Si el usuario está borrando justo la barra, dejamos que borre normal
+  if (text.length < expirationDate.length) {
+    setExpirationDate(text);
+    return;
+  }
+
+  const cleaned = text.replace(/[^\d]/g, '');
+  if (cleaned.length < 4) {
+    setExpirationDate(cleaned);
+  } else if (cleaned.length === 4) {
+    setExpirationDate(`${cleaned}/`);
+  } else {
+    setExpirationDate(`${cleaned.slice(0, 4)}/${cleaned.slice(4, 6)}`);
+  }
+};
 
   const handleConfirmPurchase = async () => {
     const result = purchaseSchema.safeParse({
@@ -170,7 +178,7 @@ export default function Purchase() {
         <View style={styles.formCard}>
           <Text style={styles.formTitle}>Elegí cómo pagar</Text>
 
-          <Text style={styles.label}>Name</Text>
+          <Text style={styles.label}>Nombre</Text>
           <TextInput
             style={[styles.input, errors.name && styles.inputError]}
             placeholder="Nombre como figura en la tarjeta"
@@ -203,14 +211,14 @@ export default function Purchase() {
           />
           {errors.cvv && <Text style={styles.errorText}>{errors.cvv}</Text>}
 
-          <Text style={styles.label}>Expiration date (YYYY/MM)</Text>
-          <TextInput
-            style={[styles.input, errors.expirationDate && styles.inputError]}
-            placeholder="2028/05"
-            value={expirationDate}
-            onChangeText={handleExpirationChange}
-            keyboardType="numeric"
-            maxLength={7}
+          <Text style={styles.label}>Fecha de expiración(YYYY/MM)</Text>
+         <TextInput
+             style={[styles.input, errors.expirationDate && styles.inputError]}
+             placeholder="2028/05"
+             value={expirationDate}
+             onChangeText={handleExpirationChange}
+             keyboardType="numbers-and-punctuation"
+             maxLength={7}
           />
           {errors.expirationDate && <Text style={styles.errorText}>{errors.expirationDate}</Text>}
 

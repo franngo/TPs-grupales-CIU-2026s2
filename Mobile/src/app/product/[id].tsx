@@ -136,7 +136,7 @@ const ProductDetail = () => {
        
         {product.description ? (
           <View style={styles.whiteCard}>
-            <Text style={styles.sectionTitle}>Description</Text>
+            <Text style={styles.sectionTitle}>Descripción</Text>
             <Text style={styles.descriptionText}>{product.description}</Text>
           </View>
         ) : null}
