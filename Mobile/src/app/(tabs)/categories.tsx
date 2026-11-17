@@ -6,7 +6,7 @@ import { CATEGORY_ICONS } from '@/constants/categoryIcons';
 import { styles } from '@/styles/categories.style';
 import { Category } from '@/types/types';
 
-export default function CategoriesScreen() {
+const CategoriesScreen = () => {
     const [categories, setCategories] = useState<Category[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
@@ -92,3 +92,5 @@ export default function CategoriesScreen() {
         </View>
     );
 }
+
+export default CategoriesScreen;
