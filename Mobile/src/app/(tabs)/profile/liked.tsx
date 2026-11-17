@@ -2,10 +2,14 @@ import { View, StyleSheet } from 'react-native';
 import { useAuth } from '../../../context/AuthContext';
 import ProductGrid from '@/components/product/ProductGrid';
 import { colors } from '../../../constants/colors';
-
+import { Redirect } from 'expo-router';
 
 export default function LikedProducts() {
-  const { user } = useAuth();
+  const { user, isAuthenticated } = useAuth();
+
+  if(!isAuthenticated) {
+    return <Redirect href="/(tabs)/profile/login"/>
+  }
 
   //Como el AuthContext tiene el usuario ACTUALIZADO (pues nos encargamos de que sea actualizado tras cada cambio en su estado), no es necesario que
   //se haga ninguna petición a la API para traer el usuario actual.

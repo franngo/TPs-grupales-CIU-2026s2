@@ -5,13 +5,18 @@ import { getUserProducts } from '../../../services/api/user.service';
 import type { SimpleProduct } from "../../../types/types.ts";
 import ProductGrid from '@/components/product/ProductGrid';
 import { useAuth } from '../../../context/AuthContext';
+import { Redirect } from 'expo-router';
 
 export default function MyProducts() {
-  const { user } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const [products, setProducts] = useState<SimpleProduct[]>([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(false);
+
+  if(!isAuthenticated) {
+    return <Redirect href="/(tabs)/profile/login"/>
+  }
 
   const loadMoreProducts = async (pageToFetch: number) => {
     if (loading || pageToFetch > totalPages) return;
