@@ -1,9 +1,11 @@
 import { Stack } from "expo-router";
 import { AuthProvider } from "../context/AuthContext"
+import {CartProvider} from "../context/CartContext"
 
 const RootLayout = () => {
   return (
     <AuthProvider>
+      <CartProvider>
       <Stack>
         <Stack.Screen
           name="(tabs)"
@@ -22,6 +24,7 @@ const RootLayout = () => {
           options={{ headerShown: false }}
         />     
       </Stack>
+      </CartProvider>
     </AuthProvider>
   );
 };

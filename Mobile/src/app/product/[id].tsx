@@ -6,11 +6,13 @@ import { getProductById, getRelatedProducts, askQuestion, answerQuestion } from 
 import { useAuth } from '../../context/AuthContext';
 import { styles } from '../../styles/productDetails.style';
 import { ProductInfo, ProductCharacteristics, ProductRelated, ProductQuestions } from '../../components/product';
+import { useCart } from '../../context/CartContext';
 
 const ProductDetail = () => {
     const { id } = useLocalSearchParams();
     const router = useRouter();
     const { isAuthenticated, user } = useAuth();
+    const { refreshCart } = useCart();
 
     const [product, setProduct] = useState<any>(null);
     const [relatedProducts, setRelatedProducts] = useState<any[]>([]);
@@ -64,8 +66,16 @@ const ProductDetail = () => {
             Alert.alert('Acción no permitida', 'No podés agregar tu propio producto al carrito.');
             return;
         }
+        if (product.stock !== undefined && amount > product.stock) {
+            Alert.alert(
+                'Stock insuficiente',
+                `Solo hay ${product.stock} unidades disponibles.`
+            );
+            return;
+        }
         try {
             await updateUserCart({ productId: product.id, amount: amount });
+            await refreshCart(true);
             Alert.alert('¡Éxito!', 'Producto agregado al carrito', [
                 { text: 'Seguir comprando', style: 'cancel' },
                 { text: 'Ir al carrito', onPress: () => router.push('/cart') }

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -14,20 +14,15 @@ import {
 import { useRouter } from 'expo-router';
 import BlueButton from '../components/BlueButton';
 import { purchaseSchema, type PurchaseFormValues } from '../form/purchase.schema';
-import { getUserCart } from '../services/api/cart.service';
 import { purchase } from '../services/api/purchase.service';
 import { useAuth } from '../context/AuthContext';
+import { useCart } from '../context/CartContext';
 
 export default function Purchase() {
   const router = useRouter();
-  const { isAuthenticated, refreshUser } = useAuth();
+  const { isAuthenticated, isLoading: authLoading, refreshUser } = useAuth();
+  const { cartItems, loading: cartLoading, totalAmount, totalShipping, clearCart } = useCart();
 
-  // Estados del resumen del carrito
-  const [loadingCart, setLoadingCart] = useState(true);
-  const [totalAmount, setTotalAmount] = useState(0);
-  const [totalShipping, setTotalShipping] = useState(0);
-
-  // Estados del formulario
   const [name, setName] = useState('');
   const [cardNumber, setCardNumber] = useState('');
   const [cvv, setCvv] = useState('');
@@ -35,66 +30,46 @@ export default function Purchase() {
   const [errors, setErrors] = useState<Partial<Record<keyof PurchaseFormValues, string>>>({});
   const [submitting, setSubmitting] = useState(false);
 
+  const purchaseCompletedRef = useRef(false); // ESta bandera es porque al comprar se me refrescaba el carrito luego de comprar 
+  //                                             y el componente figuraba con envio 0 y tiraba el error de carrito vacio. 
+  //                                            ES para cuando yo le doy comprar solo ponga la alerta de exito
 
   useEffect(() => {
-    const loadCartSummary = async () => {
-      if (!isAuthenticated) {
-        router.replace('/profile/login');
-        return;
-      }
+    if (authLoading || cartLoading || purchaseCompletedRef.current) return;
 
-      try {
-        const response = await getUserCart();
-        const items = response?.data?.items || [];
+    if (!isAuthenticated) {
+      router.replace('/profile/login');
+      return;
+    }
 
-        if (items.length === 0) {
-          Alert.alert('Carrito vacío', 'No tenés productos en el carrito para comprar.', [
-            { text: 'Volver', onPress: () => router.replace('/(tabs)/cart') },
-          ]);
-          return;
-        }
+    if (cartItems.length === 0 && !submitting) {
+      Alert.alert('Carrito vacío', 'No tenés productos en el carrito para comprar.', [
+        { text: 'Volver', onPress: () => router.replace('/(tabs)/cart') },
+      ]);
+    }
+  }, [authLoading, cartLoading, isAuthenticated, cartItems.length, submitting, router]);
 
-        const productsSum = items.reduce(
-          (acc: number, item: any) => acc + item.product.price * item.amount,
-          0
-        );
-        const shippingSum = items.reduce(
-          (acc: number, item: any) => acc + (item.product.shipping?.price || 0),
-          0
-        );
-
-        setTotalShipping(shippingSum);
-        setTotalAmount(productsSum + shippingSum);
-      } catch (error) {
-        Alert.alert('Error', 'No se pudo cargar el resumen de tu carrito.');
-        router.back();
-      } finally {
-        setLoadingCart(false);
-      }
-    };
-
-    loadCartSummary();
-  }, [isAuthenticated]);
-
-
-const handleExpirationChange = (text: string) => {
-  // Si el usuario está borrando justo la barra, dejamos que borre normal
-  if (text.length < expirationDate.length) {
-    setExpirationDate(text);
-    return;
-  }
-
-  const cleaned = text.replace(/[^\d]/g, '');
-  if (cleaned.length < 4) {
-    setExpirationDate(cleaned);
-  } else if (cleaned.length === 4) {
-    setExpirationDate(`${cleaned}/`);
-  } else {
-    setExpirationDate(`${cleaned.slice(0, 4)}/${cleaned.slice(4, 6)}`);
-  }
-};
+  const handleExpirationChange = (text: string) => {
+    if (text.length < expirationDate.length) {
+      setExpirationDate(text);
+      return;
+    }
+    const cleaned = text.replace(/[^\d]/g, '');
+    if (cleaned.length < 4) {
+      setExpirationDate(cleaned);
+    } else if (cleaned.length === 4) {
+      setExpirationDate(`${cleaned}/`);
+    } else {
+      setExpirationDate(`${cleaned.slice(0, 4)}/${cleaned.slice(4, 6)}`);
+    }
+  };
 
   const handleConfirmPurchase = async () => {
+    if (!isAuthenticated) {
+      router.replace('/profile/login');
+      return;
+    }
+
     const result = purchaseSchema.safeParse({
       name,
       cardNumber,
@@ -118,21 +93,16 @@ const handleExpirationChange = (text: string) => {
     setSubmitting(true);
 
     try {
-      // Ejecutamos POST /purchase en el backend (que vacía el carrito automáticamente)
       await purchase(result.data);
-
-      // Refrescamos el usuario para actualizar su historial de compras en tiempo real
-      await refreshUser();
-
-      Alert.alert(
+      purchaseCompletedRef.current = true;
+      clearCart();         
+      await refreshUser();  
+      
+      router.replace('/(tabs)');
+     Alert.alert(
         '¡Compra realizada con éxito!',
         'Tu pedido fue procesado correctamente.',
-        [
-          {
-            text: 'Ir al inicio',
-            onPress: () => router.replace('/(tabs)'),
-          },
-        ]
+        [{ text: 'Aceptar' }]
       );
     } catch (error: any) {
       const serverMsg =
@@ -146,7 +116,7 @@ const handleExpirationChange = (text: string) => {
     }
   };
 
-  if (loadingCart) {
+  if (authLoading || cartLoading) {
     return (
       <View style={styles.center}>
         <ActivityIndicator size="large" color="#3483FA" />
@@ -178,7 +148,7 @@ const handleExpirationChange = (text: string) => {
         <View style={styles.formCard}>
           <Text style={styles.formTitle}>Elegí cómo pagar</Text>
 
-          <Text style={styles.label}>Nombre</Text>
+          <Text style={styles.label}>Name</Text>
           <TextInput
             style={[styles.input, errors.name && styles.inputError]}
             placeholder="Nombre como figura en la tarjeta"
@@ -211,14 +181,14 @@ const handleExpirationChange = (text: string) => {
           />
           {errors.cvv && <Text style={styles.errorText}>{errors.cvv}</Text>}
 
-          <Text style={styles.label}>Fecha de expiración(YYYY/MM)</Text>
-         <TextInput
-             style={[styles.input, errors.expirationDate && styles.inputError]}
-             placeholder="2028/05"
-             value={expirationDate}
-             onChangeText={handleExpirationChange}
-             keyboardType="numbers-and-punctuation"
-             maxLength={7}
+          <Text style={styles.label}>Expiration date (YYYY/MM)</Text>
+          <TextInput
+            style={[styles.input, errors.expirationDate && styles.inputError]}
+            placeholder="2028/05"
+            value={expirationDate}
+            onChangeText={handleExpirationChange}
+            keyboardType="numbers-and-punctuation"
+            maxLength={7}
           />
           {errors.expirationDate && <Text style={styles.errorText}>{errors.expirationDate}</Text>}
 

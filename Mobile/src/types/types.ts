@@ -118,7 +118,7 @@ export interface Question {
 	product: SimpleProduct;
 	user: SimpleUser;
 	text: string;
-	response: string;
+	answer: string;
 }
 
 export interface RegisterBody {
@@ -182,4 +182,17 @@ export interface ProductMobileProps {
   title: string;
   author: string;
   price: number;
+}
+
+export interface CartContextType {
+    cartItems: CartItem[];
+    loading: boolean;
+    error: string | null;
+    totalProducts: number;
+    totalShipping: number;
+    totalAmount: number;
+    refreshCart: (silent?: boolean) => Promise<void>;
+    updateItemAmount: (productId: string, newAmount: number) => Promise<void>;
+    removeItem: (productId: string) => Promise<void>;
+    clearCart: () => void;
 }
