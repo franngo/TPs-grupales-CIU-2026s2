@@ -86,7 +86,17 @@ const ProductDetail = () => {
     };
 
     const handleAskQuestion = async () => {
-        if (!isAuthenticated) return Alert.alert('Error', 'Debes iniciar sesión para preguntar.');
+       if (!isAuthenticated) {
+            Alert.alert(
+                'Iniciá sesión',
+                'Necesitás estar logueado para hacer preguntas.',
+                [
+                    { text: 'Cancelar', style: 'cancel' },
+                    { text: 'Ir al Login', onPress: () => router.push('/profile/login') }
+                ]
+            );
+            return;
+        }
         if (!newQuestion.trim()) return;
 
         try {

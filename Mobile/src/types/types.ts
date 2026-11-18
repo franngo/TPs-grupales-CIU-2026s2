@@ -118,7 +118,7 @@ export interface Question {
 	product: SimpleProduct;
 	user: SimpleUser;
 	text: string;
-	answer: string;
+	response: string;
 }
 
 export interface RegisterBody {
@@ -195,4 +195,10 @@ export interface CartContextType {
     updateItemAmount: (productId: string, newAmount: number) => Promise<void>;
     removeItem: (productId: string) => Promise<void>;
     clearCart: () => void;
+}
+
+export interface EnvValidationResult {
+  success: boolean;
+  apiUrl?: string;
+  errorMessage?: string;
 }
