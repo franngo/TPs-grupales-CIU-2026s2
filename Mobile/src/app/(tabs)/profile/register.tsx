@@ -1,9 +1,5 @@
 import { useState } from 'react';
-<<<<<<< HEAD
 import { Redirect, useRouter } from 'expo-router';
-=======
-import { useRouter,Redirect} from 'expo-router';
->>>>>>> 9b94056a77c9ea09a2c8c64e2f8190a322734670
 import { useAuth } from '../../../context/AuthContext';
 import { register as registerService } from '../../../services/api/auth.service';
 import { RegisterBody, FormField } from '../../../types/types';
@@ -17,11 +13,7 @@ export default function RegisterScreen() {
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
-<<<<<<< HEAD
     const { loginContext, isAuthenticated  } = useAuth();
-=======
-    const {isAuthenticated,loginContext } = useAuth();
->>>>>>> 9b94056a77c9ea09a2c8c64e2f8190a322734670
     const [errors, setErrors] = useState<Partial<RegisterFormValues>>({});
     const router = useRouter();
      
