@@ -196,3 +196,9 @@ export interface CartContextType {
     removeItem: (productId: string) => Promise<void>;
     clearCart: () => void;
 }
+
+export interface EnvValidationResult {
+  success: boolean;
+  apiUrl?: string;
+  errorMessage?: string;
+}

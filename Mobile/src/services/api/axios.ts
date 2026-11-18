@@ -1,8 +1,9 @@
 import axios from "axios";
-import { API_URL } from "./config";
+import { API_URL } from "../config/config";
 import { getToken } from "./storage";
+import { getApiUrl } from "../config/env";
 
-const axiosInstance = axios.create({ baseURL: API_URL });
+const axiosInstance = axios.create({ baseURL: getApiUrl()});
 
 axiosInstance.interceptors.request.use(
     async (config: any) => {
