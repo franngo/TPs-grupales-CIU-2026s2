@@ -56,7 +56,7 @@ const ProductDetail = () => {
                 'Necesitás estar logueado para agregar productos al carrito.',
                 [
                     { text: 'Cancelar', style: 'cancel' },
-                    { text: 'Ir al Login', onPress: () => router.push('/profile/login') }
+                    { text: 'Iniciar Sesión', onPress: () => router.push('/profile/login') }
                 ]
             );
             return;
@@ -92,7 +92,7 @@ const ProductDetail = () => {
                 'Necesitás estar logueado para hacer preguntas.',
                 [
                     { text: 'Cancelar', style: 'cancel' },
-                    { text: 'Ir al Login', onPress: () => router.push('/profile/login') }
+                    { text: 'Iniciar Sesión', onPress: () => router.push('/profile/login') }
                 ]
             );
             return;
@@ -156,7 +156,7 @@ const ProductDetail = () => {
 
                 {product.description ? (
                     <View style={styles.whiteCard}>
-                        <Text style={styles.sectionTitle}>Description</Text>
+                        <Text style={styles.sectionTitle}>Descripcion</Text>
                         <Text style={styles.descriptionText}>{product.description}</Text>
                     </View>
                 ) : null}

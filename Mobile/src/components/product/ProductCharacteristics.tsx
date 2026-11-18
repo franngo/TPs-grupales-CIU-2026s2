@@ -15,7 +15,7 @@ interface ProductCharacteristicsProps {
       <View style={styles.grid}>
         {characteristics.map((c: any, i: number) => (
           <View key={i} style={styles.gridItem}>
-            <Text style={styles.charKey}>[{c.name}]: <Text style={styles.charValue}>[{c.value}]</Text></Text>
+            <Text style={styles.charKey}>{c.name}: <Text style={styles.charValue}>{c.value}</Text></Text>
           </View>
         ))}
       </View>

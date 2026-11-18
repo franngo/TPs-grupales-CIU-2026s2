@@ -130,7 +130,7 @@ export default function Purchase() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
           <Text style={styles.backIcon}>{"<"}</Text>
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Purchase</Text>
+        <Text style={styles.headerTitle}>Compra</Text>
       </View>
 
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
@@ -148,7 +148,7 @@ export default function Purchase() {
         <View style={styles.formCard}>
           <Text style={styles.formTitle}>Elegí cómo pagar</Text>
 
-          <Text style={styles.label}>Name</Text>
+          <Text style={styles.label}>Nombre y Apellido</Text>
           <TextInput
             style={[styles.input, errors.name && styles.inputError]}
             placeholder="Nombre como figura en la tarjeta"
@@ -158,7 +158,7 @@ export default function Purchase() {
           />
           {errors.name && <Text style={styles.errorText}>{errors.name}</Text>}
 
-          <Text style={styles.label}>Card Number</Text>
+          <Text style={styles.label}>Número de Tarjeta</Text>
           <TextInput
             style={[styles.input, errors.cardNumber && styles.inputError]}
             placeholder="1234567812345678"
@@ -181,7 +181,7 @@ export default function Purchase() {
           />
           {errors.cvv && <Text style={styles.errorText}>{errors.cvv}</Text>}
 
-          <Text style={styles.label}>Expiration date (YYYY/MM)</Text>
+          <Text style={styles.label}>Fecha de Vencimiento (AAAA/MM)</Text>
           <TextInput
             style={[styles.input, errors.expirationDate && styles.inputError]}
             placeholder="2028/05"

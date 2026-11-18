@@ -36,19 +36,19 @@ export default function ProfileStackLayout() {
 
       <Stack.Screen 
         name="liked" 
-        options={{ title: 'Liked' }} 
+        options={{ title: 'Favoritos' }} 
       />
       <Stack.Screen 
         name="sales" 
-        options={{ title: 'Sales' }} 
+        options={{ title: 'Ventas' }} 
       />
       <Stack.Screen 
         name="my-purchases" 
-        options={{ title: 'Purchases' }} 
+        options={{ title: 'Mis Compras' }} 
       />
       <Stack.Screen 
         name="my-products" 
-        options={{ title: 'My products' }} 
+        options={{ title: 'Mis Productos' }} 
       />
     </Stack>
   );

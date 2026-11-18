@@ -24,7 +24,7 @@ export default function TabLayout() {
      <Tabs.Screen
         name="index"
         options={{
-          title: 'Ultimos productos actualizados',
+          title: 'Inicio',
           tabBarIcon: ({ size }) => (
             <HomeIcon width={size} height={size}/>
           ),

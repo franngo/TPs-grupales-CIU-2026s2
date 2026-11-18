@@ -23,21 +23,21 @@ export default function UserProfile() {
     <View style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent} >
           <TouchableOpacity onPress={() => router.push("/(tabs)/profile/liked")} style={styles.menuButton}>
-            <Text style={styles.buttonText}>Liked</Text>
+            <Text style={styles.buttonText}>Favoritos</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={() => router.push("/(tabs)/profile/sales")} style={styles.menuButton}>
-            <Text style={styles.buttonText}>Sales</Text>
+            <Text style={styles.buttonText}>Ventas</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={() => router.push("/(tabs)/profile/my-purchases")} style={styles.menuButton}>
-            <Text style={styles.buttonText}>Purchases</Text>
+            <Text style={styles.buttonText}>Mis Compras</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={() => router.push("/(tabs)/profile/my-products")} style={styles.menuButton}>
-            <Text style={styles.buttonText}>My Products</Text>
+            <Text style={styles.buttonText}>Mis Productos</Text>
           </TouchableOpacity>
       </ScrollView>
 
       <TouchableOpacity onPress={() => logoutContext()} style={styles.logoutButton}>
-        <Text style={styles.logoutText}> Logout </Text>
+        <Text style={styles.logoutText}> Cerrar Sesión </Text>
       </TouchableOpacity>
     </View>
   );
