@@ -62,10 +62,10 @@ const ProductQuestions = ({
           <View key={q.id || Math.random()} style={styles.questionItem}>
             <Text style={styles.qText}>{q.text}</Text>
 
-            {q.answer ? (
+            {q.response ? (
               <View style={styles.answerBox}>
                 <Text style={styles.answerIcon}>↳</Text>
-                <Text style={styles.aText}>{q.answer}</Text>
+                <Text style={styles.aText}>{q.response}</Text>
               </View>
             ) : isOwner ? (
               <View style={styles.replyBox}>
