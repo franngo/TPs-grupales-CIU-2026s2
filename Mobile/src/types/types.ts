@@ -118,7 +118,7 @@ export interface Question {
 	product: SimpleProduct;
 	user: SimpleUser;
 	text: string;
-	answer: string;
+	response: string;
 }
 
 export interface RegisterBody {
