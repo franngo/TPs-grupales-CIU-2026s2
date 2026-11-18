@@ -3,8 +3,6 @@ import { EnvValidationResult } from '@/types/types';
 import { envSchema } from '@/form/env.schema';
 
 
-
-
 export const validateEnv = (): EnvValidationResult => {
   const parsed = envSchema.safeParse({
     EXPO_PUBLIC_API_URL: process.env.EXPO_PUBLIC_API_URL,
@@ -24,7 +22,6 @@ export const validateEnv = (): EnvValidationResult => {
   };
 };
 
-// Helper directo para Axios: si falta la variable, detiene la ejecución con el error descriptivo
 export const getApiUrl = (): string => {
   const result = validateEnv();
   if (!result.success || !result.apiUrl) {
