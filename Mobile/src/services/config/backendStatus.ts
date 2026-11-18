@@ -3,13 +3,20 @@ type Listener = (unavailable: boolean) => void;
 let listeners: Listener[] = [];
 let isUnavailable = false;
 
+export const isBackendUnavailable = () => isUnavailable;
+
 export const setBackendUnavailable = (value: boolean) => {
-  if (isUnavailable === value) return;
-  isUnavailable = value;
-  listeners.forEach((listener) => listener(value));
+  // Si ya se cayó una vez, no permitimos volver a habilitarlo sin reiniciar la app
+  if (isUnavailable || !value) return;
+
+  isUnavailable = true;
+  listeners.forEach((listener) => listener(true));
 };
 
 export const subscribeBackendStatus = (listener: Listener) => {
+  if (isUnavailable) {
+    listener(true);
+  }
   listeners.push(listener);
   return () => {
     listeners = listeners.filter((l) => l !== listener);

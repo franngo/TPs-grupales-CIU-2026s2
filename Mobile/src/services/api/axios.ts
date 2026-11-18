@@ -1,7 +1,8 @@
 import axios from "axios";
 import { getToken } from "./storage";
 import { validateEnv } from "../config/env";
-import { setBackendUnavailable } from "../config/backendStatus";
+import { setBackendUnavailable,isBackendUnavailable } from "../config/backendStatus";
+
 const env = validateEnv();
 
 const axiosInstance = axios.create({
@@ -15,6 +16,9 @@ axiosInstance.interceptors.request.use(
         if (!env.success || !env.apiUrl) {
              return Promise.reject(new Error(env.errorMessage || 'No hay acceso al backend.'));
         }
+        if (isBackendUnavailable()) {
+      return Promise.reject(new Error('Se perdió la conexión con el servidor.'));
+    }
         const token = await getToken();
         if (token) {
             config.headers.Authorization = token.startsWith('Bearer ') ? token : `Bearer ${token}`;
@@ -27,10 +31,7 @@ axiosInstance.interceptors.request.use(
 );
 
 axiosInstance.interceptors.response.use(
-  (response) => {
-    setBackendUnavailable(false);
-    return response;
-  },
+  (response) => response,
   (error) => {
     // Si no hubo respuesta HTTP del servidor (backend apagado, sin red o timeout)
     if (!error.response) {
