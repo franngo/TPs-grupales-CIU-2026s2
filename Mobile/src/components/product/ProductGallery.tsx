@@ -1,5 +1,6 @@
-import { View, Image, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Image, ScrollView, TouchableOpacity } from 'react-native';
 import { useState } from 'react';
+import { styles } from '@/styles/components-styles/productGallery.style';
 
 export default function ProductGallery({ images }: { images: string[] }) {
   const [selected, setSelected] = useState(images[0]);
@@ -20,11 +21,3 @@ export default function ProductGallery({ images }: { images: string[] }) {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { backgroundColor: 'white', padding: 15, alignItems: 'center' },
-  mainImage: { width: 250, height: 250, resizeMode: 'contain', marginBottom: 15 },
-  thumbnailList: { flexDirection: 'row' },
-  thumbnail: { width: 50, height: 50, borderWidth: 1, borderColor: '#eee', marginHorizontal: 5, borderRadius: 4 },
-  thumbnailActive: { borderColor: '#3b82f6', borderWidth: 2 }
-});

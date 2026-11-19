@@ -1,11 +1,12 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
-import { View, Text, FlatList, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, Text, FlatList, ActivityIndicator } from 'react-native';
 import { useRouter } from 'expo-router';
 import { isAxiosError } from 'axios';
-import { colors } from '../../constants/colors';
-import { useAuth } from '../../context/AuthContext';
-import { updateProductLike } from '../../services/api/product.service';
-import type { Product, SimpleProduct } from '../../types/types';
+import { colors } from '@/constants/colors';
+import { styles } from '@/styles/components-styles/productGrid.style';
+import { useAuth } from '@/context/AuthContext';
+import { updateProductLike } from '@/services/api/product.service';
+import type { Product, SimpleProduct } from '@/types/types';
 import ProductCard from './ProductCard';
 
 interface ProductGridProps {
@@ -138,30 +139,3 @@ const ProductGrid = ({
 };
 
 export default ProductGrid;
-
-const styles = StyleSheet.create({
-    gridContainer: {
-        padding: 12,
-    },
-    row: {
-        justifyContent: 'space-between',
-    },
-    emptyWrapper: {
-        flex: 1,
-    },
-    emptyHeader: {
-        paddingHorizontal: 12,
-        paddingTop: 12,
-    },
-    emptyContainer: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: 40,
-    },
-    emptyText: {
-        fontSize: 15,
-        color: colors.surfaceContainerAlternative,
-        textAlign: 'center',
-    },
-});
