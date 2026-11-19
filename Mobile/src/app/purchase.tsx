@@ -29,10 +29,10 @@ export default function Purchase() {
   const [expirationDate, setExpirationDate] = useState('');
   const [errors, setErrors] = useState<Partial<Record<keyof PurchaseFormValues, string>>>({});
   const [submitting, setSubmitting] = useState(false);
+  const [purchaseSuccess, setPurchaseSuccess] = useState(false);
 
-  const purchaseCompletedRef = useRef(false); // ESta bandera es porque al comprar se me refrescaba el carrito luego de comprar 
-  //                                             y el componente figuraba con envio 0 y tiraba el error de carrito vacio. 
-  //                                            ES para cuando yo le doy comprar solo ponga la alerta de exito
+  const purchaseCompletedRef = useRef(false);
+  const scrollViewRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
 
   useEffect(() => {
     if (authLoading || cartLoading || purchaseCompletedRef.current) return;
@@ -62,6 +62,12 @@ export default function Purchase() {
     } else {
       setExpirationDate(`${cleaned.slice(0, 4)}/${cleaned.slice(4, 6)}`);
     }
+  };
+
+  const scrollToPosition = (y: number) => {
+    setTimeout(() => {
+      scrollViewRef.current?.scrollTo({ y, animated: true });
+    }, 150);
   };
 
   const handleConfirmPurchase = async () => {
@@ -95,15 +101,21 @@ export default function Purchase() {
     try {
       await purchase(result.data);
       purchaseCompletedRef.current = true;
-      clearCart();         
-      await refreshUser();  
-      
+      setPurchaseSuccess(true);
+
+      router.dismissAll();
       router.replace('/(tabs)');
-     Alert.alert(
+
+      Alert.alert(
         '¡Compra realizada con éxito!',
         'Tu pedido fue procesado correctamente.',
         [{ text: 'Aceptar' }]
       );
+
+      setTimeout(() => {
+        clearCart();
+        refreshUser();
+      }, 100);
     } catch (error: any) {
       const serverMsg =
         error.response?.data?.error ||
@@ -116,7 +128,7 @@ export default function Purchase() {
     }
   };
 
-  if (authLoading || cartLoading) {
+  if (authLoading || cartLoading || purchaseSuccess) {
     return (
       <View style={styles.center}>
         <ActivityIndicator size="large" color="#3483FA" />
@@ -125,7 +137,10 @@ export default function Purchase() {
   }
 
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.container}>
+    <KeyboardAvoidingView
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      style={styles.container}
+    >
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
           <Text style={styles.backIcon}>{"<"}</Text>
@@ -133,7 +148,12 @@ export default function Purchase() {
         <Text style={styles.headerTitle}>Compra</Text>
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        ref={scrollViewRef}
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
         <View style={styles.summaryCard}>
           <View style={styles.row}>
             <Text style={styles.boldText}>Total</Text>
@@ -155,6 +175,7 @@ export default function Purchase() {
             value={name}
             onChangeText={setName}
             autoCapitalize="words"
+            onFocus={() => scrollToPosition(80)}
           />
           {errors.name && <Text style={styles.errorText}>{errors.name}</Text>}
 
@@ -166,6 +187,7 @@ export default function Purchase() {
             onChangeText={setCardNumber}
             keyboardType="numeric"
             maxLength={19}
+            onFocus={() => scrollToPosition(150)}
           />
           {errors.cardNumber && <Text style={styles.errorText}>{errors.cardNumber}</Text>}
 
@@ -178,6 +200,7 @@ export default function Purchase() {
             keyboardType="numeric"
             maxLength={4}
             secureTextEntry
+            onFocus={() => scrollToPosition(220)}
           />
           {errors.cvv && <Text style={styles.errorText}>{errors.cvv}</Text>}
 
@@ -189,6 +212,7 @@ export default function Purchase() {
             onChangeText={handleExpirationChange}
             keyboardType="numbers-and-punctuation"
             maxLength={7}
+            onFocus={() => scrollToPosition(300)}
           />
           {errors.expirationDate && <Text style={styles.errorText}>{errors.expirationDate}</Text>}
 
@@ -212,7 +236,7 @@ const styles = StyleSheet.create({
   backBtn: { marginRight: 15 },
   backIcon: { fontSize: 20, fontWeight: 'bold' },
   headerTitle: { fontWeight: 'bold', fontSize: 18 },
-  content: { padding: 15 },
+  content: { padding: 15, paddingBottom: 320 },
   summaryCard: { backgroundColor: 'white', padding: 15, borderRadius: 8, marginBottom: 15 },
   row: { flexDirection: 'row', justifyContent: 'space-between', marginVertical: 5 },
   boldText: { fontWeight: 'bold', fontSize: 16 },

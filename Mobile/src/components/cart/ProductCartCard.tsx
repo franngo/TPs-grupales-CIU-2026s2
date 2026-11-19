@@ -32,10 +32,7 @@ const ProductCartCard = ({ productInfo }: ProductCartCardProps) => {
   return (
     <View style={styles.card}>
       <View style={styles.topSection}>
-        {/* COLUMNA IZQUIERDA: Imagen */}
         <Image source={{ uri: product.images?.[0] }} style={styles.image} />
-
-        {/* COLUMNA DERECHA: Textos y Controles */}
         <View style={styles.info}>
           <Text style={styles.productTitle} numberOfLines={2}>{product.title}</Text>
           {product.owner && (
@@ -45,7 +42,6 @@ const ProductCartCard = ({ productInfo }: ProductCartCardProps) => {
             <Text style={styles.deleteText}>Eliminar</Text>
           </TouchableOpacity>
 
-          {/* Controles ahora adentro de la columna derecha */}
           <View style={styles.controlsRow}>
             <View style={styles.quantityBox}>
               <TouchableOpacity
@@ -69,7 +65,6 @@ const ProductCartCard = ({ productInfo }: ProductCartCardProps) => {
         </View>
       </View>
 
-      {/* Línea separadora y Envío */}
       <View style={styles.separator} />
       <View style={styles.shippingRow}>
         <Text style={styles.shippingText}>Envío</Text>

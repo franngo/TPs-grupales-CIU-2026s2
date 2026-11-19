@@ -40,16 +40,8 @@ const BackendGuard = ({ children }: BackendGuardProps) => {
     return (
       <View style={styles.errorContainer}>
         <View style={styles.errorCard}>
-          <Text style={styles.badge}>ERROR DE CONFIGURACIÓN</Text>
-          <Text style={styles.title}>Sitio en mantenimiento</Text>
-          <Text style={styles.description}>
-            No hay acceso al backend en este momento. Verificá que el archivo{' '}
-            <Text style={styles.code}>.env</Text> exista y contenga la variable{' '}
-            <Text style={styles.code}>EXPO_PUBLIC_API_URL</Text>.
-          </Text>
-          <View style={styles.detailBox}>
-            <Text style={styles.detailText}>{envStatus.errorMessage}</Text>
-          </View>
+          <Text style={styles.badge}>SITIO EN MANTENIMIENTO</Text>
+          <Text style={styles.title}>Se perdio la conexion con el servidor</Text>
         </View>
       </View>
     );
@@ -71,7 +63,7 @@ const BackendGuard = ({ children }: BackendGuardProps) => {
         <View style={styles.errorCard}>
           <Text style={styles.badge}>SIN CONEXIÓN AL SERVIDOR</Text>
           <Text style={styles.description}>
-            Se perdió la conexión con el servidor. Debes reiniciar la aplicación desde cero en Expo una vez que el backend vuelva a estar activo.
+            Se perdió la conexión con el servidor.
           </Text>
         </View>
       </View>
