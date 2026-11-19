@@ -22,11 +22,11 @@ export const purchaseSchema = z.object({
         (val) => {
             const [yearStr, monthStr] = val.split("/");
             const year = Number(yearStr);
-            const month = Number(monthStr); // 1 a 12
+            const month = Number(monthStr); //que van del 1 a 12, porque ya lo comprobamos antes
 
             const now = new Date();
             const currentYear = now.getFullYear();
-            const currentMonth = now.getMonth() + 1; // getMonth() devuelve 0-11, sumamos 1
+            const currentMonth = now.getMonth() + 1; 
 
             if (year < currentYear) return false;
             if (year === currentYear && month < currentMonth) return false;
