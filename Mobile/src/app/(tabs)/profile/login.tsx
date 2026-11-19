@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Redirect, useRouter } from "expo-router";
-import { useAuth } from "../../../context/AuthContext";
+import { loginSchema , LoginFormValues } from "@/form/login.schema"
+import { FormField } from "@/types/types";
+import { useAuth } from "@/context/AuthContext";
 import { login as loginService } from "../../../services/api/auth.service";
-import { FormField } from "../../../types/types";
-import { loginSchema , LoginFormValues } from "../../../form/login.schema"
 import AuthForm from "../../../components/AuthForm";
 
 export default function LoginScreen() {

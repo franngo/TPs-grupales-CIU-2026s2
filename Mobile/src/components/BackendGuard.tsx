@@ -35,7 +35,6 @@ const BackendGuard = ({ children }: BackendGuardProps) => {
     return unsubscribe;
   }, [envStatus.success]);
 
-  // 1. Falta el archivo .env o la URL es inválida
   if (!envStatus.success) {
     return (
       <View style={styles.errorContainer}>
@@ -55,7 +54,6 @@ const BackendGuard = ({ children }: BackendGuardProps) => {
     );
   }
 
-  // 2. Espera el ping inicial antes de montar la app
   if (!initialCheckDone) {
     return (
       <View style={styles.errorContainer}>
@@ -64,7 +62,6 @@ const BackendGuard = ({ children }: BackendGuardProps) => {
     );
   }
 
-  // 3. Bloqueo definitivo si el backend no estaba levantado o se cayó en ejecución
   if (backendUnavailable) {
     return (
       <View style={styles.errorContainer}>

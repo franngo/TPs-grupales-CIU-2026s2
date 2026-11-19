@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Redirect, useRouter } from 'expo-router';
-import { useAuth } from '../../../context/AuthContext';
+import { RegisterBody, FormField } from '@/types/types';
+import { useAuth } from '@/context/AuthContext';
+import { registerSchema, RegisterFormValues } from "@/form/register.schema"
 import { register as registerService } from '../../../services/api/auth.service';
-import { RegisterBody, FormField } from '../../../types/types';
-import { registerSchema, RegisterFormValues } from "../../../form/register.schema"
 import AuthForm from "../../../components/AuthForm"
 
 export default function RegisterScreen() {
