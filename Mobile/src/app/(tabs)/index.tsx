@@ -38,14 +38,14 @@ const Home = () => {
         }
     };
 
-    // Se ejecuta cada vez que entras a la pestaña Home desde otra vista
+    //Se ejecuta cada vez que entras a la pestaña Home desde otra vista
     useFocusEffect(
         useCallback(() => {
             cargarProductos(1);
         }, [])
     );
 
-    // Se ejecuta si ya estás en Home (ej. página 40) y volvés a tocar el tab "Inicio"
+    //Se ejecuta si ya estás en Home (ej. página 40) y volvés a tocar el tab "Inicio"
     useEffect(() => {
         const unsubscribe = (navigation as any).addListener('tabPress', () => {
             if (currentPage !== 1) {
@@ -55,39 +55,6 @@ const Home = () => {
 
         return unsubscribe;
     }, [navigation, currentPage]);
-
-    //¿no lo usamos más porque usamos scroll infinito?
-    const renderPagination = () => {
-        if (amountOfPages <= 1) return undefined;
-
-        return (
-            <View style={styles.paginationContainer}>
-                <TouchableOpacity
-                    style={[styles.pageBtn, currentPage === 1 && styles.pageBtnDisabled]}
-                    disabled={currentPage === 1}
-                    onPress={() => cargarProductos(currentPage - 1)}
-                >
-                    <Text style={[styles.pageBtnText, currentPage === 1 && styles.pageBtnTextDisabled]}>
-                        {"< Anterior"}
-                    </Text>
-                </TouchableOpacity>
-
-                <Text style={styles.pageInfo}>
-                    Página {currentPage} de {amountOfPages}
-                </Text>
-
-                <TouchableOpacity
-                    style={[styles.pageBtn, currentPage === amountOfPages && styles.pageBtnDisabled]}
-                    disabled={currentPage === amountOfPages}
-                    onPress={() => cargarProductos(currentPage + 1)}
-                >
-                    <Text style={[styles.pageBtnText, currentPage === amountOfPages && styles.pageBtnTextDisabled]}>
-                        {"Siguiente >"}
-                    </Text>
-                </TouchableOpacity>
-            </View>
-        );
-    };
 
     return (
         <View style={styles.container}>
