@@ -1,6 +1,6 @@
 import { Stack } from 'expo-router';
-import {colors} from '../../../constants/colors';
-import { useAuth } from '../../../context/AuthContext';
+import {colors} from '@/constants/colors';
+import { useAuth } from '@/context/AuthContext';
 
 export default function ProfileStackLayout() {
   const { user } = useAuth();
@@ -9,14 +9,13 @@ export default function ProfileStackLayout() {
     <Stack
       screenOptions={{
         headerStyle: {
-          backgroundColor: colors.primary, // '#FFE600'
+          backgroundColor: colors.primary,
         },
-        headerTintColor: colors.onSurfaceContainer, // '#000000'
+        headerTintColor: colors.onSurfaceContainer,
         headerTitleStyle: {
           fontWeight: '600',
         },
         headerShadowVisible: false,
-        // headerBackTitleVisible: false, // Opcional: oculta el texto "Atrás" en iOS
       }}
     >
       <Stack.Screen 

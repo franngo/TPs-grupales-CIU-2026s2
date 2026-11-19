@@ -4,7 +4,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { updateUserCart } from '../../services/api/cart.service';
 import { getProductById, getRelatedProducts, askQuestion, answerQuestion } from '../../services/api/product.service';
 import { useAuth } from '../../context/AuthContext';
-import { styles } from '../../styles/productDetails.style';
+import { styles } from '../../styles/components-styles/productDetails.style';
 import { ProductInfo, ProductCharacteristics, ProductRelated, ProductQuestions } from '../../components/product';
 import { useCart } from '../../context/CartContext';
 

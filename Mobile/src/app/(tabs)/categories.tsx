@@ -3,7 +3,7 @@ import { ActivityIndicator, FlatList, Image, Pressable, Text, View } from 'react
 import { router } from 'expo-router';
 import { getCategories } from '@/services/api/categories.service';
 import { CATEGORY_ICONS } from '@/constants/categoryIcons';
-import { styles } from '@/styles/categories.style';
+import { styles } from '@/styles/pages-styles/categories.style';
 import { Category } from '@/types/types';
 
 const CategoriesScreen = () => {

@@ -3,7 +3,7 @@ export const colors = {
   surfaceContainer: '#FFFFFF',
   onSurface: '#333333',
   onSurfaceContainer: '#000000',
-  primary: '#FFE600',
+  primary: '#FFD700',
   info: '#3483FA',
   infoHover: '#26559C',
   actionButton: '#2563EB',

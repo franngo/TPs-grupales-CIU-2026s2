@@ -12,7 +12,7 @@ export default function TabLayout() {
         tabBarActiveTintColor: '#3483FA',
         tabBarInactiveTintColor: '#999999',
         headerStyle: {
-          backgroundColor: '#FFE600',
+          backgroundColor: '#FFD700',
         },
         headerTintColor: '#333333',
         headerTitleStyle: {

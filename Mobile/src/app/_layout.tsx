@@ -1,7 +1,7 @@
 import React from 'react';
 import { Stack } from 'expo-router';
-import { AuthProvider } from '../context/AuthContext';
-import { CartProvider } from '../context/CartContext';
+import { AuthProvider } from '@/context/AuthContext';
+import { CartProvider } from '@/context/CartContext';
 import BackendGuard from '../components/BackendGuard';
 
 const RootLayout = () => {

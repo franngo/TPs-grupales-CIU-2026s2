@@ -1,4 +1,5 @@
-import { View, StyleSheet } from 'react-native';
+import { View } from 'react-native';
+import { styles } from '@/styles/components-styles/cartWithProducts.style';
 import ListProducts from './ListProducts';
 import ResumeBuyWith from './ResumeBuyWith';
 
@@ -12,6 +13,3 @@ const CartWithProducts = () => {
 };
 
 export default CartWithProducts;
-const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'space-between' },
-});

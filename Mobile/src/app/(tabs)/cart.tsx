@@ -1,10 +1,11 @@
 import { useState, useCallback } from 'react';
 import { View, StyleSheet, ActivityIndicator, Text, TouchableOpacity } from 'react-native';
-import { getUserCart } from '../../services/api/cart.service';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { getUserCart } from '@/services/api/cart.service';
+import { useAuth } from '@/context/AuthContext';
+import { styles } from '@/styles/pages-styles/cart.style';
 import CartEmpty from '../../components/cart/CartEmpty';
 import CartWithProducts from "../../components/cart/CartWithProducts";
-import { useFocusEffect, useRouter } from 'expo-router';
-import { useAuth } from '../../context/AuthContext';
 
 const Cart = () => {
   const [loading, setLoading] = useState(true);
@@ -99,11 +100,3 @@ const Cart = () => {
 }
 
 export default Cart;
-
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f5f5f5' },
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 },
-  title: { fontSize: 18, color: '#333', textAlign: 'center', marginBottom: 24, fontWeight: '500' },
-  primaryBtn: { backgroundColor: '#3483FA', width: '100%', padding: 14, borderRadius: 6, alignItems: 'center' },
-  primaryBtnText: { color: 'white', fontWeight: 'bold', fontSize: 16 },
-});

@@ -4,7 +4,7 @@ import { validateEnv } from '../services/config/env';
 import { subscribeBackendStatus, setBackendUnavailable } from '../services/config/backendStatus';
 import axiosInstance from '../services/api/axios';
 import { colors } from '../constants/colors';
-import { styles } from '../styles/rootLayout.style';
+import { styles } from '../styles/pages-styles/rootLayout.style';
 
 interface BackendGuardProps {
   children: React.ReactNode;
@@ -35,7 +35,6 @@ const BackendGuard = ({ children }: BackendGuardProps) => {
     return unsubscribe;
   }, [envStatus.success]);
 
-  // 1. Falta el archivo .env o la URL es inválida
   if (!envStatus.success) {
     return (
       <View style={styles.errorContainer}>
@@ -47,7 +46,6 @@ const BackendGuard = ({ children }: BackendGuardProps) => {
     );
   }
 
-  // 2. Espera el ping inicial antes de montar la app
   if (!initialCheckDone) {
     return (
       <View style={styles.errorContainer}>
@@ -56,7 +54,6 @@ const BackendGuard = ({ children }: BackendGuardProps) => {
     );
   }
 
-  // 3. Bloqueo definitivo si el backend no estaba levantado o se cayó en ejecución
   if (backendUnavailable) {
     return (
       <View style={styles.errorContainer}>

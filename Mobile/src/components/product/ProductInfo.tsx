@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import ProductGallery from './ProductGallery';
 import BlueButton from '../BlueButton';
-import { styles } from '../../styles/productDetails.style';
+import { styles } from '@/styles/components-styles/productDetails.style';
 
 interface ProductInfoProps {
   product: any;
