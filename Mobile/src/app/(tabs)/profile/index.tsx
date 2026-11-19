@@ -1,7 +1,7 @@
 import { Redirect, useRouter } from 'expo-router';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native';
-import { colors } from '../../../constants/colors';
-import { useAuth } from '../../../context/AuthContext';
+import { colors } from '@/constants/colors';
+import { useAuth } from '@/context/AuthContext';
 
 export default function UserProfile() {
   const router = useRouter();
