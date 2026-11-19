@@ -68,7 +68,7 @@ export const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         backgroundColor: '#f5f5f5',
-        borderRadius: 4,
+        borderRadius: 8,
         padding: 12,
         marginTop: 15
     },
@@ -86,7 +86,7 @@ export const styles = StyleSheet.create({
         paddingHorizontal: 15,
         paddingVertical: 5,
         backgroundColor: '#ddd',
-        borderRadius: 4
+        borderRadius: 6
     },
     qtyValue: {
         marginHorizontal: 15,
@@ -178,10 +178,12 @@ export const styles = StyleSheet.create({
         alignSelf: 'flex-end',
         paddingHorizontal: 20,
         paddingVertical: 8,
-        borderRadius: 4
+        borderRadius: 8
     },
     askBtnText: {
-        color: 'white', fontWeight: 'bold' },
+        color: 'white',
+        fontWeight: 'bold'
+    },
     noQuestions: {
         color: '#999',
         textAlign: 'center',

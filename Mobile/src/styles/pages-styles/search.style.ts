@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
         backgroundColor: '#EBEBEB',
     },
     searchHeader: {
-        backgroundColor: '#FFE600',
+        backgroundColor: '#FFD700',
         paddingHorizontal: 14,
         paddingBottom: 12,
         paddingTop: 4,

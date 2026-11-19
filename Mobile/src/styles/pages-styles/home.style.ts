@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
         alignItems: 'center'
     },
     yellowHeader: {
-        backgroundColor: '#FFE600',
+        backgroundColor: '#FFD700',
         paddingVertical: 12,
         paddingHorizontal: 16
     },

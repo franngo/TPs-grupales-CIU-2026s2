@@ -33,7 +33,7 @@ export const styles = StyleSheet.create({
     summaryCard: {
         backgroundColor: 'white',
         padding: 15,
-        borderRadius: 8,
+        borderRadius: 12,
         marginBottom: 15
     },
     row: {
@@ -52,24 +52,24 @@ export const styles = StyleSheet.create({
     formCard: {
         backgroundColor: 'white',
         padding: 15,
-        borderRadius: 8
+        borderRadius: 12
     },
     formTitle: {
         fontSize: 16,
         fontWeight: 'bold',
-        marginBottom: 15
+        marginBottom: 20
     },
     label: {
         fontSize: 12,
         color: '#666',
-        marginBottom: 5
+        marginBottom: 7
     },
     input: {
         borderWidth: 1,
         borderColor: '#ddd',
         borderRadius: 8,
         padding: 12,
-        marginBottom: 10,
+        marginBottom: 25,
         backgroundColor: '#fafafa'
     },
     inputError: {

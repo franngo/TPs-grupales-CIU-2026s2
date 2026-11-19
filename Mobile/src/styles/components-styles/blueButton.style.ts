@@ -4,7 +4,7 @@ export const styles = StyleSheet.create({
     button: {
         backgroundColor: '#3b82f6',
         paddingVertical: 14,
-        borderRadius: 8,
+        borderRadius: 12,
         alignItems: 'center',
         justifyContent: 'center',
         width: '100%',

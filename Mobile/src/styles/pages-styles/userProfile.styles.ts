@@ -9,13 +9,14 @@ export const styles = StyleSheet.create({
     scrollContent: {
         paddingHorizontal: 16,
         paddingBottom: 20,
+        paddingTop: 15
     },
     menuButton: {
         backgroundColor: colors.surfaceContainer,
-        paddingVertical: 16,
-        paddingHorizontal: 20,
+        paddingVertical: 18,
+        paddingHorizontal: 18,
         borderRadius: 8,
-        marginVertical: 6,
+        marginVertical: 8,
         alignItems: 'center',
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 1 },
