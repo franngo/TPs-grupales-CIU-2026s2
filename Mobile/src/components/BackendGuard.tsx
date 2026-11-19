@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, ActivityIndicator } from 'react-native';
-import { validateEnv } from '../services/config/env';
-import { subscribeBackendStatus, setBackendUnavailable } from '../services/config/backendStatus';
+import { validateEnv } from '@/services/config/env';
+import { subscribeBackendStatus, setBackendUnavailable } from '@/services/config/backendStatus';
 import axiosInstance from '../services/api/axios';
-import { colors } from '../constants/colors';
-import { styles } from '../styles/pages-styles/rootLayout.style';
+import { colors } from '@/constants/colors';
+import { styles } from '@/styles/pages-styles/rootLayout.style';
 
 interface BackendGuardProps {
   children: React.ReactNode;

@@ -1,4 +1,4 @@
-import { View, StyleSheet } from 'react-native';
+import { View } from 'react-native';
 import { useState, useEffect } from 'react';
 import { Redirect } from 'expo-router';
 import type { SimpleProduct } from "@/types/types";

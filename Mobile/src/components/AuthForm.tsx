@@ -1,4 +1,4 @@
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
 import type { FormField } from '@/types/types';
 import { styles } from '@/styles/components-styles/authForm.style';
 import { colors } from '@/constants/colors';

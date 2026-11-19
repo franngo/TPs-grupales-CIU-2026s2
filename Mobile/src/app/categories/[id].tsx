@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Image, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Image, Text, View } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import type { Category, PaginatedResponse, Product } from '@/types/types';
 import { CATEGORY_ICONS } from '@/constants/categoryIcons';
