@@ -4,7 +4,7 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import type { Category, PaginatedResponse, Product } from '@/types/types';
 import { CATEGORY_ICONS } from '@/constants/categoryIcons';
 import { colors } from '@/constants/colors';
-import { styles } from '@/styles/categories-id.style';
+import { styles } from '@/styles/pages-styles/categories-id.style';
 import { getCategories, getCategoriesById } from '@/services/api/categories.service';
 import ProductGrid from '../../components/product/ProductGrid';
 

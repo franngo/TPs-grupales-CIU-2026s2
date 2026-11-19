@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { View, Text } from 'react-native';
 import { useRouter } from 'expo-router';
-import { styles } from '../../styles/productDetails.style';
+import { styles } from '../../styles/components-styles/productDetails.style';
 import { useAuth } from '../../context/AuthContext';
 import { updateProductLike } from '../../services/api/product.service';
 import ProductCard from './ProductCard';

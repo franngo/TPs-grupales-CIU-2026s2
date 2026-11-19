@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, TextInput, TouchableOpacity } from 'react-native';
-import { styles } from '../../styles/productDetails.style';
+import { styles } from '../../styles/components-styles/productDetails.style';
 
 interface ProductQuestionsProps {
   questions: any[];

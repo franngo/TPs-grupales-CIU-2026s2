@@ -3,7 +3,7 @@ import { ActivityIndicator, Keyboard, Text, TextInput, TouchableOpacity, View } 
 import type { PaginatedResponse, Product, SimpleProduct } from '@/types/types';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '@/constants/colors';
-import { styles } from '@/styles/search.style';
+import { styles } from '@/styles/pages-styles/search.style';
 import { searchProducts } from '@/services/api/search.service';
 import ProductGrid from '../../../src/components/product/ProductGrid';
 
