@@ -42,9 +42,6 @@ const BackendGuard = ({ children }: BackendGuardProps) => {
         <View style={styles.errorCard}>
           <Text style={styles.badge}>SITIO EN MANTENIMIENTO</Text>
           <Text style={styles.title}>Se perdio la conexion con el servidor</Text>
-          <View style={styles.detailBox}>
-            <Text style={styles.detailText}>{envStatus.errorMessage}</Text>
-          </View>
         </View>
       </View>
     );
