@@ -18,6 +18,24 @@ export const purchaseSchema = z.object({
     expirationDate: z.string({
         required_error: "La fecha de vencimiento es obligatoria",
     }).regex(/^\d{4}\/(0[1-9]|1[0-2])$/, "El formato debe ser YYYY/MM y un mes válido")
+    .refine(
+        (val) => {
+            const [yearStr, monthStr] = val.split("/");
+            const year = Number(yearStr);
+            const month = Number(monthStr); // 1 a 12
+
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            const currentMonth = now.getMonth() + 1; // getMonth() devuelve 0-11, sumamos 1
+
+            if (year < currentYear) return false;
+            if (year === currentYear && month < currentMonth) return false;
+            return true;
+        },
+        {
+            message: "La fecha de vencimiento debe ser igual o posterior al mes y año actual",
+        }
+    ),
 }).strict();
 
 export type PurchaseFormValues = z.infer<typeof purchaseSchema>;
