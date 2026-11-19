@@ -152,8 +152,6 @@ const ProductDetail = () => {
 
 
                 <ProductCharacteristics characteristics={product.characteristics} />
-
-
                 {product.description ? (
                     <View style={styles.whiteCard}>
                         <Text style={styles.sectionTitle}>Descripcion</Text>
@@ -161,9 +159,7 @@ const ProductDetail = () => {
                     </View>
                 ) : null}
 
-
                 <ProductRelated relatedProducts={relatedProducts} />
-
 
                 <ProductQuestions
                     questions={product.questions}

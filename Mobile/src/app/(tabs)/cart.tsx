@@ -92,7 +92,7 @@ const Cart = () => {
       {cartItems.length === 0 ? (
         <CartEmpty />
       ) : (
-        <CartWithProducts products={cartItems} refreshCart={refreshCart} />
+        <CartWithProducts/>
       )}
     </View>
   );
