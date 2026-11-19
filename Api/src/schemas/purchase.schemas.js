@@ -17,4 +17,23 @@ export const purchaseBodySchema = object({
 	expirationDate: string("La fecha de vencimiento debe ser un texto")
 		.required("La fecha de vencimiento es obligatoria")
 		.matches(/^\d{4}\/(0[1-9]|1[0-2])$/, "El formato debe ser YYYY/MM y un mes válido")
+		.test(
+			"is-future-or-current-month",
+			"La fecha de vencimiento debe ser igual o posterior al mes y año actual",
+			(value) => {
+				if (!value) return false;
+
+				const [yearStr, monthStr] = value.split("/");
+				const year = Number(yearStr);
+				const month = Number(monthStr); //que van del 1 a 12, porque ya lo comprobamos antes
+
+				const now = new Date();
+				const currentYear = now.getFullYear();
+				const currentMonth = now.getMonth() + 1;
+
+				if (year < currentYear) return false;
+				if (year === currentYear && month < currentMonth) return false;
+				return true;
+			}
+		),
 }).noUnknown(true).strict();
