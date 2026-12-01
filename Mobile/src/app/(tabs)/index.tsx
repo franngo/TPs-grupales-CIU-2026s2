@@ -38,23 +38,9 @@ const Home = () => {
         }
     };
 
-    //Se ejecuta cada vez que entras a la pestaña Home desde otra vista
-    useFocusEffect(
-        useCallback(() => {
-            cargarProductos(1);
-        }, [])
-    );
-
-    //Se ejecuta si ya estás en Home (ej. página 40) y volvés a tocar el tab "Inicio"
     useEffect(() => {
-        const unsubscribe = (navigation as any).addListener('tabPress', () => {
-            if (currentPage !== 1) {
-                cargarProductos(1);
-            }
-        });
-
-        return unsubscribe;
-    }, [navigation, currentPage]);
+        cargarProductos(1);
+    }, []);
 
     return (
         <View style={styles.container}>
