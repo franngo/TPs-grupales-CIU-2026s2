@@ -38,12 +38,9 @@ const Home = () => {
         }
     };
 
-    //Se ejecuta cada vez que entras a la pestaña Home desde otra vista
-    useFocusEffect(
-        useCallback(() => {
-            cargarProductos(1);
-        }, [])
-    );
+    useEffect(() => {
+        cargarProductos(1);
+    }, []);
 
     //Se ejecuta si ya estás en Home (ej. página 40) y volvés a tocar el tab "Inicio"
     useEffect(() => {
