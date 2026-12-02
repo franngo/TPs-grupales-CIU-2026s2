@@ -21,7 +21,7 @@ export default function MyProducts() {
         try {
             const response = await getUserProducts(user.id, pageToFetch);
 
-            setProducts(prev => [...prev, ...response.items]);
+            setProducts(prev => (pageToFetch === 1 ? response.items : [...prev, ...response.items]));
             setTotalPages(response.amountOfPages);
             setPage(pageToFetch);
         } catch (error) {
