@@ -18,37 +18,9 @@ export default function ProfileStackLayout() {
         headerShadowVisible: false,
       }}
     >
-      <Stack.Screen 
-        name="index" 
-        options={{ title: user ? user.name : 'Mi Perfil' }} 
-      />
-      
-      <Stack.Screen 
-        name="login" 
-        options={{ title: 'Iniciar sesión', headerShown: false }} 
-      />
-
-      <Stack.Screen 
-        name="register" 
-        options={{ title: 'Registrarse', headerShown: false}} 
-      />
-
-      <Stack.Screen 
-        name="liked" 
-        options={{ title: 'Favoritos' }} 
-      />
-      <Stack.Screen 
-        name="sales" 
-        options={{ title: 'Ventas' }} 
-      />
-      <Stack.Screen 
-        name="my-purchases" 
-        options={{ title: 'Mis Compras' }} 
-      />
-      <Stack.Screen 
-        name="my-products" 
-        options={{ title: 'Mis Productos' }} 
-      />
+      <Stack.Screen name="index"    options={{ title: user ? user.name : 'Mi Perfil' }} />
+      <Stack.Screen name="login"    options={{ title: 'Iniciar sesión', headerShown: false }} />
+      <Stack.Screen name="register" options={{ title: 'Registrarse', headerShown: false}} />
     </Stack>
   );
 }

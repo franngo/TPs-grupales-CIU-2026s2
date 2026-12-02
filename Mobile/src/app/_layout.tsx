@@ -9,11 +9,25 @@ const RootLayout = () => {
     <BackendGuard>
       <AuthProvider>
         <CartProvider>
-          <Stack>
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            <Stack.Screen name="product/[id]" options={{ headerShown: false }} />
-            <Stack.Screen name="purchase" options={{ headerShown: false }} />
-            <Stack.Screen name="categories/[id]" options={{ headerShown: false }} />
+          <Stack screenOptions={{
+            headerStyle: {
+              backgroundColor: '#FFD700',
+            },
+            headerTintColor: '#333333',
+            headerTitleStyle: {
+              fontWeight: '400',
+            },
+            headerShadowVisible: false,
+          }}
+          >
+            <Stack.Screen name="(tabs)"          options={{ headerShown: false, title: '' }}     />
+            <Stack.Screen name="product/[id]"    options={{ headerShown: false }}     />
+            <Stack.Screen name="purchase"        options={{ headerShown: false }}     />
+            <Stack.Screen name="categories/[id]" options={{ headerShown: false }}     />
+            <Stack.Screen name="liked"           options={{ title: 'Favoritos' }}     />
+            <Stack.Screen name="sales"           options={{ title: 'Ventas' }}        />
+            <Stack.Screen name="my-purchases"    options={{ title: 'Mis Compras' }}   />
+            <Stack.Screen name="my-products"     options={{ title: 'Mis Productos' }} />
           </Stack>
         </CartProvider>
       </AuthProvider>

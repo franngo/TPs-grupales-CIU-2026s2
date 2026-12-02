@@ -14,10 +14,6 @@ export default function MyProducts() {
     const [totalPages, setTotalPages] = useState(1);
     const [loading, setLoading] = useState(false);
 
-    if(!isAuthenticated) {
-        return <Redirect href="/(tabs)/profile/login"/>
-    }
-
     const loadMoreProducts = async (pageToFetch: number) => {
         if (loading || pageToFetch > totalPages) return;
 
@@ -25,7 +21,7 @@ export default function MyProducts() {
         try {
             const response = await getUserProducts(user.id, pageToFetch);
 
-            setProducts(prev => [...prev, ...response.items]);
+            setProducts(prev => (pageToFetch === 1 ? response.items : [...prev, ...response.items]));
             setTotalPages(response.amountOfPages);
             setPage(pageToFetch);
         } catch (error) {
@@ -36,8 +32,14 @@ export default function MyProducts() {
     };
 
     useEffect(() => {
-        loadMoreProducts(1);
-    }, []);
+        if(isAuthenticated) {
+            loadMoreProducts(1);
+        }
+    }, [isAuthenticated]);
+
+    if(!isAuthenticated) {
+        return <Redirect href="/(tabs)/profile/login"/>
+    }
 
     return (
         <View style={styles.container}>

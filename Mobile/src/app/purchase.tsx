@@ -10,7 +10,7 @@ import {
     ScrollView,
     Alert,
 } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useRouter, Redirect } from 'expo-router';
 import BlueButton from '../components/BlueButton';
 import { purchaseSchema, type PurchaseFormValues } from '@/form/purchase.schema';
 import { purchase } from '@/services/api/purchase.service';
