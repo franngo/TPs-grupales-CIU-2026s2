@@ -33,6 +33,7 @@ export default function ProfileStackLayout() {
         options={{ title: 'Registrarse', headerShown: false}} 
       />
 
+      {/*
       <Stack.Screen 
         name="liked" 
         options={{ title: 'Favoritos' }} 
@@ -49,6 +50,7 @@ export default function ProfileStackLayout() {
         name="my-products" 
         options={{ title: 'Mis Productos' }} 
       />
+      */}
     </Stack>
   );
 }
