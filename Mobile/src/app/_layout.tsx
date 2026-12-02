@@ -20,7 +20,7 @@ const RootLayout = () => {
             headerShadowVisible: false,
           }}
           >
-            <Stack.Screen name="(tabs)"          options={{ headerShown: false }}     />
+            <Stack.Screen name="(tabs)"          options={{ headerShown: false, title: '' }}     />
             <Stack.Screen name="product/[id]"    options={{ headerShown: false }}     />
             <Stack.Screen name="purchase"        options={{ headerShown: false }}     />
             <Stack.Screen name="categories/[id]" options={{ headerShown: false }}     />

@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { View, ActivityIndicator, Text, TouchableOpacity } from 'react-native';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect, useRouter, Redirect } from 'expo-router';
 import { getUserCart } from '@/services/api/cart.service';
 import { useAuth } from '@/context/AuthContext';
 import { styles } from '@/styles/pages-styles/cart.style';
@@ -61,15 +61,7 @@ const Cart = () => {
 
   
   if (!isAuthenticated) {
-    return (
-        <View style={styles.center}>
-            <Text style={styles.title}>Iniciá sesión para ver tu carrito.</Text>
-            
-            <TouchableOpacity style={styles.primaryBtn} onPress={() => router.push('/profile/login')}>
-                <Text style={styles.primaryBtnText}>Ingresar</Text>
-            </TouchableOpacity>
-        </View>
-    );
+    return <Redirect href="/profile/login"/>
   }
 
   if (loading) {
