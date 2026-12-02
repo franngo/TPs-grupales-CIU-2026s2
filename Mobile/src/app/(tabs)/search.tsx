@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { useFocusEffect } from 'expo-router';
 import type { PaginatedResponse, Product, SimpleProduct } from '@/types/types';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '@/constants/colors';
@@ -21,6 +22,12 @@ const SearchScreen = () => {
 
     const isFetchingMoreRef = useRef<boolean>(false);
     const latestRequestIdRef = useRef<number>(0);
+
+    useFocusEffect(
+        useCallback(() => {
+            handleClearSearch();
+        }, [])
+    );
 
     useEffect(() => {
         const trimmed = query.trim();
